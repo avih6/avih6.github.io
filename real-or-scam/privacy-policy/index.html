@@ -243,6 +243,7 @@
 
   window.addEventListener('DOMContentLoaded', updateThemeIcon);
 </script>
+    <link rel="canonical" href="https://avih6.github.io/real-or-scam/privacy-policy/">
 </head>
 <body>
     
@@ -271,48 +272,59 @@
     <p><strong>Last Updated:</strong> November 28, 2026</p>
 
     <h2 id="overview">1. Overview & Privacy-First Principle</h2>
-    <p>The "Real or Scam?" application (the "App") is developed and maintained by avih6 as a personal security and fraud-awareness utility tool. This SERVICE is provided at no cost and is intended for use "AS IS".</p>
-    <p>The App operates on a strict <strong>privacy-first approach</strong>: it does not require user account registration, does not create cloud profiles, and does not collect personally identifiable information (PII) such as personal names, email addresses, phone numbers, or user location coordinates.</p>
+    <p>Real or Scam? (the "App") is an avih6 fraud-awareness and advisory screening utility, available at no cost. No app account or cloud scan-history profile is required.</p>
+    <p>Message screening runs on the device. Separately, advertisements, technical diagnostics, public configuration updates and public calendar lookups use network services described below. Those services can process installation identifiers and connection metadata; local message analysis does not mean that every feature is offline or that no technical data is collected.</p>
+
 
     <h2 id="security-disclaimer">2. Important Security & Advisory Disclaimer</h2>
     <div class="warning-box">
-        <p><strong>Advisory Screening Aid Only:</strong> Real or Scam? is an independent advisory and educational screening tool designed solely to assist users in identifying common fraudulent patterns, suspicious text phrasing, and deceptive links.</p>
-        <p>• <strong>No Security Guarantee:</strong> Diagnostic results (including a "Green Light" or "Safe" verdict) reflect automated pattern matching and heuristics; they do not constitute legal, security, or financial advice, nor an absolute guarantee of legitimacy.</p>
-        <p>• <strong>No Affiliation:</strong> The App is <strong>NOT affiliated with, endorsed by, or operated on behalf of any commercial bank, credit card company, digital payment wallet, postal operator, the Israel Police, or any governmental cyber authority.</strong></p>
-        <p>• <strong>User Responsibility:</strong> Sole responsibility for clicking external hyperlinks, opening attachments, or disclosing personal or financial credentials remains entirely with the user.</p>
+        <p><strong>Advisory Screening Only:</strong> Results reflect local pattern matching. A recognized domain does not authenticate the sender, establish that a message is genuine, or guarantee the destination content. Missing warning signs are not proof of safety.</p>
+        <p><strong>Incomplete Checks:</strong> Inputs beyond the supported message or URL limits receive an explicit incomplete result. Such a result must not be treated as approval to follow the request.</p>
+        <p><strong>No Affiliation:</strong> The App is not affiliated with, endorsed by, or operated on behalf of banks, card companies, payment wallets, postal operators, the Israel Police or government cyber authorities.</p>
+        <p><strong>Independent Verification:</strong> Confirm sensitive requests through a familiar official channel. The App does not provide a legal, financial or security guarantee.</p>
     </div>
 
+
     <h2 id="data-handling">3. Data Handling & On-Device Processing</h2>
-    <p>All message analysis, link inspection, and package number validation are conducted <strong>strictly locally on the user's physical device</strong>:</p>
     <ul>
-        <li><strong>On-Device Heuristics:</strong> When text or links are pasted or typed into the check field, analysis algorithms execute entirely on the device processor without transmitting text content, phone numbers, or URLs to external servers.</li>
-        <li><strong>No Content Transmission:</strong> The App never uploads, monitors, or saves your private communications, incoming SMS logs, or messaging app history.</li>
-        <li><strong>Voluntary Diagnostic Reports:</strong> If the user voluntarily chooses to report a diagnostic outcome or request support via email, a pre-filled draft is prepared in the device's native email client for the user's explicit review and approval before transmission.</li>
+        <li><strong>Local Analysis:</strong> Text deliberately typed, pasted, shared or selected for checking is analyzed locally. Scanned text, extracted numbers and links are not included in the App's calendar or Remote Config requests, and are not uploaded as a remote scan history.</li>
+        <li><strong>Clipboard:</strong> Clipboard text is read in response to a paste action or the App's clipboard-scan shortcut or Quick Settings tile. The App does not request access to the SMS inbox or continuously monitor other messaging applications.</li>
+        <li><strong>History:</strong> Submitted text can be saved in local scan history as explained in section 4. The App does not automatically import an SMS inbox or another app's conversation history.</li>
+        <li><strong>User-Directed Sharing and Email:</strong> Sharing or reporting a result can place the selected message, result and technical information into another app or an email draft. Review that content and the recipient before sending. Information deliberately sent is then handled by the recipient and the selected provider; deleting local history does not delete those copies.</li>
     </ul>
+
 
     <h2 id="local-storage">4. Local Data Storage & User Control</h2>
-    <p>The App stores essential operational preferences and scan records exclusively within the device's secure internal sandbox (Android Room Database and SharedPreferences):</p>
+    <p>Local app data uses Android DataStore and SharedPreferences within the App's internal storage:</p>
     <ul>
-        <li><strong>Local Scan History:</strong> Diagnostic outcomes, preview snippets, and risk badges are stored locally to allow users to review their prior checks.</li>
-        <li><strong>Theme Preferences:</strong> Selected display mode (System, Dark, or Light) and sound/haptic toggles are preserved locally.</li>
-        <li><strong>Instant Local Deletion:</strong> Users have total control to remove individual history items or purge the entire scan history with a single tap from within the app.</li>
+        <li><strong>Scan History:</strong> Up to 50 recent entries can contain the full submitted text, a preview, the risk classification and a timestamp. Repeated text can replace an older entry. Entries remain until removed, replaced by the history limit, or deleted with app storage.</li>
+        <li><strong>Preferences:</strong> Theme, language, haptic feedback and favorite directory entries are saved locally. Favorites are not sent to Firebase or the calendar providers.</li>
+        <li><strong>Public Caches:</strong> Public domain rules, directory records, calendar dates and their update information may be cached so available information can be reused offline.</li>
+        <li><strong>Android Backup:</strong> The current backup rules exclude the scan-history DataStore file from Android cloud backup and device transfer. Preferences and public caches may still be backed up or restored by Android. These rules do not retroactively remove backups created by older app versions.</li>
+        <li><strong>Deletion:</strong> The App offers individual history deletion and a clear-history action. Android app-storage controls can remove the App's local data.</li>
     </ul>
+
 
     <h2 id="third-party-services">5. Third-Party Services & Technical Identifiers</h2>
-    <p>The App integrates reputable standard SDKs provided by Google LLC to maintain stability and support service sustainability:</p>
+    <p>The following app services operate separately from local message screening:</p>
     <ul>
-        <li><strong>Google Mobile Ads (AdMob):</strong> Used to display banner advertisements on the main screen. The Google Mobile Ads SDK may process technical identifiers such as the Google Advertising ID (AAID) and device diagnostic information in accordance with Google's Advertising Privacy Policies to deliver non-personalized or contextual ads and prevent fraudulent traffic.</li>
-        <li><strong>Firebase Remote Config:</strong> Used to periodically synchronize public threat rules, domain classifications, and application feature flags. Remote Config synchronizations transmit only standard device model and OS level metadata; no personal user information is exchanged.</li>
-        <li><strong>Firebase Crashlytics & Performance Monitoring:</strong> Automatically collects pseudonymous crash logs, stack traces, and device hardware specifications to diagnose stability issues and optimize execution speed.</li>
-        <li><strong>Zero Commercial Analytics:</strong> The App does NOT integrate Google Analytics for Firebase, does NOT track individual user journeys, and does NOT broker behavioral data to data brokers.</li>
+        <li><strong>Google Mobile Ads (AdMob):</strong> Displays a banner on the main screen. Ad requests are marked for nonpersonalized treatment. The SDK can still process advertising or installation identifiers, IP addresses, device and app information, diagnostics and ad-interaction data. Nonpersonalized advertising does not mean that no data is processed. See <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google advertising information</a>.</li>
+        <li><strong>Firebase Remote Config:</strong> Retrieves public domain rules, organization contact details and schedules, legal links and feature settings. Firebase can process installation identifiers and technical app, device and connection information. Scan contents and favorite selections are not added to these requests.</li>
+        <li><strong>Firebase Crashlytics and Performance Monitoring:</strong> Provide crash and performance diagnostics, such as stack traces, app and OS versions, device characteristics, installation identifiers and network-request measurements. The App does not add scan text or favorite selections as custom diagnostic fields. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy information</a>.</li>
+        <li><strong>Hebcal:</strong> Public holiday and holiday-eve dates for Israel are fetched over HTTPS for the current and following calendar year. Requests contain public date-range and calendar options. Hebcal can receive the requesting IP address and ordinary request headers. See the <a href="https://www.hebcal.com/home/privacy-policy" target="_blank" rel="noopener">Hebcal Privacy Policy</a>.</li>
+        <li><strong>Wikidata:</strong> A public query retrieves Israeli election dates for calendar warnings. It does not include scan contents, favorite contacts, GPS coordinates or a user account identifier. Wikimedia can receive the IP address, query and request headers. See the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener">Wikimedia Privacy Policy</a>.</li>
     </ul>
+    <p><strong>App and Website Analytics:</strong> The Android App does not integrate Google Analytics for Firebase. This website, including its legal pages, uses Google Analytics 4 for website statistics and is hosted on GitHub Pages. Website visits can involve cookies or similar identifiers and browser, device, page-view and connection information processed by those providers. Website analytics are separate from local app scans. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's Privacy Statement</a>.</p>
+    <p>Third-party processing, storage locations and retention are governed by the relevant provider's terms, settings and privacy information. Clearing local App data does not delete provider-held records.</p>
+
 
     <h2 id="permissions">6. Device Permissions & Minimal Access</h2>
-    <p>The App requests only the minimal permissions necessary for its intended utility:</p>
     <ul>
-        <li><strong>INTERNET & ACCESS_NETWORK_STATE:</strong> Required to fetch AdMob banner advertisements, synchronize Remote Config definitions, and open official external portals (such as official postal tracking or police reporting forms) upon user tap.</li>
-        <li><strong>No Sensitive Permissions:</strong> The App does NOT request or access device GPS location, address book contacts, SMS inbox permissions, camera, or microphone.</li>
+        <li><strong>Network Access:</strong> Internet and network-state access support advertisements, diagnostics, public configuration and calendar updates. Official external pages open in the selected browser after a user action.</li>
+        <li><strong>Advertising Identifier:</strong> The bundled advertising SDK declares Android's advertising-ID permission. Identifier availability also depends on Android and the device's privacy settings.</li>
+        <li><strong>Minimal Sensitive Access:</strong> The App does not request GPS location, address-book contacts, SMS inbox access, camera or microphone permissions. Phone buttons open the dialer for user review rather than placing calls automatically.</li>
     </ul>
+
 
     <h2 id="distribution-channel">7. Official Distribution Channel</h2>
     <p><strong>The only authorized and official distribution platform for Real or Scam? is the Google Play Store:</strong></p>
@@ -320,28 +332,26 @@
     <p>Any download or distribution through third-party websites, APK mirror portals, or unofficial app repositories is unauthorized. avih6 assumes no responsibility for modified, corrupted, or potentially harmful APK files obtained outside the official Google Play Store.</p>
 
     <h2 id="user-rights">8. User Rights & Local Data Management</h2>
-    <p>Because the App operates without user accounts and maintains no remote personal user profiles, rights to data access and deletion are managed directly on the user's device:</p>
-    <ul>
-        <li><strong>Immediate Erasure:</strong> Clearing app storage via Android OS Settings or uninstalling the App immediately and permanently erases all locally saved scan history, cached definitions, and preferences.</li>
-        <li><strong>Privacy Inquiries:</strong> Users may submit privacy questions directly to <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</li>
-    </ul>
+    <p>Use the App's history controls to remove individual scans or clear history. Clearing App storage or uninstalling removes its local storage, subject to Android's backup and restore behavior described above. Local deletion does not remove emails, shared copies, older backups or third-party technical records.</p>
+    <p>Privacy questions and requests concerning information deliberately submitted through support can be sent to <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>. Requests concerning a third-party service can also be addressed through that provider's published privacy controls.</p>
+
 
     <h2 id="data-security">9. Data Security</h2>
-    <p>Security is prioritized through a privacy-by-design architecture: personal message data is never transmitted across the network, and local storage is confined to the application's sandboxed filesystem. Technical communications with Google services utilize modern TLS encryption protocols.</p>
+    <p>Message screening and scan history use local processing and Android app storage. App-managed configuration and calendar requests use HTTPS; calendar fetching also limits response size and request time. These measures reduce risk but do not guarantee that software, a device, backups or third-party services are immune to compromise. Keep Android and the App updated, and avoid including unnecessary sensitive details in support messages.</p>
+
 
     <h2 id="childrens-privacy">10. Children's Privacy</h2>
-    <p>The Service is designed for a general audience. There is no intentional collection or solicitation of personal information from children under the age of 13. If any personal information belonging to a child under 13 is brought to our attention, it will be promptly addressed.</p>
+    <p>The Service provides general fraud-awareness information and does not intentionally solicit personal information from children under 13. Third-party technical processing described in section 5 may still occur when the App or website is used. Questions concerning children's information can be sent to the contact address below.</p>
+
 
     <h2 id="policy-changes">11. Policy Changes & Contact Information</h2>
-    <p>This Privacy Policy may be updated periodically by posting the revised version on this page with an updated "Last Updated" date. Continued use of the App following updates constitutes acceptance of the revised policy.</p>
-    <p>For questions, feedback, or inquiries regarding this Privacy Policy, please contact:</p>
-    <ul>
-        <li><strong>Developer:</strong> avih6</li>
-        <li><strong>Support Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
-    </ul>
+    <p>Changes to this policy are published on this page with an updated date. Review the current policy when using new features or submitting information through support.</p>
+    <p><strong>Contact:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></p>
+    <p><a href="/real-or-scam/terms-of-service/">Terms of Service</a> | <a href="/real-or-scam/">App information</a></p>
+
 
     <footer>
-        <p>© 2026 avih6. All rights reserved.</p>
+        <p>© <span data-copyright-year>2026</span> avih6. All rights reserved.</p>
     </footer>
 
     <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
@@ -369,5 +379,6 @@
     }, { passive: true });
   })();
 </script>
+<script>document.querySelectorAll("[data-copyright-year]").forEach(function(el) { el.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>
