@@ -9,18 +9,17 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>תנאי שימוש - אמיתי או עוקץ? זיהוי הונאות</title>
-    <link rel="canonical" href="https://avih6.github.io/real-or-scam/terms-of-service">
+    <title>תנאי שימוש - אמיתי או עוקץ?</title>
     <link rel="icon" type="image/x-icon" href="/real-or-scam/favicon.ico">
+    <link rel="icon" type="image/png" href="/icon-real-or-scam.png">
 
     <style>
-
-        html {
+        html {{
             scroll-behavior: smooth;
             touch-action: manipulation;
-        }
+        }}
 
-        :root {
+        :root {{
             --bg: #ffffff;
             --text: #202124;
             --primary: #1565c0;
@@ -28,18 +27,15 @@
             --border: #ebebeb;
             --card: #ffffff;
             --card-bg: #f8f9fa;
-            --danger-bg: #ffebee;
-            --danger-border: #d32f2f;
-            --danger-text: #b71c1c;
             --toc-bg: #f8f9fa;
             --toc-border: #eee;
             --toc-link: #5f6368;
             --fab-bg: rgba(255, 255, 255, 0.85);
             --fab-border: #eee;
-        }
+        }}
 
-        @media (prefers-color-scheme: dark) {
-            :root {
+        @media (prefers-color-scheme: dark) {{
+            :root {{
                 --bg: #121212;
                 --text: #e8eaed;
                 --primary: #82b1ff;
@@ -47,18 +43,15 @@
                 --border: #333333;
                 --card: #1e1e1e;
                 --card-bg: #1e1e1e;
-                --danger-bg: #370000;
-                --danger-border: #cf6679;
-                --danger-text: #ffb4ab;
                 --toc-bg: #1e1e1e;
                 --toc-border: #333333;
                 --toc-link: #9aa0a6;
                 --fab-bg: rgba(30, 30, 30, 0.85);
                 --fab-border: #333333;
-            }
-        }
+            }}
+        }}
 
-        html.dark-mode {
+        html.dark-mode {{
             --bg: #121212 !important;
             --text: #e8eaed !important;
             --primary: #82b1ff !important;
@@ -66,17 +59,14 @@
             --border: #333333 !important;
             --card: #1e1e1e !important;
             --card-bg: #1e1e1e !important;
-            --danger-bg: #370000 !important;
-            --danger-border: #cf6679 !important;
-            --danger-text: #ffb4ab !important;
             --toc-bg: #1e1e1e !important;
             --toc-border: #333333 !important;
             --toc-link: #9aa0a6 !important;
             --fab-bg: rgba(30, 30, 30, 0.85) !important;
             --fab-border: #333333 !important;
-        }
+        }}
 
-        html.light-mode {
+        html.light-mode {{
             --bg: #ffffff !important;
             --text: #202124 !important;
             --primary: #1565c0 !important;
@@ -84,17 +74,14 @@
             --border: #ebebeb !important;
             --card: #ffffff !important;
             --card-bg: #f8f9fa !important;
-            --danger-bg: #ffebee !important;
-            --danger-border: #d32f2f !important;
-            --danger-text: #b71c1c !important;
             --toc-bg: #f8f9fa !important;
             --toc-border: #eee !important;
             --toc-link: #5f6368 !important;
             --fab-bg: rgba(255, 255, 255, 0.85) !important;
             --fab-border: #eee !important;
-        }
+        }}
 
-        body {
+        body {{
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             line-height: 1.6;
             color: var(--text);
@@ -103,60 +90,52 @@
             padding: 30px 20px 80px;
             background-color: var(--bg);
             transition: background-color 0.3s, color 0.3s;
-        }
+        }}
 
-        .back {
+        .back {{
             text-decoration: none;
             color: var(--primary);
             font-weight: bold;
             display: inline-block;
             margin-bottom: 20px;
-        }
-        .back:hover { text-decoration: underline; }
+        }}
+        .back:hover {{ text-decoration: underline; }}
 
-        h1 { font-size: 2.2em; font-weight: 800; color: var(--primary); margin: 0 0 8px 0; }
-        .subtitle { color: var(--subtitle); margin-top: 0; margin-bottom: 2rem; }
-        h2 { font-size: 1.3em; font-weight: bold; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: var(--text); }
-        h3 { font-size: 1.1em; font-weight: bold; margin-top: 1.5em; color: var(--text); }
-        p { margin-bottom: 1rem; }
-        ul, ol { margin-bottom: 1rem; padding-right: 20px; }
-        li { margin-bottom: 8px; }
-        a { color: var(--primary); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        h1 {{ font-size: 2.2em; font-weight: 800; color: var(--primary); margin: 0 0 8px 0; }}
+        .subtitle {{ color: var(--subtitle); margin-top: 0; margin-bottom: 2rem; }}
+        h2 {{ font-size: 1.3em; font-weight: bold; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: var(--text); }}
+        h3 {{ font-size: 1.1em; font-weight: bold; margin-top: 1.5em; color: var(--text); }}
+        p {{ margin-bottom: 1rem; }}
+        ul, ol {{ margin-bottom: 1rem; padding-right: 20px; }}
+        li {{ margin-bottom: 8px; }}
+        a {{ color: var(--primary); text-decoration: none; }}
+        a:hover {{ text-decoration: underline; }}
 
-        .toc {
+        .toc {{
             background-color: var(--toc-bg);
             padding: 20px 25px;
             border-radius: 12px;
             margin-bottom: 2.5em;
             border: 1px solid var(--toc-border);
-        }
-        .toc h3 { margin-top: 0; color: var(--primary); font-size: 1.2em; }
-        .toc a { color: var(--toc-link); font-weight: 500; }
-        .toc a:hover { color: var(--primary); }
-        .toc ol { margin-bottom: 0; }
+        }}
+        .toc h3 {{ margin-top: 0; color: var(--primary); font-size: 1.2em; }}
+        .toc a {{ color: var(--toc-link); font-weight: 500; }}
+        .toc a:hover {{ color: var(--primary); }}
+        .toc ol {{ margin-bottom: 0; }}
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        footer {
+        footer {{
             margin-top: 50px;
             padding-top: 25px;
             border-top: 1px solid var(--border);
             text-align: center;
             font-size: 0.9em;
             color: var(--subtitle);
-        }
+        }}
 
-        .theme-fab {
+        .theme-fab {{
             position: fixed;
             bottom: 30px;
-            right: 30px;
+            left: 30px;
             background: var(--fab-bg);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -171,127 +150,117 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
             z-index: 1000;
-        }
-        .theme-fab:hover { transform: translateY(-2px); }
-        @media (max-width: 600px) {
-            .theme-fab { bottom: 20px; right: 20px; }
-        }
-
+        }}
+        .theme-fab:hover {{ transform: translateY(-2px); }}
+        @media (max-width: 600px) {{
+            .theme-fab {{ bottom: 20px; left: 20px; }}
+        }}
     </style>
 
     <script>
-      var sunIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1c40f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
-      var moonIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1c40f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+  const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+  const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
-      (function() {
-        var savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-          document.documentElement.classList.add('dark-mode');
-        } else if (savedTheme === 'light') {
-          document.documentElement.classList.add('light-mode');
-        }
-      })();
+  (function() {{
+    var savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {{
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.remove('light-mode');
+    }} else if (savedTheme === 'light') {{
+      document.documentElement.classList.add('light-mode');
+      document.documentElement.classList.remove('dark-mode');
+    }}
+  }})();
 
-      function isCurrentlyDark() {
-        if (document.documentElement.classList.contains('dark-mode')) return true;
-        if (document.documentElement.classList.contains('light-mode')) return false;
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      }
+  function isCurrentlyDark() {{
+    if (document.documentElement.classList.contains('dark-mode')) return true;
+    if (document.documentElement.classList.contains('light-mode')) return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }}
 
-      function updateThemeIcon() {
-        var container = document.getElementById('theme-icon-container');
-        if (container) {
-          container.innerHTML = isCurrentlyDark() ? sunIcon : moonIcon;
-        }
-      }
+  function updateThemeIcon() {{
+    var container = document.getElementById('theme-icon-container');
+    if (container) {{
+      container.innerHTML = isCurrentlyDark() ? sunIcon : moonIcon;
+    }}
+  }}
 
-      function toggleTheme() {
-        var willBeDark = !isCurrentlyDark();
-        if (willBeDark) {
-          document.documentElement.classList.add('dark-mode');
-          document.documentElement.classList.remove('light-mode');
-          localStorage.setItem('theme', 'dark');
-        } else {
-          document.documentElement.classList.add('light-mode');
-          document.documentElement.classList.remove('dark-mode');
-          localStorage.setItem('theme', 'light');
-        }
+  function toggleTheme() {{
+    var willBeDark = !isCurrentlyDark();
+    if (willBeDark) {{
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.remove('light-mode');
+      localStorage.setItem('theme', 'dark');
+    }} else {{
+      document.documentElement.classList.add('light-mode');
+      document.documentElement.classList.remove('dark-mode');
+      localStorage.setItem('theme', 'light');
+    }}
+    updateThemeIcon();
+  }}
+
+  if (window.matchMedia) {{
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {{
+      if (!localStorage.getItem('theme')) {{
         updateThemeIcon();
-      }
+      }}
+    }});
+  }}
 
-      window.addEventListener('DOMContentLoaded', updateThemeIcon);
-    </script>
-
+  window.addEventListener('DOMContentLoaded', updateThemeIcon);
+</script>
 </head>
 <body>
-    <a href="/real-or-scam" class="back">← חזרה לאתר האפליקציה</a>
+    <a href="/real-or-scam" class="back">חזרה לאמיתי או עוקץ? →</a>
 
     <h1>תנאי שימוש</h1>
-    <p class="subtitle">אמיתי או עוקץ? זיהוי הונאות (גרסה 0.77.0)</p>
+    <div class="subtitle">גרסה: 0.77.0 | תאריך עדכון אחרון: 28 בנובמבר 2026</div>
 
     <div class="toc">
-        <h3>תוכן עניינים</h3>
+        <h3>תוכן העניינים</h3>
         <ol>
-            <li><a href="#section-1">קבלת התנאים</a></li>
-            <li><a href="#section-2">מהות השירות ומטרות הדרכה</a></li>
-            <li><a href="#section-3">הודעה אודות מוקדי חירום והשבת כספים</a></li>
-            <li><a href="#section-4">קניין רוחני וייחוס קוד פתוח (Skills IL)</a></li>
-            <li><a href="#section-5">אחריות המשתמש ושימוש מקובל</a></li>
-            <li><a href="#section-6">קישורים חיצוניים וחייגני חירום</a></li>
-            <li><a href="#section-7">היעדר מצגים ואחריות</a></li>
-            <li><a href="#section-8">הגבלת אחריות</a></li>
-            <li><a href="#section-9">שינויים בשירות ועדכונים</a></li>
-            <li><a href="#section-10">דין וסמכות שיפוט</a></li>
-            <li><a href="#section-11">יצירת קשר</a></li>
+            <li><a href="#acceptance">הסכמה לתנאים</a></li>
+            <li><a href="#purpose">מטרת האפליקציה והיקף השירות</a></li>
+            <li><a href="#disclaimer">הגבלת אחריות ואי-מתן ייעוץ משפטי</a></li>
+            <li><a href="#emergency">מודול חירום והנחיות התאוששות</a></li>
+            <li><a href="#ip">קניין רוחני</a></li>
+            <li><a href="#changes">שינויים בשירות ובתנאים</a></li>
+            <li><a href="#contact">יצירת קשר</a></li>
         </ol>
     </div>
 
-    <p><strong>עדכון אחרון:</strong> 28 בנובמבר 2026 (גרסה 0.77.0)</p>
+    <h2 id="acceptance">1. הסכמה לתנאים</h2>
+    <p>הורדה, התקנה או שימוש באפליקציית "אמיתי או עוקץ? זיהוי הונאות" (להלן "האפליקציה") מהווים את הסכמתך המלאה לתנאי שימוש אלה. אם אינך מסכים לתנאים אלה, כולם או חלקם, אינך מורשה לעשות שימוש באפליקציה.</p>
 
-    <h2 id="section-1">1. קבלת התנאים</h2>
-    <p>בעצם ההורדה, ההתקנה, הגישה או השימוש באפליקציית "אמיתי או עוקץ? זיהוי הונאות" (להלן: "האפליקציה"), אתם מביעים את הסכמתכם המלאה להיות כפופים לתנאי שימוש אלה. אם אינכם מסכימים לתנאים, עליכם להסיר את האפליקציה ולהימנע מכל שימוש בה.</p>
+    <h2 id="purpose">2. מטרת האפליקציה והיקף השירות</h2>
+    <p>האפליקציה מיועדת לסייע למשתמשים לזהות דפוסי הונאה מוכרים במסרונים, הודעות מיידיות וקישורים באינטרנט, באמצעות מנוע היוריסטי מקומי הפועל על גבי המכשיר. השירות נועד לספק אינדיקציה ראשונית בלבד ואינו מהווה תחליף לשיקול דעת אישי או לאימות מול הגורמים הרשמיים.</p>
 
-    <h2 id="section-2">2. מהות השירות ומטרות הדרכה</h2>
-    <p>האפליקציה מציעה הערכת סיכון אוטומטית מקומית להודעות טקסט, קישורים, מספרי טלפון ומספרי מעקב חבילות. השירות מיועד ככלי הדרכתי ומניעתי לרווחת הציבור בישראל. תוצרי האפליקציה אינם מהווים חוות דעת משפטית, פיננסית, בנקאית או רגולטורית רשמית.</p>
+    <h2 id="disclaimer">3. הגבלת אחריות ואי-מתן ייעוץ משפטי</h2>
+    <p><strong>חשוב:</strong> האפליקציה, מנוע הבדיקה וכל המידע המוצג בה ניתנים כפי שהם ("AS IS") ללא כל אחריות מכל סוג שהוא:</p>
+    <ul>
+        <li>האפליקציה אינה מתחייבת לזהות 100% מניסיונות ההונאה. רמאים ופושעי סייבר מפתחים שיטות חדשות ללא הרף. הודעה שסווגה כ"לא זוהו סימני עוקץ מוכרים" עלולה בכל זאת להיות הונאה.</li>
+        <li>המידע המוצג באפליקציה אינו מהווה ייעוץ משפטי, ביטוחי, פיננסי או ייעוץ אבטחת מידע מוסמך.</li>
+        <li>המפתח לא יישא בכל אחריות לנזק ישיר, עקיף, תוצאתי או כספי שייגרם כתוצאה משימוש באפליקציה, מהסתמכות על תוצאות הבדיקה או מהיעדר זיהוי של הודעת עוקץ.</li>
+    </ul>
 
-    <h2 id="section-3">3. הודעה אודות מוקדי חירום והשבת כספים</h2>
-    <p>האפליקציה מספקת גישה מהירה לחיוג ישיר למוקדי החירום של הבנקים בישראל, חברות האשראי, משטרת ישראל ומערך הסייבר הלאומי (119). המידע אודות חלון 8 ימי העסקים להשבת כספים מבוסס על סעיף 14 לחוק שירותי תשלום, תשע"ט-2019. האפליקציה אינה פועלת כנציגה, שלוחה או מתווכת מול גוף פיננסי כלשהו.</p>
+    <h2 id="emergency">4. מודול חירום והנחיות התאוששות</h2>
+    <p>הנחיות הפעולה במודול החירום, מספרי הטלפון של מוקדי הבנקים ומערך הסייבר הלאומי, וההסברים אודות סעיף 14 לחוק שירותי תשלום, התשע"ט-2019, נועדו לעזר בלבד. בעת חשד להונאה או שימוש לרעה בכרטיס חיוב, חובתך לפנות מיד ובאופן ישיר לבנק או לחברת האשראי שלך ולמשטרת ישראל.</p>
 
-    <h2 id="section-4">4. קניין רוחני וייחוס קוד פתוח (Skills IL)</h2>
-    <p>מנוע הכללים פותח בשיתוף ידע ממאגר הקוד הפתוח של Skills IL (ברישיון MIT). כלל העיצובים, הקוד והנכסים המקוריים של האפליקציה מוגנים בזכויות יוצרים. שמות גופים, בנקים ורשויות מוזכרים אך ורק לצורך זיהוי התחזות והגנה מפני פישינג.</p>
+    <h2 id="ip">5. קניין רוחני</h2>
+    <p>כל זכויות הקניין הרוחני באפליקציה, בקוד המקור, בממשק המשתמש, בעיצוב ובטקסטים שייכות למפתח. ספריות קוד פתוח המשולבות באפליקציה כפופות לרישיונות המקוריים שלהן (כמפורט במסך "ייחוס קוד פתוח ורישיונות").</p>
 
-    <h2 id="section-5">5. אחריות המשתמש ושימוש מקובל</h2>
-    <p>השימוש באפליקציה מותר לצרכים אישיים והגנתיים בלבד. חל איסור מוחלט לבצע הנדסה לאחור, לשבש את פעילות האפליקציה או להשתמש בה לכל מטרה בלתי חוקית.</p>
+    <h2 id="changes">6. שינויים בשירות ובתנאים</h2>
+    <p>המפתח שומר לעצמו את הזכות לעדכן או לשנות תנאים אלה מעת לעת. המשך השימוש באפליקציה לאחר עדכון התנאים מהווה הסכמה לתנאים המעודכנים.</p>
 
-    <h2 id="section-6">6. קישורים חיצוניים וחייגני חירום</h2>
-    <p>האפליקציה מאפשרת חיוג ישיר למספרי חירום ופתיחת קישורים לאתרים רשמיים (כגון טופס תלונות מקוון של משטרת ישראל). איננו אחראים לפעילותן, זמינותן או תוכנן של מערכות צד שלישי אלו.</p>
-
-    <h2 id="section-7">7. היעדר מצגים ואחריות</h2>
-    <p>האפליקציה מסופקת על בסיס "AS IS". על אף המאמץ להבטיח זיהוי מדויק, אין התחייבות לכך שכל הודעת עוקץ תסווג ככזו, או שהודעות תקינות לעולם לא יעוררו התראה של זהירות נדרשת.</p>
-
-    <h2 id="section-8">8. הגבלת אחריות</h2>
-    <p>במידה המרבית המותרת על פי דין, avih6 לא תישא באחריות לכל נזק ישיר, עקיף, תוצאתי או כספי שייגרם כתוצאה משימוש באפליקציה או מהסתמכות על תוצאות האבחון.</p>
-
-    <h2 id="section-9">9. שינויים בשירות ועדכונים</h2>
-    <p>אנו שומרים לעצמנו את הזכות לעדכן, לשנות או להפסיק את השירות בכל עת ללא הודעה מוקדמת.</p>
-
-    <h2 id="section-10">10. דין וסמכות שיפוט</h2>
-    <p>על תנאי שימוש אלה יחולו אך ורק דיני מדינת ישראל, וסמכות השיפוט הבלעדית בכל עניין נתונה לבתי המשפט המוסמכים בישראל.</p>
-
-    <h2 id="section-11">11. יצירת קשר</h2>
-    <p>לשאלות או בירורים בנוגע לתנאי שימוש אלה, ניתן לפנות לכתובת:</p>
-    <p><strong>דוא"ל:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></p>
+    <h2 id="contact">7. יצירת קשר</h2>
+    <p>בכל שאלה או פנייה בנוגע לתנאי שימוש אלה, ניתן ליצור קשר באמצעות דוא"ל לכתובת: <strong>av6development@gmail.com</strong>.</p>
 
     <footer>
-        <p>&copy; <span id="year">2026</span> avih6. כל הזכויות שמורות.</p>
+        <p>© 2026 avih6. כל הזכויות שמורות.</p>
     </footer>
 
-    <button id="theme-btn" class="theme-fab" onclick="toggleTheme()" aria-label="החלף מצב תצוגה" title="החלף מצב תצוגה">
+    <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="החלפת מצב תצוגה">
         <span id="theme-icon-container"></span>
     </button>
-
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
 </body>
 </html>

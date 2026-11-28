@@ -9,18 +9,17 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מדיניות פרטיות - אמיתי או עוקץ? זיהוי הונאות</title>
-    <link rel="canonical" href="https://avih6.github.io/real-or-scam/privacy-policy">
+    <title>מדיניות פרטיות - אמיתי או עוקץ?</title>
     <link rel="icon" type="image/x-icon" href="/real-or-scam/favicon.ico">
+    <link rel="icon" type="image/png" href="/icon-real-or-scam.png">
 
     <style>
-
-        html {
+        html {{
             scroll-behavior: smooth;
             touch-action: manipulation;
-        }
+        }}
 
-        :root {
+        :root {{
             --bg: #ffffff;
             --text: #202124;
             --primary: #1565c0;
@@ -28,18 +27,15 @@
             --border: #ebebeb;
             --card: #ffffff;
             --card-bg: #f8f9fa;
-            --danger-bg: #ffebee;
-            --danger-border: #d32f2f;
-            --danger-text: #b71c1c;
             --toc-bg: #f8f9fa;
             --toc-border: #eee;
             --toc-link: #5f6368;
             --fab-bg: rgba(255, 255, 255, 0.85);
             --fab-border: #eee;
-        }
+        }}
 
-        @media (prefers-color-scheme: dark) {
-            :root {
+        @media (prefers-color-scheme: dark) {{
+            :root {{
                 --bg: #121212;
                 --text: #e8eaed;
                 --primary: #82b1ff;
@@ -47,18 +43,15 @@
                 --border: #333333;
                 --card: #1e1e1e;
                 --card-bg: #1e1e1e;
-                --danger-bg: #370000;
-                --danger-border: #cf6679;
-                --danger-text: #ffb4ab;
                 --toc-bg: #1e1e1e;
                 --toc-border: #333333;
                 --toc-link: #9aa0a6;
                 --fab-bg: rgba(30, 30, 30, 0.85);
                 --fab-border: #333333;
-            }
-        }
+            }}
+        }}
 
-        html.dark-mode {
+        html.dark-mode {{
             --bg: #121212 !important;
             --text: #e8eaed !important;
             --primary: #82b1ff !important;
@@ -66,17 +59,14 @@
             --border: #333333 !important;
             --card: #1e1e1e !important;
             --card-bg: #1e1e1e !important;
-            --danger-bg: #370000 !important;
-            --danger-border: #cf6679 !important;
-            --danger-text: #ffb4ab !important;
             --toc-bg: #1e1e1e !important;
             --toc-border: #333333 !important;
             --toc-link: #9aa0a6 !important;
             --fab-bg: rgba(30, 30, 30, 0.85) !important;
             --fab-border: #333333 !important;
-        }
+        }}
 
-        html.light-mode {
+        html.light-mode {{
             --bg: #ffffff !important;
             --text: #202124 !important;
             --primary: #1565c0 !important;
@@ -84,17 +74,14 @@
             --border: #ebebeb !important;
             --card: #ffffff !important;
             --card-bg: #f8f9fa !important;
-            --danger-bg: #ffebee !important;
-            --danger-border: #d32f2f !important;
-            --danger-text: #b71c1c !important;
             --toc-bg: #f8f9fa !important;
             --toc-border: #eee !important;
             --toc-link: #5f6368 !important;
             --fab-bg: rgba(255, 255, 255, 0.85) !important;
             --fab-border: #eee !important;
-        }
+        }}
 
-        body {
+        body {{
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             line-height: 1.6;
             color: var(--text);
@@ -103,60 +90,52 @@
             padding: 30px 20px 80px;
             background-color: var(--bg);
             transition: background-color 0.3s, color 0.3s;
-        }
+        }}
 
-        .back {
+        .back {{
             text-decoration: none;
             color: var(--primary);
             font-weight: bold;
             display: inline-block;
             margin-bottom: 20px;
-        }
-        .back:hover { text-decoration: underline; }
+        }}
+        .back:hover {{ text-decoration: underline; }}
 
-        h1 { font-size: 2.2em; font-weight: 800; color: var(--primary); margin: 0 0 8px 0; }
-        .subtitle { color: var(--subtitle); margin-top: 0; margin-bottom: 2rem; }
-        h2 { font-size: 1.3em; font-weight: bold; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: var(--text); }
-        h3 { font-size: 1.1em; font-weight: bold; margin-top: 1.5em; color: var(--text); }
-        p { margin-bottom: 1rem; }
-        ul, ol { margin-bottom: 1rem; padding-right: 20px; }
-        li { margin-bottom: 8px; }
-        a { color: var(--primary); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        h1 {{ font-size: 2.2em; font-weight: 800; color: var(--primary); margin: 0 0 8px 0; }}
+        .subtitle {{ color: var(--subtitle); margin-top: 0; margin-bottom: 2rem; }}
+        h2 {{ font-size: 1.3em; font-weight: bold; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: var(--text); }}
+        h3 {{ font-size: 1.1em; font-weight: bold; margin-top: 1.5em; color: var(--text); }}
+        p {{ margin-bottom: 1rem; }}
+        ul, ol {{ margin-bottom: 1rem; padding-right: 20px; }}
+        li {{ margin-bottom: 8px; }}
+        a {{ color: var(--primary); text-decoration: none; }}
+        a:hover {{ text-decoration: underline; }}
 
-        .toc {
+        .toc {{
             background-color: var(--toc-bg);
             padding: 20px 25px;
             border-radius: 12px;
             margin-bottom: 2.5em;
             border: 1px solid var(--toc-border);
-        }
-        .toc h3 { margin-top: 0; color: var(--primary); font-size: 1.2em; }
-        .toc a { color: var(--toc-link); font-weight: 500; }
-        .toc a:hover { color: var(--primary); }
-        .toc ol { margin-bottom: 0; }
+        }}
+        .toc h3 {{ margin-top: 0; color: var(--primary); font-size: 1.2em; }}
+        .toc a {{ color: var(--toc-link); font-weight: 500; }}
+        .toc a:hover {{ color: var(--primary); }}
+        .toc ol {{ margin-bottom: 0; }}
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        footer {
+        footer {{
             margin-top: 50px;
             padding-top: 25px;
             border-top: 1px solid var(--border);
             text-align: center;
             font-size: 0.9em;
             color: var(--subtitle);
-        }
+        }}
 
-        .theme-fab {
+        .theme-fab {{
             position: fixed;
             bottom: 30px;
-            right: 30px;
+            left: 30px;
             background: var(--fab-bg);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -171,137 +150,120 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
             z-index: 1000;
-        }
-        .theme-fab:hover { transform: translateY(-2px); }
-        @media (max-width: 600px) {
-            .theme-fab { bottom: 20px; right: 20px; }
-        }
-
+        }}
+        .theme-fab:hover {{ transform: translateY(-2px); }}
+        @media (max-width: 600px) {{
+            .theme-fab {{ bottom: 20px; left: 20px; }}
+        }}
     </style>
 
     <script>
-      var sunIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1c40f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
-      var moonIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1c40f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+  const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+  const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
-      (function() {
-        var savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-          document.documentElement.classList.add('dark-mode');
-        } else if (savedTheme === 'light') {
-          document.documentElement.classList.add('light-mode');
-        }
-      })();
+  (function() {{
+    var savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {{
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.remove('light-mode');
+    }} else if (savedTheme === 'light') {{
+      document.documentElement.classList.add('light-mode');
+      document.documentElement.classList.remove('dark-mode');
+    }}
+  }})();
 
-      function isCurrentlyDark() {
-        if (document.documentElement.classList.contains('dark-mode')) return true;
-        if (document.documentElement.classList.contains('light-mode')) return false;
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      }
+  function isCurrentlyDark() {{
+    if (document.documentElement.classList.contains('dark-mode')) return true;
+    if (document.documentElement.classList.contains('light-mode')) return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }}
 
-      function updateThemeIcon() {
-        var container = document.getElementById('theme-icon-container');
-        if (container) {
-          container.innerHTML = isCurrentlyDark() ? sunIcon : moonIcon;
-        }
-      }
+  function updateThemeIcon() {{
+    var container = document.getElementById('theme-icon-container');
+    if (container) {{
+      container.innerHTML = isCurrentlyDark() ? sunIcon : moonIcon;
+    }}
+  }}
 
-      function toggleTheme() {
-        var willBeDark = !isCurrentlyDark();
-        if (willBeDark) {
-          document.documentElement.classList.add('dark-mode');
-          document.documentElement.classList.remove('light-mode');
-          localStorage.setItem('theme', 'dark');
-        } else {
-          document.documentElement.classList.add('light-mode');
-          document.documentElement.classList.remove('dark-mode');
-          localStorage.setItem('theme', 'light');
-        }
+  function toggleTheme() {{
+    var willBeDark = !isCurrentlyDark();
+    if (willBeDark) {{
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.remove('light-mode');
+      localStorage.setItem('theme', 'dark');
+    }} else {{
+      document.documentElement.classList.add('light-mode');
+      document.documentElement.classList.remove('dark-mode');
+      localStorage.setItem('theme', 'light');
+    }}
+    updateThemeIcon();
+  }}
+
+  if (window.matchMedia) {{
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {{
+      if (!localStorage.getItem('theme')) {{
         updateThemeIcon();
-      }
+      }}
+    }});
+  }}
 
-      window.addEventListener('DOMContentLoaded', updateThemeIcon);
-    </script>
-
+  window.addEventListener('DOMContentLoaded', updateThemeIcon);
+</script>
 </head>
 <body>
-    <a href="/real-or-scam" class="back">← חזרה לאתר האפליקציה</a>
+    <a href="/real-or-scam" class="back">חזרה לאמיתי או עוקץ? →</a>
 
     <h1>מדיניות פרטיות</h1>
-    <p class="subtitle">אמיתי או עוקץ? זיהוי הונאות (גרסה 0.77.0)</p>
+    <div class="subtitle">גרסה: 0.77.0 | תאריך עדכון אחרון: 28 בנובמבר 2026</div>
 
     <div class="toc">
-        <h3>תוכן עניינים</h3>
+        <h3>תוכן העניינים</h3>
         <ol>
-            <li><a href="#section-1">סקירה ועקרונות יסוד</a></li>
-            <li><a href="#section-2">הודעת הבהרה ואבטחת מידע</a></li>
-            <li><a href="#section-3">עיבוד נתונים מקומי מלא (100% On-Device)</a></li>
-            <li><a href="#section-4">שירותי צד שלישי ופרסום</a></li>
-            <li><a href="#section-5">ערוץ הפצה רשמי</a></li>
-            <li><a href="#section-6">זכויות המשתמש וניהול נתונים מקומי</a></li>
-            <li><a href="#section-7">אבטחת מידע</a></li>
-            <li><a href="#section-8">פרטיות קטינים</a></li>
-            <li><a href="#section-9">ציות לחוק הישראלי ולסטנדרטים בינלאומיים</a></li>
-            <li><a href="#section-10">שינויים במדיניות הפרטיות</a></li>
-            <li><a href="#section-11">יצירת קשר</a></li>
+            <li><a href="#overview">סקירה כללית ועקרון Offline-First</a></li>
+            <li><a href="#data-collection">מידע שאינו נאסף</a></li>
+            <li><a href="#local-storage">אחסון נתונים מקומי במכשיר</a></li>
+            <li><a href="#third-party">שירותי צד שלישי (Google AdMob ו-Firebase)</a></li>
+            <li><a href="#permissions">הרשאות מכשיר</a></li>
+            <li><a href="#contact">יצירת קשר</a></li>
         </ol>
     </div>
 
-    <p><strong>עדכון אחרון:</strong> 28 בנובמבר 2026 (גרסה 0.77.0)</p>
+    <h2 id="overview">1. סקירה כללית ועקרון Offline-First</h2>
+    <p>אפליקציית "אמיתי או עוקץ? זיהוי הונאות" (להלן "האפליקציה") פותחה מתוך מחויבות עליונה לשמירה קפדנית על פרטיות המשתמש. כל מנוע האבחון והזיהוי של הודעות חשודות פועל בגישת Offline-First: ניתוח הטקסט, הקישורים, מספרי הטלפון ומספרי המעקב מבוצע באופן מלא ומקומי על גבי המכשיר עצמו בלבד, ללא שליחת תוכן ההודעות לשום שרת חיצוני.</p>
 
-    <h2 id="section-1">1. סקירה ועקרונות יסוד</h2>
-    <p>אפליקציית "אמיתי או עוקץ? זיהוי הונאות" (להלן: "האפליקציה") פותחה ככלי עזר והגנה בתחום אבטחת המידע עבור מכשירי אנדרואיד. שירות זה ניתן ללא תשלום ומסופק "כמות שהוא" (AS IS).</p>
-    <p>האפליקציה פועלת לפי עקרון פרטיות מוחלט של <strong>100% Offline-First</strong>: בדיקת הודעות, ניתוח קישורים, בדיקת מספרי טלפון ואימות מספרי מעקב מתבצעים כולם באופן מקומי לחלוטין על גבי מעבד המכשיר שלכם. האפליקציה אינה דורשת הרשמה, אינה יוצרת חשבונות משתמש בענן, ולעולם אינה מעלה או משדרת את תוכן ההודעות או לוח ההעתקה שלכם לשרתים חיצוניים.</p>
-
-    <h2 id="section-2">2. הודעת הבהרה ואבטחת מידע</h2>
-    <p>האפליקציה מספקת הערכות סיכון היוריסטיות המבוססות על דפוסי הונאות נפוצים בישראל ובעולם. השירות נועד ככלי עזר חינוכי ומניעתי. גורמי עוקץ מפתחים שיטות חדשות ללא הרף, ואף כלי אוטומטי אינו יכול להבטיח זיהוי מוחלט של כל ניסיון הונאה. חובה על המשתמשים לאמת עסקאות ופניות באופן עצמאי מול הגופים הרשמיים.</p>
-
-    <h2 id="section-3">3. עיבוד נתונים מקומי מלא (100% On-Device)</h2>
-    <p>בעת הדבקת הודעה, הקלדת מספר מעקב או שיתוף טקסט דרך תפריט השיתוף של אנדרואיד (Direct Share), כל העיבוד נעשה בזיכרון המקומי של המכשיר בלבד:</p>
+    <h2 id="data-collection">2. מידע שאינו נאסף</h2>
+    <p>האפליקציה אינה אוספת, אינה שומרת ואינה מעבירה שום מידע אישי מזהה אודותיך:</p>
     <ul>
-        <li><strong>ללא שידור הודעות לרשת:</strong> תוכן ההודעות שנבדק אינו מועבר לשום שרת, מודל שפה חיצוני או מאגר נתונים מרוחק.</li>
-        <li><strong>היסטוריית בדיקות מקומית בלבד:</strong> לרווחת המשתמש, תוצאות הבדיקה האחרונות נשמרות אך ורק בזיכרון המקומי של המכשיר (DataStore). ניתן למחוק כל בדיקה בודדת או לנקות את כל ההיסטוריה בכל עת.</li>
-        <li><strong>גישה ללוח ההעתקה:</strong> האפליקציה ניגשת ללוח רק בעת לחיצה יזומה ומפורשת על כפתור "הדבק מהלוח".</li>
+        <li>תוכן ההודעות או הטקסט שאתה מזין או משתף לבדיקה אינו מועבר לעולם מחוץ למכשירך.</li>
+        <li>האפליקציה אינה דורשת רישום, חשבון, כתובת דוא"ל, מספר טלפון או פרטי זיהוי אישיים.</li>
+        <li>האפליקציה אינה ניגשת ליומני שיחות, רשימת אנשי קשר, מיקום GPS או הודעות ה-SMS הפרטיות שלך ללא פעולת שיתוף יזומה על ידך.</li>
     </ul>
 
-    <h2 id="section-4">4. שירותי צד שלישי ופרסום</h2>
-    <p>האפליקציה עושה שימוש מצומצם ברכיבי Google Play לצורך תחזוקה תקינה:</p>
+    <h2 id="local-storage">3. אחסון נתונים מקומי במכשיר</h2>
+    <p>היסטוריית הבדיקות והעדפות התצוגה (מצב כהה או בהיר) נשמרות אך ורק בזיכרון המקומי והמאובטח של האפליקציה במכשירך (באמצעות Jetpack DataStore / Room). נתונים אלה נשארים תחת שליטתך המלאה וניתנים למחיקה בכל עת בלחיצת כפתור אחת מתוך מסך היסטוריית הבדיקות, או בעת הסרת האפליקציה מהמכשיר.</p>
+
+    <h2 id="third-party">4. שירותי צד שלישי (Google AdMob ו-Firebase)</h2>
+    <p>האפליקציה משתמשת בספריות צד שלישי מבית Google לצורך הצגת מודעות ועדכון תצורת מערכת מרחוק:</p>
     <ul>
-        <li><strong>Google AdMob:</strong> באפליקציה עשוי להופיע באנר פרסומי סטטי בתחתית המסך הראשי בלבד. שירות זה פועל לפי מדיניות הפרטיות של Google ואינו מקבל שום גישה להודעות, לקישורים או לתוצאות הבדיקה שלכם.</li>
-        <li><strong>Firebase Remote Config:</strong> משמש לקריאת הגדרות תפעוליות כלליות (כגון הצגת הבאנר) ללא זיהוי אישי.</li>
+        <li><strong>Google AdMob:</strong> לצורך הצגת מודעות עשוי להיאסף מידע טכני לא-מזהה אודות המכשיר (כגון מזהה פרסום אנונימי ונתוני אבחון רשת) בהתאם למדיניות הפרטיות של Google. תוכן ההודעות הנבדקות אינו משותף בשום צורה עם שירות הפרסום.</li>
+        <li><strong>Firebase Remote Config:</strong> משמש לקבלת עדכוני חוקים ומזהי בטיחות כלליים ללא צורך בהעברת מידע אישי.</li>
     </ul>
 
-    <h2 id="section-5">5. ערוץ הפצה רשמי</h2>
-    <p>האפליקציה מופצת באופן רשמי אך ורק דרך חנות Google Play. אין להוריד או להתקין קובצי APK ממקורות צד שלישי שאינם מוכרים, מחשש להתקנת גרסאות שעברו שינוי זדוני.</p>
+    <h2 id="permissions">5. הרשאות מכשיר</h2>
+    <p>האפליקציה דורשת הרשאות גישה מינימליות בלבד:</p>
+    <ul>
+        <li><strong>גישה לרשת האינטרנט (INTERNET):</strong> נדרשת לצורך טעינת מודעות AdMob, עדכוני Remote Config ופתיחת קישורים חיצוניים יזומים (כגון מעקב רשמי באתר דואר ישראל או טופס תלונה מקוון במשטרה). ניתוח ההודעות עצמו אינו עושה שימוש באינטרנט ופועל גם במצב טיסה מלא.</li>
+    </ul>
 
-    <h2 id="section-6">6. זכויות המשתמש וניהול נתונים מקומי</h2>
-    <p>מאחר שכל היסטוריית הבדיקות נשמרת מקומית במכשירכם בלבד, השליטה המלאה בנתונים נתונה בידיכם. ניתן למחוק פריטים ישירות ממסך האפליקציה, ואיפוס נתוני האפליקציה בהגדרות המכשיר או הסרתה מוחקים את כל הנתונים לצמיתות.</p>
-
-    <h2 id="section-7">7. אבטחת מידע</h2>
-    <p>העיבוד המקומי של כלל הכללים מונע את הסיכון ליירוט מידע רגיש בעת מעבר ברשת ומבטיח כי תוכן ההודעות נשאר חסוי לחלוטין ברשותכם.</p>
-
-    <h2 id="section-8">8. פרטיות קטינים</h2>
-    <p>האפליקציה אינה מכוונת לילדים מתחת לגיל 13 ואינה אוספת ביודעין שום מידע מזהה מקטינים.</p>
-
-    <h2 id="section-9">9. ציות לחוק הישראלי ולסטנדרטים בינלאומיים</h2>
-    <p>האפליקציה פועלת בהתאם להוראות חוק הגנת הפרטיות, התשמ"א-1981. המידע המוצג אודות אחריות בנקים וחברות תשלומים מבוסס על סעיף 14 לחוק שירותי תשלום, תשע"ט-2019.</p>
-
-    <h2 id="section-10">10. שינויים במדיניות הפרטיות</h2>
-    <p>מדיניות זו עשויה להתעדכן מעת לעת בהתאם להתפתחויות טכנולוגיות או דרישות החוק. כל עדכון יפורסם בעמוד זה בציון מספר הגרסה ותאריך העדכון.</p>
-
-    <h2 id="section-11">11. יצירת קשר</h2>
-    <p>לפניות, שאלות או בירורים בנושאי פרטיות ואבטחת מידע, ניתן לפנות לכתובת:</p>
-    <p><strong>דוא"ל:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></p>
+    <h2 id="contact">6. יצירת קשר</h2>
+    <p>לשאלות, הבהרות או בירורים בנוגע למדיניות פרטיות זו, ניתן לפנות באמצעות דוא"ל לכתובת: <strong>av6development@gmail.com</strong>.</p>
 
     <footer>
-        <p>&copy; <span id="year">2026</span> avih6. כל הזכויות שמורות.</p>
+        <p>© 2026 avih6. כל הזכויות שמורות.</p>
     </footer>
 
-    <button id="theme-btn" class="theme-fab" onclick="toggleTheme()" aria-label="החלף מצב תצוגה" title="החלף מצב תצוגה">
+    <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="החלפת מצב תצוגה">
         <span id="theme-icon-container"></span>
     </button>
-
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
 </body>
 </html>
