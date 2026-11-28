@@ -1,0 +1,275 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta name="robots" content="noindex, follow">
+    <script>
+      if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
+        window.history.replaceState(null, '', window.location.pathname.slice(0, -1) + window.location.search + window.location.hash);
+      }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Real or Scam?</title>
+    <link rel="canonical" href="https://avih6.github.io/real-or-scam/terms-of-service">
+    <link rel="icon" type="image/x-icon" href="/real-or-scam/favicon.ico">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            touch-action: manipulation;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #202124;
+            --primary: #1565c0;
+            --subtitle: #5f6368;
+            --border: #ebebeb;
+            --card: #ffffff;
+            --card-bg: #ffffff;
+            --toc-bg: #f8f9fa;
+            --toc-border: #eee;
+            --toc-link: #5f6368;
+            --warning-bg: #fef7e0;
+            --warning-border: #f9ab00;
+            --warning-text: #202124;
+            --btn-border: #1565c0;
+            --fab-bg: rgba(255, 255, 255, 0.85);
+            --fab-border: #eee;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --text: #e8eaed;
+                --primary: #82b1ff;
+                --subtitle: #9aa0a6;
+                --border: #333333;
+                --card: #1e1e1e;
+                --card-bg: #1e1e1e;
+                --toc-bg: #1e1e1e;
+                --toc-border: #333333;
+                --toc-link: #9aa0a6;
+                --warning-bg: #3c2f00;
+                --warning-border: #f9ab00;
+                --warning-text: #ffd54f;
+                --btn-border: #82b1ff;
+                --fab-bg: rgba(30, 30, 30, 0.85);
+                --fab-border: #333333;
+            }
+        }
+
+        html.dark-mode {
+            --bg: #121212 !important;
+            --text: #e8eaed !important;
+            --primary: #82b1ff !important;
+            --subtitle: #9aa0a6 !important;
+            --border: #333333 !important;
+            --card: #1e1e1e !important;
+            --card-bg: #1e1e1e !important;
+            --toc-bg: #1e1e1e !important;
+            --toc-border: #333333 !important;
+            --toc-link: #9aa0a6 !important;
+            --warning-bg: #3c2f00 !important;
+            --warning-border: #f9ab00 !important;
+            --warning-text: #ffd54f !important;
+            --btn-border: #82b1ff !important;
+            --fab-bg: rgba(30, 30, 30, 0.85) !important;
+            --fab-border: #333333 !important;
+        }
+
+        html.light-mode {
+            --bg: #ffffff !important;
+            --text: #202124 !important;
+            --primary: #1565c0 !important;
+            --subtitle: #5f6368 !important;
+            --border: #ebebeb !important;
+            --card: #ffffff !important;
+            --card-bg: #ffffff !important;
+            --toc-bg: #f8f9fa !important;
+            --toc-border: #eee !important;
+            --toc-link: #5f6368 !important;
+            --warning-bg: #fef7e0 !important;
+            --warning-border: #f9ab00 !important;
+            --warning-text: #202124 !important;
+            --btn-border: #1565c0 !important;
+            --fab-bg: rgba(255, 255, 255, 0.85) !important;
+            --fab-border: #eee !important;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
+            line-height: 1.6; 
+            color: var(--text); 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 40px 20px; 
+            background-color: var(--bg);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        h1 { font-size: 2.2em; font-weight: 800; color: var(--primary); margin-bottom: 5px; }
+        .subtitle { color: var(--subtitle); margin-top: 0; margin-bottom: 2rem; }
+        h2 { font-size: 1.3em; font-weight: bold; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: var(--text); }
+        h3 { font-size: 1.1em; font-weight: bold; margin-top: 1.5em; color: var(--text); }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin-bottom: 1rem; padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        .back { text-decoration: none; color: var(--primary); font-weight: bold; display: inline-block; margin-bottom: 20px; }
+        .back:hover { text-decoration: underline; }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .toc { 
+            background-color: var(--toc-bg); 
+            padding: 20px 25px; 
+            border-radius: 12px; 
+            margin-bottom: 2.5em; 
+            border: 1px solid var(--toc-border);
+            transition: background-color 0.3s, border 0.3s;
+        }
+        .toc h3 { margin-top: 0; color: var(--primary); font-size: 1.2em; }
+        .toc a { color: var(--toc-link); font-weight: 500; }
+        .toc a:hover { color: var(--primary); }
+        .toc ol { margin-bottom: 0; }
+        
+        .theme-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--fab-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--fab-border);
+            border-radius: 12px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .theme-fab:hover { transform: translateY(-2px); }
+        @media (max-width: 600px) {
+            .theme-fab { bottom: 20px; right: 20px; }
+        }
+    </style>
+
+    <script>
+      var sunIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1c40f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+      var moonIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1c40f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+      (function() {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark-mode');
+        } else if (savedTheme === 'light') {
+          document.documentElement.classList.add('light-mode');
+        }
+      })();
+
+      function isCurrentlyDark() {
+        if (document.documentElement.classList.contains('dark-mode')) return true;
+        if (document.documentElement.classList.contains('light-mode')) return false;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+
+      function updateThemeIcon() {
+        var container = document.getElementById('theme-icon-container');
+        if (container) {
+          container.innerHTML = isCurrentlyDark() ? sunIcon : moonIcon;
+        }
+      }
+
+      function toggleTheme() {
+        var willBeDark = !isCurrentlyDark();
+        if (willBeDark) {
+          document.documentElement.classList.add('dark-mode');
+          document.documentElement.classList.remove('light-mode');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          document.documentElement.classList.add('light-mode');
+          document.documentElement.classList.remove('dark-mode');
+          localStorage.setItem('theme', 'light');
+        }
+        updateThemeIcon();
+      }
+
+      window.addEventListener('DOMContentLoaded', updateThemeIcon);
+    </script>
+</head>
+<body>
+
+    <a href="/real-or-scam" class="back">ג† Back to App Site</a>
+
+    <h1>Terms of Service</h1>
+    <p class="subtitle">Real or Scam? (׳׳׳™׳×׳™ ׳׳• ׳¢׳•׳§׳¥? ׳-׳™׳”׳•׳™ ׳”׳•׳ ׳׳•׳×)</p>
+
+    <div class="toc">
+        <h3>Table of Contents</h3>
+        <ol>
+            <li><a href="#acceptance">1. Acceptance of Terms</a></li>
+            <li><a href="#service-description">2. Description of Service & Educational Purpose</a></li>
+            <li><a href="#emergency-protocol">3. Emergency Protocol & Statutory Refund Notice</a></li>
+            <li><a href="#intellectual-property">4. Intellectual Property & Open-Source MIT Attribution</a></li>
+            <li><a href="#user-responsibilities">5. User Responsibilities & Acceptable Use</a></li>
+            <li><a href="#external-links">6. Third-Party Links & External Dialers</a></li>
+            <li><a href="#disclaimer">7. Disclaimer of Warranties</a></li>
+            <li><a href="#liability">8. Limitation of Liability</a></li>
+            <li><a href="#modifications">9. Modifications to the Service</a></li>
+            <li><a href="#governing-law">10. Governing Law & Jurisdiction</a></li>
+            <li><a href="#contact">11. Contact Information</a></li>
+        </ol>
+    </div>
+
+    <p><strong>Effective Date:</strong> November 28, 2026</p>
+
+    <h2 id="acceptance">1. Acceptance of Terms</h2>
+    <p>By downloading, installing, accessing, or using the "Real or Scam?" (׳׳׳™׳×׳™ ׳׳• ׳¢׳•׳§׳¥? ׳-׳™׳”׳•׳™ ׳”׳•׳ ׳׳•׳×) mobile application (the "App"), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not install or use the App.</p>
+
+    <h2 id="service-description">2. Description of Service & Educational Purpose</h2>
+    <p>The App provides heuristic risk assessments of text messages, URLs, phone numbers, and package tracking codes. The service is designed as an informational and educational tool to enhance personal cybersecurity awareness in Israel. The App does not constitute legal, financial, banking, or official regulatory advice.</p>
+
+    <h2 id="emergency-protocol">3. Emergency Protocol & Statutory Refund Notice</h2>
+    <p>The App includes direct telephone dialers to emergency hotlines of commercial banks, credit card issuers, Israel Police, and the National Cyber Directorate (119). Information regarding statutory chargeback windows references Section 14 of the Payment Services Law, 5779-2019. The App does not act as an agent, mediator, or representative of any financial institution or governmental authority.</p>
+
+    <h2 id="intellectual-property">4. Intellectual Property & Open-Source MIT Attribution</h2>
+    <p>The heuristic rule engine was developed leveraging open knowledge and heuristics from the MIT-licensed open-source repository of Skills IL. All code, design, and original assets of the App are protected by applicable intellectual property laws. Third-party brand names (such as banks or public agencies) are referenced solely for identification and phishing detection purposes.</p>
+
+    <h2 id="user-responsibilities">5. User Responsibilities & Acceptable Use</h2>
+    <p>You agree to use the App solely for personal, non-commercial security verification. You must not attempt to reverse engineer, decompile, or misuse the App, nor use the App in connection with any malicious activity or fraudulent scheme.</p>
+
+    <h2 id="external-links">6. Third-Party Links & External Dialers</h2>
+    <p>The App facilitates external calls to verified emergency hotlines and navigation to official government portals (such as the Israel Police online reporting form). We are not responsible for the availability, operation, or terms of third-party telephone networks or external websites.</p>
+
+    <h2 id="disclaimer">7. Disclaimer of Warranties</h2>
+    <p>The App is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind. While the heuristic engine targets high accuracy, we do not warrant that all fraudulent messages will be identified or that benign messages will never trigger a cautionary indicator.</p>
+
+    <h2 id="liability">8. Limitation of Liability</h2>
+    <p>To the maximum extent permitted under applicable law, avih6 shall not be liable for any direct, indirect, incidental, special, or consequential damages resulting from the use or inability to use the App, reliance on risk scores, or actions taken following an alleged fraud event.</p>
+
+    <h2 id="modifications">9. Modifications to the Service</h2>
+    <p>We reserve the right to update, modify, or discontinue the App or any feature therein at any time without prior notice.</p>
+
+    <h2 id="governing-law">10. Governing Law & Jurisdiction</h2>
+    <p>These Terms shall be governed by and construed in accordance with the laws of the State of Israel, without giving effect to any principles of conflicts of law.</p>
+
+    <h2 id="contact">11. Contact Information</h2>
+    <p>For questions or inquiries regarding these Terms of Service, contact:</p>
+    <p><strong>Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></p>
+
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 40px 0 20px;">
+    <p style="text-align: center; color: var(--subtitle); font-size: 0.9em;">
+        &copy; <span id="year">2026</span> avih6. All rights reserved.
+    </p>
+
+    <button id="theme-btn" class="theme-fab" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle theme">
+        <span id="theme-icon-container"></span>
+    </button>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
