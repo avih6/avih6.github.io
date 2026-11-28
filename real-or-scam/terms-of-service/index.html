@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-    <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="noindex, follow">
     <script>
       if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
         window.history.replaceState(null, '', window.location.pathname.slice(0, -1) + window.location.search + window.location.hash);
@@ -9,7 +9,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>תנאי שימוש - אמיתי או עוקץ?</title>
+    <title>Terms of Service - Real or Scam?</title>
     
     <link rel="icon" type="image/x-icon" href="/real-or-scam/favicon.ico">
     <link rel="icon" type="image/png" href="/icon-real-or-scam.png">
@@ -120,12 +120,12 @@
         h2 { font-size: 1.3em; font-weight: bold; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: var(--text); }
         h3 { font-size: 1.1em; font-weight: bold; margin-top: 1.5em; color: var(--text); }
         p { margin-bottom: 1rem; }
-        ul, ol { margin-bottom: 1rem; padding-right: 20px; }
+        ul, ol { margin-bottom: 1rem; padding-left: 20px; }
         li { margin-bottom: 8px; }
         .back { text-decoration: none; color: var(--primary); font-weight: bold; display: inline-block; margin-bottom: 20px; }
-        .back:hover { text-decoration: underline; }
+        .back:hover, .back.is-pen-hover { text-decoration: underline; }
         a { color: var(--primary); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        a:hover, a.is-pen-hover { text-decoration: underline; }
         .toc { 
             background-color: var(--toc-bg); 
             padding: 20px 25px; 
@@ -136,11 +136,11 @@
         }
         .toc h3 { margin-top: 0; color: var(--primary); font-size: 1.2em; }
         .toc a { color: var(--toc-link); font-weight: 500; }
-        .toc a:hover { color: var(--primary); }
+        .toc a:hover, a.is-pen-hover { color: var(--primary); }
         .toc ol { margin-bottom: 0; }
         .warning-box {
             background-color: var(--warning-bg);
-            border-right: 4px solid var(--warning-border);
+            border-left: 4px solid var(--warning-border);
             padding: 18px 22px;
             border-radius: 8px;
             margin: 1.8rem 0;
@@ -153,18 +153,10 @@
         .warning-box p:last-child {
             margin-bottom: 0;
         }
-        footer {
-            margin-top: 50px;
-            padding-top: 25px;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            font-size: 0.9em;
-            color: var(--subtitle);
-        }
         .theme-fab {
             position: fixed;
             bottom: 30px;
-            left: 30px;
+            right: 30px;
             background: var(--fab-bg);
             backdrop-filter: blur(10px); 
             -webkit-backdrop-filter: blur(10px);
@@ -181,7 +173,7 @@
             align-items: center;
             justify-content: center;
         }
-        .theme-fab:hover {
+        .theme-fab:hover, .theme-fab.is-pen-hover {
             transform: translateY(-5px);
             box-shadow: 0 12px 40px rgba(0,0,0,0.2);
             background: var(--card-bg);
@@ -191,8 +183,12 @@
             width: 22px;
             height: 22px;
         }
-        @media (max-width: 600px) {
-            .theme-fab { bottom: 20px; left: 20px; }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--subtitle);
+            font-size: 0.9em;
         }
     </style>
     <script>
@@ -249,57 +245,114 @@
 </script>
 </head>
 <body>
-    <a href="/real-or-scam" class="back">חזרה לאמיתי או עוקץ? →</a>
-
-    <h1>תנאי שימוש</h1>
-    <div class="subtitle">גרסה: 0.77.0 | תאריך עדכון אחרון: 28 בנובמבר 2026</div>
+    
+    <a href="/real-or-scam" class="back">← Back to App Site</a>
+    
+    <h1>Terms of Service</h1>
+    <p class="subtitle">Real or Scam? (אמיתי או עוקץ?)</p>
 
     <div class="toc">
-        <h3>תוכן העניינים</h3>
+        <h3>Table of Contents</h3>
         <ol>
-            <li><a href="#acceptance">הסכמה לתנאים</a></li>
-            <li><a href="#purpose">מטרת האפליקציה והיקף השירות</a></li>
-            <li><a href="#disclaimer">הגבלת אחריות ואי-מתן ייעוץ משפטי</a></li>
-            <li><a href="#emergency">מדריך סיוע והנחיות התאוששות</a></li>
-            <li><a href="#ip">קניין רוחני</a></li>
-            <li><a href="#changes">שינויים בשירות ובתנאים</a></li>
-            <li><a href="#contact">יצירת קשר</a></li>
+            <li><a href="#acceptance">Acceptance of Terms</a></li>
+            <li><a href="#nature-of-service">Nature of Service & Educational Screening Scope</a></li>
+            <li><a href="#advisory-disclaimer">Important Advisory & Non-Affiliation Disclaimer</a></li>
+            <li><a href="#user-responsibilities">User Responsibilities & Safe Operation</a></li>
+            <li><a href="#third-party-links">Third-Party Services & External Links</a></li>
+            <li><a href="#disclaimer-warranties">Disclaimer of Warranties ("AS IS")</a></li>
+            <li><a href="#limitation-liability">Limitation of Liability</a></li>
+            <li><a href="#intellectual-property">Intellectual Property & Personal License</a></li>
+            <li><a href="#modifications">Modifications to the Service & Terms</a></li>
+            <li><a href="#governing-law">Governing Law & Jurisdiction</a></li>
+            <li><a href="#contact">Contact Information</a></li>
         </ol>
     </div>
 
-    <h2 id="acceptance">1. הסכמה לתנאים</h2>
-    <p>הורדה, התקנה או שימוש באפליקציית "אמיתי או עוקץ?" (להלן "האפליקציה") מהווים את הסכמתך המלאה לתנאי שימוש אלה. אם אינך מסכים לתנאים אלה, כולם או חלקם, אינך מורשה לעשות שימוש באפליקציה.</p>
+    <p><strong>Last Updated:</strong> November 28, 2026</p>
 
-    <h2 id="purpose">2. מטרת האפליקציה והיקף השירות</h2>
-    <p>האפליקציה מיועדת לסייע למשתמשים לזהות דפוסי הונאה מוכרים במסרונים, הודעות מיידיות וקישורים באינטרנט, באמצעות מנוע היוריסטי מקומי הפועל על גבי המכשיר. השירות נועד לספק אינדיקציה ראשונית בלבד ואינו מהווה תחליף לשיקול דעת אישי או לאימות מול הגורמים הרשמיים.</p>
-    <p>האפליקציה כוללת סיווגי אבחון שונים, לרבות חיווי "אור ירוק" (סבירות גבוהה לתקינות) עבור הודעות ומסרים העומדים במאפייני לגיטימיות מוכרים (כגון פלטפורמות דיוור מוכרות עם מנגנון הסרה תקין או דומיינים רשמיים). חיווי זה, ככל תוצאה אחרת באפליקציה, מהווה כלי עזר חישובי בלבד ואינו מהווה ערובה מוחלטת, תעודת ביטוח או הכשר לאמינות השולח או הקישור.</p>
+    <h2 id="acceptance">1. Acceptance of Terms</h2>
+    <p>By downloading, installing, accessing, or using the "Real or Scam?" application (the "App"), the user agrees to be legally bound by these Terms of Service ("Terms"). If the user does not agree to these Terms, the user must refrain from using the App.</p>
 
-    <h2 id="disclaimer">3. הגבלת אחריות ואי-מתן ייעוץ משפטי</h2>
+    <h2 id="nature-of-service">2. Nature of Service & Educational Screening Scope</h2>
+    <p>• <strong>Educational Screening Tool:</strong> Real or Scam? is a mobile security utility designed to provide preliminary automated screening for suspected text messages, deceptive links, and international package tracking identifiers.</p>
+    <p>• <strong>Personal Non-Commercial Use:</strong> The App provides automated pattern analysis, on-device URL structure checks, and a public directory of emergency fraud reporting contacts for banks, credit cards, and cyber units. The App is provided free of charge for personal, non-commercial use only.</p>
+
+    <h2 id="advisory-disclaimer">3. Important Advisory & Non-Affiliation Disclaimer</h2>
     <div class="warning-box">
-        <p><strong>הבהרה חשובה:</strong> האפליקציה, מנוע הבדיקה וכל המידע המוצג בה ניתנים כפי שהם ללא כל אחריות מכל סוג שהוא:</p>
-        <p>האפליקציה אינה מתחייבת לזהות 100% מניסיונות ההונאה. רמאים וגורמי עוקץ מפתחים שיטות חדשות ללא הרף. הודעה שסווגה כ"לא זוהו סימני עוקץ מוכרים" או אף כ"אור ירוק" עלולה בכל זאת להיות הונאה או לכלול סיכוני אבטחה בלתי צפויים. חובת הזהירות העצמאית חלה תמיד על המשתמש.</p>
-        <p>המידע המוצג באפליקציה אינו מהווה ייעוץ משפטי, ביטוחי, פיננסי או ייעוץ אבטחת מידע מוסמך.</p>
-        <p>השירות והאפליקציה אינם נושאים בכל אחריות לנזק ישיר, עקיף, תוצאתי או כספי שייגרם כתוצאה משימוש באפליקציה, מהסתמכות על תוצאות הבדיקה, מהיעדר זיהוי של הודעת עוקץ או מביצוע פעולות בהסתמך על חיווי כלשהו.</p>
+        <p><strong>INDEPENDENT ADVISORY AID:</strong> Real or Scam? is an independent advisory and screening tool.</p>
+        <p>• <strong>No Legal, Security, or Financial Guarantee:</strong> Diagnostic indicators (including "Green Light" or "Safe") do not guarantee the authenticity of any message, sender, or website. Fraud tactics evolve continuously, and automated heuristics cannot replace human diligence.</p>
+        <p>• <strong>No Official Affiliation:</strong> The App is <strong>NOT affiliated with, endorsed by, or operated on behalf of any commercial bank, credit card company, digital wallet, postal service, the Israel Police, or any governmental agency.</strong></p>
+        <p>• <strong>Emergency Directory:</strong> Emergency contact telephone numbers and links are provided for public convenience only. The App does not operate emergency hotlines or process financial fraud claims.</p>
     </div>
 
-    <h2 id="emergency">4. מדריך סיוע והנחיות התאוששות</h2>
-    <p>הנחיות הפעולה במדריך הסיוע, מספרי הטלפון של מוקדי הבנקים ומערך הסייבר הלאומי, וההסברים אודות סעיף 14 לחוק שירותי תשלום, התשע"ט-2019, נועדו לעזר בלבד. בעת חשד להונאה או שימוש לרעה בכרטיס חיוב, חובתך לפנות מיד ובאופן ישיר לבנק או לחברת האשראי שלך ולמשטרת ישראל.</p>
+    <h2 id="user-responsibilities">4. User Responsibilities & Safe Operation</h2>
+    <p>The user agrees to use the App responsibly and in accordance with all applicable laws:</p>
+    <ul>
+        <li><strong>External Action Responsibility:</strong> The user retains sole and exclusive responsibility for clicking any external hyperlink, calling any telephone number, or disclosing sensitive personal or payment information on external platforms.</li>
+        <li><strong>Verification of Official Channels:</strong> In the event of an urgent security or financial notification, users are advised to verify the inquiry directly through official customer service channels before taking action.</li>
+        <li><strong>Lawful Inputs:</strong> Users agree not to input or transmit malicious payloads, exploitative code, or unlawful content through the application.</li>
+    </ul>
 
-    <h2 id="ip">5. קניין רוחני</h2>
-    <p>כל זכויות הקניין הרוחני באפליקציה, בקוד המקור, בממשק המשתמש, בעיצוב ובטקסטים שמורות ל-avih6. ספריות קוד פתוח המשולבות באפליקציה כפופות לרישיונות המקוריים שלהן (כמפורט במסך "ייחוס קוד פתוח ורישיונות").</p>
+    <h2 id="third-party-links">5. Third-Party Services & External Links</h2>
+    <p>The App incorporates links to external resources (such as official postal tracking websites, banking customer hotlines, and police fraud forms) and serves banner advertisements via Google AdMob.</p>
+    <p>avih6 does not control, endorse, monitor, or assume liability for the availability, content, privacy practices, or goods and services offered on third-party websites or advertisements. Interacting with third-party sites is at the user's sole risk.</p>
 
-    <h2 id="changes">6. שינויים בשירות ובתנאים</h2>
-    <p>שמורה הזכות לעדכן או לשנות תנאים אלה מעת לעת. המשך השימוש באפליקציה לאחר עדכון התנאים מהווה הסכמה לתנאים המעודכנים.</p>
+    <h2 id="disclaimer-warranties">6. Disclaimer of Warranties ("AS IS")</h2>
+    <p>The App is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis, without warranties of any kind, whether express, implied, statutory, or otherwise. avih6 explicitly disclaims all warranties of merchantability, fitness for a particular purpose, non-infringement, and continuous, error-free operation.</p>
 
-    <h2 id="contact">7. יצירת קשר</h2>
-    <p>בכל שאלה או פנייה בנוגע לתנאי שימוש אלה, ניתן ליצור קשר באמצעות דוא"ל לכתובת: <strong>av6development@gmail.com</strong>.</p>
+    <h2 id="limitation-liability">7. Limitation of Liability</h2>
+    <p>To the maximum extent permitted by applicable law, avih6 shall not be held liable for any direct, indirect, incidental, special, exemplary, or consequential damages resulting from the use of, or inability to use, the App. This includes, without limitation:</p>
+    <ul>
+        <li>Any financial loss, fraud incident, account compromise, or identity theft incurred after receiving a diagnostic result.</li>
+        <li>Errors, false positives, false negatives, or omissions in diagnostic analysis or threat listings.</li>
+        <li>Actions taken or omitted based on information displayed within the App or directory listings.</li>
+        <li>Temporary technical downtime, network connectivity failures, or third-party service interruptions.</li>
+    </ul>
+
+    <h2 id="intellectual-property">8. Intellectual Property & Personal License</h2>
+    <p>All right, title, and interest in and to the App (including underlying software code, heuristic algorithms, user interface designs, branding, and assets) remain the exclusive property of avih6. The user is granted a limited, personal, non-exclusive, non-transferable, revocable license to use the App for personal purposes. Reverse engineering, decompiling, or copying the App or its database definitions is strictly prohibited.</p>
+
+    <h2 id="modifications">9. Modifications to the Service & Terms</h2>
+    <p>avih6 reserves the right to modify, update, or discontinue the App or any feature thereof at any time without prior notice. These Terms may be revised periodically, with updates becoming effective upon publication on this page.</p>
+
+    <h2 id="governing-law">10. Governing Law & Jurisdiction</h2>
+    <p>These Terms shall be governed by and construed in accordance with the laws of the State of Israel. Any dispute arising under or in connection with these Terms shall be subject to the exclusive jurisdiction of the competent courts of Israel.</p>
+
+    <h2 id="contact">11. Contact Information</h2>
+    <p>For questions or inquiries regarding these Terms of Service, please contact:</p>
+    <ul>
+        <li><strong>Developer:</strong> avih6</li>
+        <li><strong>Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
+    </ul>
 
     <footer>
-        <p>© 2026 avih6. כל הזכויות שמורות.</p>
+        <p>© 2026 avih6. All rights reserved.</p>
     </footer>
 
-    <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="החלפת מצב תצוגה">
+    <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
         <span id="theme-icon-container"></span>
     </button>
+<script>
+  (function() {
+    if (!window.PointerEvent) return;
+    var currentHover = null;
+    document.addEventListener('pointerover', function(e) {
+      if (e.pointerType === 'pen') {
+        var el = e.target.closest('.card, .btn, .theme-fab, .back, .back-link, a');
+        if (el && el !== currentHover) {
+          if (currentHover) currentHover.classList.remove('is-pen-hover');
+          currentHover = el;
+          currentHover.classList.add('is-pen-hover');
+        }
+      }
+    }, { passive: true });
+    document.addEventListener('pointerout', function(e) {
+      if (e.pointerType === 'pen' && currentHover) {
+        currentHover.classList.remove('is-pen-hover');
+        currentHover = null;
+      }
+    }, { passive: true });
+  })();
+</script>
 </body>
 </html>

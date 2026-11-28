@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-    <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="noindex, follow">
     <script>
       if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
         window.history.replaceState(null, '', window.location.pathname.slice(0, -1) + window.location.search + window.location.hash);
@@ -9,7 +9,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מדיניות פרטיות - אמיתי או עוקץ?</title>
+    <title>Privacy Policy - Real or Scam?</title>
     
     <link rel="icon" type="image/x-icon" href="/real-or-scam/favicon.ico">
     <link rel="icon" type="image/png" href="/icon-real-or-scam.png">
@@ -120,12 +120,12 @@
         h2 { font-size: 1.3em; font-weight: bold; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: var(--text); }
         h3 { font-size: 1.1em; font-weight: bold; margin-top: 1.5em; color: var(--text); }
         p { margin-bottom: 1rem; }
-        ul, ol { margin-bottom: 1rem; padding-right: 20px; }
+        ul, ol { margin-bottom: 1rem; padding-left: 20px; }
         li { margin-bottom: 8px; }
         .back { text-decoration: none; color: var(--primary); font-weight: bold; display: inline-block; margin-bottom: 20px; }
-        .back:hover { text-decoration: underline; }
+        .back:hover, .back.is-pen-hover { text-decoration: underline; }
         a { color: var(--primary); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        a:hover, a.is-pen-hover { text-decoration: underline; }
         .toc { 
             background-color: var(--toc-bg); 
             padding: 20px 25px; 
@@ -136,11 +136,11 @@
         }
         .toc h3 { margin-top: 0; color: var(--primary); font-size: 1.2em; }
         .toc a { color: var(--toc-link); font-weight: 500; }
-        .toc a:hover { color: var(--primary); }
+        .toc a:hover, a.is-pen-hover { color: var(--primary); }
         .toc ol { margin-bottom: 0; }
         .warning-box {
             background-color: var(--warning-bg);
-            border-right: 4px solid var(--warning-border);
+            border-left: 4px solid var(--warning-border);
             padding: 18px 22px;
             border-radius: 8px;
             margin: 1.8rem 0;
@@ -153,18 +153,10 @@
         .warning-box p:last-child {
             margin-bottom: 0;
         }
-        footer {
-            margin-top: 50px;
-            padding-top: 25px;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            font-size: 0.9em;
-            color: var(--subtitle);
-        }
         .theme-fab {
             position: fixed;
             bottom: 30px;
-            left: 30px;
+            right: 30px;
             background: var(--fab-bg);
             backdrop-filter: blur(10px); 
             -webkit-backdrop-filter: blur(10px);
@@ -181,7 +173,7 @@
             align-items: center;
             justify-content: center;
         }
-        .theme-fab:hover {
+        .theme-fab:hover, .theme-fab.is-pen-hover {
             transform: translateY(-5px);
             box-shadow: 0 12px 40px rgba(0,0,0,0.2);
             background: var(--card-bg);
@@ -191,8 +183,12 @@
             width: 22px;
             height: 22px;
         }
-        @media (max-width: 600px) {
-            .theme-fab { bottom: 20px; left: 20px; }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--subtitle);
+            font-size: 0.9em;
         }
     </style>
     <script>
@@ -249,59 +245,129 @@
 </script>
 </head>
 <body>
-    <a href="/real-or-scam" class="back">חזרה לאמיתי או עוקץ? →</a>
-
-    <h1>מדיניות פרטיות</h1>
-    <div class="subtitle">גרסה: 0.77.0 | תאריך עדכון אחרון: 28 בנובמבר 2026</div>
+    
+    <a href="/real-or-scam" class="back">← Back to App Site</a>
+    
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Real or Scam? (אמיתי או עוקץ?)</p>
 
     <div class="toc">
-        <h3>תוכן העניינים</h3>
+        <h3>Table of Contents</h3>
         <ol>
-            <li><a href="#overview">סקירה כללית ועקרון Offline-First</a></li>
-            <li><a href="#data-collection">מידע שאינו נאסף</a></li>
-            <li><a href="#local-storage">אחסון נתונים מקומי במכשיר</a></li>
-            <li><a href="#third-party">שירותי צד שלישי (Google AdMob ו-Firebase)</a></li>
-            <li><a href="#permissions">הרשאות מכשיר</a></li>
-            <li><a href="#contact">יצירת קשר</a></li>
+            <li><a href="#overview">Overview & Privacy-First Principle</a></li>
+            <li><a href="#security-disclaimer">Important Security & Advisory Disclaimer</a></li>
+            <li><a href="#data-handling">Data Handling & On-Device Processing</a></li>
+            <li><a href="#local-storage">Local Data Storage & User Control</a></li>
+            <li><a href="#third-party-services">Third-Party Services & Technical Identifiers</a></li>
+            <li><a href="#permissions">Device Permissions & Minimal Access</a></li>
+            <li><a href="#distribution-channel">Official Distribution Channel</a></li>
+            <li><a href="#user-rights">User Rights & Local Data Management</a></li>
+            <li><a href="#data-security">Data Security</a></li>
+            <li><a href="#childrens-privacy">Children's Privacy</a></li>
+            <li><a href="#policy-changes">Policy Changes & Contact Information</a></li>
         </ol>
     </div>
 
-    <h2 id="overview">1. סקירה כללית ועקרון Offline-First</h2>
-    <p>אפליקציית "אמיתי או עוקץ?" (להלן "האפליקציה") פותחה מתוך מחויבות עליונה לשמירה קפדנית על פרטיות המשתמש. כל מנוע האבחון והזיהוי של הודעות חשודות פועל בגישת Offline-First: ניתוח הטקסט, הקישורים, מספרי הטלפון ומספרי המעקב מבוצע באופן מלא ומקומי על גבי המכשיר עצמו בלבד, ללא שליחת תוכן ההודעות לשום שרת חיצוני.</p>
+    <p><strong>Last Updated:</strong> November 28, 2026</p>
 
-    <h2 id="data-collection">2. מידע שאינו נאסף</h2>
-    <p>האפליקציה אינה אוספת, אינה שומרת ואינה מעבירה שום מידע אישי מזהה אודותיך:</p>
+    <h2 id="overview">1. Overview & Privacy-First Principle</h2>
+    <p>The "Real or Scam?" application (the "App") is developed and maintained by avih6 as a personal security and fraud-awareness utility tool. This SERVICE is provided at no cost and is intended for use "AS IS".</p>
+    <p>The App operates on a strict <strong>privacy-first approach</strong>: it does not require user account registration, does not create cloud profiles, and does not collect personally identifiable information (PII) such as personal names, email addresses, phone numbers, or user location coordinates.</p>
+
+    <h2 id="security-disclaimer">2. Important Security & Advisory Disclaimer</h2>
+    <div class="warning-box">
+        <p><strong>Advisory Screening Aid Only:</strong> Real or Scam? is an independent advisory and educational screening tool designed solely to assist users in identifying common fraudulent patterns, suspicious text phrasing, and deceptive links.</p>
+        <p>• <strong>No Security Guarantee:</strong> Diagnostic results (including a "Green Light" or "Safe" verdict) reflect automated pattern matching and heuristics; they do not constitute legal, security, or financial advice, nor an absolute guarantee of legitimacy.</p>
+        <p>• <strong>No Affiliation:</strong> The App is <strong>NOT affiliated with, endorsed by, or operated on behalf of any commercial bank, credit card company, digital payment wallet, postal operator, the Israel Police, or any governmental cyber authority.</strong></p>
+        <p>• <strong>User Responsibility:</strong> Sole responsibility for clicking external hyperlinks, opening attachments, or disclosing personal or financial credentials remains entirely with the user.</p>
+    </div>
+
+    <h2 id="data-handling">3. Data Handling & On-Device Processing</h2>
+    <p>All message analysis, link inspection, and package number validation are conducted <strong>strictly locally on the user's physical device</strong>:</p>
     <ul>
-        <li>תוכן ההודעות או הטקסט שאתה מזין או משתף לבדיקה אינו מועבר לעולם מחוץ למכשירך.</li>
-        <li>האפליקציה אינה דורשת רישום, חשבון, כתובת דוא"ל, מספר טלפון או פרטי זיהוי אישיים.</li>
-        <li>האפליקציה אינה ניגשת ליומני שיחות, רשימת אנשי קשר, מיקום GPS או הודעות ה-SMS הפרטיות שלך ללא פעולת שיתוף יזומה על ידך.</li>
+        <li><strong>On-Device Heuristics:</strong> When text or links are pasted or typed into the check field, analysis algorithms execute entirely on the device processor without transmitting text content, phone numbers, or URLs to external servers.</li>
+        <li><strong>No Content Transmission:</strong> The App never uploads, monitors, or saves your private communications, incoming SMS logs, or messaging app history.</li>
+        <li><strong>Voluntary Diagnostic Reports:</strong> If the user voluntarily chooses to report a diagnostic outcome or request support via email, a pre-filled draft is prepared in the device's native email client for the user's explicit review and approval before transmission.</li>
     </ul>
 
-    <h2 id="local-storage">3. אחסון נתונים מקומי במכשיר</h2>
-    <p>היסטוריית הבדיקות והעדפות התצוגה (מצב כהה או בהיר) נשמרות אך ורק בזיכרון המקומי והמאובטח של האפליקציה במכשירך (באמצעות Jetpack DataStore / Room). נתונים אלה נשארים תחת שליטתך המלאה וניתנים למחיקה בכל עת בלחיצת כפתור אחת מתוך מסך היסטוריית הבדיקות, או בעת הסרת האפליקציה מהמכשיר.</p>
-
-    <h2 id="third-party">4. שירותי צד שלישי (Google AdMob ו-Firebase)</h2>
-    <p>האפליקציה משתמשת בספריות צד שלישי מבית Google לצורך הצגת מודעות ועדכון תצורת מערכת מרחוק:</p>
+    <h2 id="local-storage">4. Local Data Storage & User Control</h2>
+    <p>The App stores essential operational preferences and scan records exclusively within the device's secure internal sandbox (Android Room Database and SharedPreferences):</p>
     <ul>
-        <li><strong>Google AdMob:</strong> לצורך הצגת מודעות עשוי להיאסף מידע טכני לא-מזהה אודות המכשיר (כגון מזהה פרסום אנונימי ונתוני אבחון רשת) בהתאם למדיניות הפרטיות של Google. תוכן ההודעות הנבדקות אינו משותף בשום צורה עם שירות הפרסום.</li>
-        <li><strong>Firebase Remote Config:</strong> משמש לקבלת עדכוני חוקים ומזהי בטיחות כלליים ללא צורך בהעברת מידע אישי. האפליקציה אינה משתמשת ב-Google Analytics ואינה עוקבת אחר התנהגות המשתמש.</li>
+        <li><strong>Local Scan History:</strong> Diagnostic outcomes, preview snippets, and risk badges are stored locally to allow users to review their prior checks.</li>
+        <li><strong>Theme Preferences:</strong> Selected display mode (System, Dark, or Light) and sound/haptic toggles are preserved locally.</li>
+        <li><strong>Instant Local Deletion:</strong> Users have total control to remove individual history items or purge the entire scan history with a single tap from within the app.</li>
     </ul>
 
-    <h2 id="permissions">5. הרשאות מכשיר</h2>
-    <p>האפליקציה דורשת הרשאות גישה מינימליות בלבד:</p>
+    <h2 id="third-party-services">5. Third-Party Services & Technical Identifiers</h2>
+    <p>The App integrates reputable standard SDKs provided by Google LLC to maintain stability and support service sustainability:</p>
     <ul>
-        <li><strong>גישה לרשת האינטרנט (INTERNET):</strong> נדרשת לצורך טעינת מודעות AdMob, עדכוני Remote Config ופתיחת קישורים חיצוניים יזומים (כגון מעקב רשמי באתר דואר ישראל או טופס תלונה מקוון במשטרה). ניתוח ההודעות עצמו אינו עושה שימוש באינטרנט ופועל גם במצב טיסה מלא.</li>
+        <li><strong>Google Mobile Ads (AdMob):</strong> Used to display banner advertisements on the main screen. The Google Mobile Ads SDK may process technical identifiers such as the Google Advertising ID (AAID) and device diagnostic information in accordance with Google's Advertising Privacy Policies to deliver non-personalized or contextual ads and prevent fraudulent traffic.</li>
+        <li><strong>Firebase Remote Config:</strong> Used to periodically synchronize public threat rules, domain classifications, and application feature flags. Remote Config synchronizations transmit only standard device model and OS level metadata; no personal user information is exchanged.</li>
+        <li><strong>Firebase Crashlytics & Performance Monitoring:</strong> Automatically collects pseudonymous crash logs, stack traces, and device hardware specifications to diagnose stability issues and optimize execution speed.</li>
+        <li><strong>Zero Commercial Analytics:</strong> The App does NOT integrate Google Analytics for Firebase, does NOT track individual user journeys, and does NOT broker behavioral data to data brokers.</li>
     </ul>
 
-    <h2 id="contact">6. יצירת קשר</h2>
-    <p>לשאלות, הבהרות או בירורים בנוגע למדיניות פרטיות זו, ניתן לפנות באמצעות דוא"ל לכתובת: <strong>av6development@gmail.com</strong>.</p>
+    <h2 id="permissions">6. Device Permissions & Minimal Access</h2>
+    <p>The App requests only the minimal permissions necessary for its intended utility:</p>
+    <ul>
+        <li><strong>INTERNET & ACCESS_NETWORK_STATE:</strong> Required to fetch AdMob banner advertisements, synchronize Remote Config definitions, and open official external portals (such as official postal tracking or police reporting forms) upon user tap.</li>
+        <li><strong>No Sensitive Permissions:</strong> The App does NOT request or access device GPS location, address book contacts, SMS inbox permissions, camera, or microphone.</li>
+    </ul>
+
+    <h2 id="distribution-channel">7. Official Distribution Channel</h2>
+    <p><strong>The only authorized and official distribution platform for Real or Scam? is the Google Play Store:</strong></p>
+    <p><a href="https://play.google.com/store/apps/details?id=com.avih6.realorscam" target="_blank" rel="noopener">Google Play Store - Real or Scam?</a></p>
+    <p>Any download or distribution through third-party websites, APK mirror portals, or unofficial app repositories is unauthorized. avih6 assumes no responsibility for modified, corrupted, or potentially harmful APK files obtained outside the official Google Play Store.</p>
+
+    <h2 id="user-rights">8. User Rights & Local Data Management</h2>
+    <p>Because the App operates without user accounts and maintains no remote personal user profiles, rights to data access and deletion are managed directly on the user's device:</p>
+    <ul>
+        <li><strong>Immediate Erasure:</strong> Clearing app storage via Android OS Settings or uninstalling the App immediately and permanently erases all locally saved scan history, cached definitions, and preferences.</li>
+        <li><strong>Privacy Inquiries:</strong> Users may submit privacy questions directly to <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</li>
+    </ul>
+
+    <h2 id="data-security">9. Data Security</h2>
+    <p>Security is prioritized through a privacy-by-design architecture: personal message data is never transmitted across the network, and local storage is confined to the application's sandboxed filesystem. Technical communications with Google services utilize modern TLS encryption protocols.</p>
+
+    <h2 id="childrens-privacy">10. Children's Privacy</h2>
+    <p>The Service is designed for a general audience. There is no intentional collection or solicitation of personal information from children under the age of 13. If any personal information belonging to a child under 13 is brought to our attention, it will be promptly addressed.</p>
+
+    <h2 id="policy-changes">11. Policy Changes & Contact Information</h2>
+    <p>This Privacy Policy may be updated periodically by posting the revised version on this page with an updated "Last Updated" date. Continued use of the App following updates constitutes acceptance of the revised policy.</p>
+    <p>For questions, feedback, or inquiries regarding this Privacy Policy, please contact:</p>
+    <ul>
+        <li><strong>Developer:</strong> avih6</li>
+        <li><strong>Support Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
+    </ul>
 
     <footer>
-        <p>© 2026 avih6. כל הזכויות שמורות.</p>
+        <p>© 2026 avih6. All rights reserved.</p>
     </footer>
 
-    <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="החלפת מצב תצוגה">
+    <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
         <span id="theme-icon-container"></span>
     </button>
+<script>
+  (function() {
+    if (!window.PointerEvent) return;
+    var currentHover = null;
+    document.addEventListener('pointerover', function(e) {
+      if (e.pointerType === 'pen') {
+        var el = e.target.closest('.card, .btn, .theme-fab, .back, .back-link, a');
+        if (el && el !== currentHover) {
+          if (currentHover) currentHover.classList.remove('is-pen-hover');
+          currentHover = el;
+          currentHover.classList.add('is-pen-hover');
+        }
+      }
+    }, { passive: true });
+    document.addEventListener('pointerout', function(e) {
+      if (e.pointerType === 'pen' && currentHover) {
+        currentHover.classList.remove('is-pen-hover');
+        currentHover = null;
+      }
+    }, { passive: true });
+  })();
+</script>
 </body>
 </html>
