@@ -709,10 +709,6 @@
                     <div id="sample-message-text">דואר ישראל: חבילתך מס' IL94829281 מעוכבת במכס. יש להסדיר תשלום בסך 14.80 ש"ח בקישור: https://israelpost-customs.top/pay</div>
                 </div>
 
-                <button type="button" class="preview-sample-btn" id="toggle-sample-btn" onclick="toggleSample()">
-                    החלף להודעת 'היי אמא' 🔄
-                </button>
-
                 <div class="preview-result" id="preview-result-box">
                     <div class="preview-result-title">
                         <span>⚠️ חשד גבוה להונאה: התחזות לדואר ישראל</span>
@@ -987,56 +983,6 @@
 
       updateThemeIcon();
 
-      // Sample switcher for interactive preview card
-      var sampleIndex = 0;
-      var samples = [
-        {
-          btnText: "החלף להודעת 'היי אמא' 🔄",
-          msgText: "דואר ישראל: חבילתך מס' IL94829281 מעוכבת במכס. יש להסדיר תשלום בסך 14.80 ש"ח בקישור: https://israelpost-customs.top/pay",
-          title: "⚠️ חשד גבוה להונאה: התחזות לדואר ישראל",
-          desc: "ההודעה מכילה קישור לשרת זדוני המתחזה לדואר ישראל ומבקשת תשלום מכס פיקטיבי. אין ללחוץ על הקישור ואין להזין פרטי אשראי!",
-          pills: ["שרת פישינג מוכר", "סיומת בסיכון גבוה (top)", "מספר מעקב לא תקני"]
-        },
-        {
-          btnText: "החלף להתחזות ללהב 433 🔄",
-          msgText: "היי אמא, נשבר לי הטלפון וזה המספר הזמני שלי. תכתבי לי דחוף בווטסאפ אני חייב עזרה עם העברה בביט לשכר דירה",
-          title: "⚠️ עוקץ 'היי אמא / אבא' והתחזות לילד במצוקה",
-          desc: "הודעה קלאסית המתחזה לילד/ה שטוענים שהטלפון נשבר ומבקשים כסף דחוף. כלל ברזל: עוצרים, מנתקים, ומחייגים למספר הרגיל והמוכר של הילד!",
-          pills: ["התחזות לבן משפחה", "דרישת כספים דחופה (Bit)", "מספר זר"]
-        },
-        {
-          btnText: "החלף להתחזות לחברת החשמל 🔄",
-          msgText: "משטרת ישראל - להב 433: נגדך תלוי ועומד צו מעצר בגין עבירות סייבר חמורות. עליך להיכנס מיד ולהסדיר קנס למניעת התייצבות מיידית: https://police-lahav433.site",
-          title: "⚠️ התחזות חמורה למשטרת ישראל ויחידת להב 433",
-          desc: "הודעה מאיימת המתחזה למשטרה ומנסה לסחוט כספים או להפיץ נוזקה. משטרת ישראל אינה שולחת זימונים או דרישות כופר במסרונים!",
-          pills: ["התחזות למשטרה", "איומי מעצר פיקטיביים", "דומיין זדוני מוכר"]
-        },
-        {
-          btnText: "החלף להודעת דואר ישראל 🔄",
-          msgText: "חברת החשמל: התראה אחרונה לפני ניתוק זרם החשמל בתוך 24 שעות עקב חוב שלא שולם. לתשלום מיידי והימנעות מקנסות: https://iec-bill.top/pay",
-          title: "⚠️ התחזות לחברת החשמל ואיום בניתוק",
-          desc: "הודעת דיוג כוזבת המפעילה לחץ פסיכולוגי עם איום בניתוק חשמל. חברת החשמל אינה שולחת קישורי תשלום דחופים במסרונים כאלו.",
-          pills: ["איום בניתוק מיידי", "דומיין מתחזה (iec-bill.top)", "לחץ פסיכולוגי"]
-        }
-      ];
-
-      function toggleSample() {
-        sampleIndex = (sampleIndex + 1) % samples.length;
-        var s = samples[sampleIndex];
-        document.getElementById('toggle-sample-btn').innerText = s.btnText;
-        document.getElementById('sample-message-text').innerText = s.msgText;
-        document.querySelector('#preview-result-box .preview-result-title span').innerText = s.title;
-        document.getElementById('preview-result-desc').innerText = s.desc;
-        
-        var pillsContainer = document.getElementById('preview-pills-container');
-        pillsContainer.innerHTML = '';
-        s.pills.forEach(function(pill) {
-          var span = document.createElement('span');
-          span.className = 'preview-pill';
-          span.innerText = pill;
-          pillsContainer.appendChild(span);
-        });
-      }
     </script>
 </body>
 </html>
