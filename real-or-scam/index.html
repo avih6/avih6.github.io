@@ -271,15 +271,15 @@
 
     .theme-fab {
       position: fixed;
-      bottom: 24px;
-      left: 24px;
+      bottom: 30px;
+      right: 30px;
       background: var(--fab-bg);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: var(--text);
       border: 1px solid var(--fab-border);
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 12px;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
@@ -295,6 +295,11 @@
     }
 
     @media (max-width: 680px) {
+      .theme-fab {
+        bottom: 20px;
+        right: 20px;
+      }
+
       .hero {
         flex-direction: column-reverse;
         align-items: center;
