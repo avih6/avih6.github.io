@@ -1,23 +1,45 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <script>
-    if (window.location.pathname === "/real-or-scam/") {
-      window.history.replaceState(null, "", "/real-or-scam" + window.location.search + window.location.hash);
-    }
-  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d47a1">
-  <meta name="description" content="אמיתי או עוקץ? כלי אבטחה ישראלי מקומי ופרטי (Offline-First) לבדיקת מסרונים, קישורים מתחזים ומספרי מעקב חבילות.">
-  <link rel="canonical" href="https://avih6.github.io/real-or-scam">
+  <meta name="description" content="אמיתי או עוקץ? בדיקה מקומית של הודעות וקישורים חשודים, מספרי מעקב ומוקדי סיוע בישראל. כלי עזר לזיהוי סימני אזהרה שאינו מאמת את זהות השולח.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://avih6.github.io/real-or-scam/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="avih6">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:title" content="אמיתי או עוקץ? - בדיקת הודעות וקישורים חשודים בישראל">
+  <meta property="og:description" content="בדיקה מקומית של הודעות וקישורים, בדיקת מספרי מעקב ומוקדי סיוע בישראל. דומיין מוכר אינו מאמת את השולח.">
+  <meta property="og:url" content="https://avih6.github.io/real-or-scam/">
+  <meta property="og:image" content="https://avih6.github.io/icon-real-or-scam.png">
+  <meta property="og:image:alt" content="אייקון אמיתי או עוקץ?">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="אמיתי או עוקץ? - בדיקת הודעות וקישורים חשודים בישראל">
+  <meta name="twitter:description" content="בדיקת הודעות וקישורים במכשיר, מספרי מעקב ומוקדי סיוע בישראל.">
+  <meta name="twitter:image" content="https://avih6.github.io/icon-real-or-scam.png">
   <link rel="icon" type="image/x-icon" href="/real-or-scam/favicon.ico">
   <link rel="icon" type="image/png" href="/real-or-scam/favicon.png">
   <link rel="apple-touch-icon" href="/icon-real-or-scam.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>אמיתי או עוקץ? | אבחון הונאות ומסרונים</title>
+  <title>אמיתי או עוקץ? - בדיקת הודעות וקישורים חשודים בישראל | avih6</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "אמיתי או עוקץ?",
+    "alternateName": "Real or Scam?",
+    "url": "https://avih6.github.io/real-or-scam/",
+    "image": "https://avih6.github.io/icon-real-or-scam.png",
+    "operatingSystem": "Android",
+    "applicationCategory": "UtilitiesApplication",
+    "inLanguage": ["he", "en", "ru", "ar", "fr"],
+    "description": "בדיקה מקומית של הודעות וקישורים חשודים, מספרי מעקב ומוקדי סיוע בישראל. התוצאות הן כלי עזר ואינן מאמתות את השולח."
+  }
+  </script>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
   <script>
@@ -311,11 +333,11 @@
   <main>
     <section class="hero">
       <div class="hero-text">
-        <div class="eyebrow">אבטחה פרטית ומקומית</div>
+        <div class="eyebrow">בדיקת הודעות במכשיר</div>
         <h1>אמיתי או עוקץ?</h1>
-        <p class="lead">כלי אבטחה מקומי ופרטי (Offline-First) לאבחון מהיר של מסרונים, קישורים מתחזים ומספרי מעקב חבילות.</p>
+        <p class="lead">בדיקה מקומית של הודעות וקישורים חשודים, מספרי מעקב ומוקדי סיוע בישראל. התוצאה היא כלי עזר ואינה מאמתת את זהות השולח.</p>
         <div class="actions">
-          <a class="button primary" href="https://play.google.com/store/apps/details?id=com.avih6.realorscam" target="_blank" rel="noopener noreferrer" onclick="trackClick('Google_Play')">Google Play</a>
+          <span class="button primary" aria-disabled="true">Google Play - הגרסה בבדיקה</span>
           <a class="button secondary" href="/real-or-scam/privacy-policy" onclick="trackClick('Privacy_Policy')">מדיניות פרטיות</a>
           <a class="button secondary" href="/real-or-scam/terms-of-service" onclick="trackClick('Terms_Of_Service')">תנאי שימוש</a>
         </div>
@@ -327,18 +349,18 @@
 
     <section class="features" aria-label="יכולות עיקריות">
       <div class="feature">
-        <strong>100% Offline-First</strong>
-        <span>כל ניתוח הטקסט, חילוץ הקישורים והבדיקות מתבצעים ישירות במכשיר. שום מידע אינו מועבר לשרתים חיצוניים.</span>
+        <strong>ניתוח מקומי במכשיר</strong>
+        <span>ניתוח הטקסט וחילוץ הקישורים מתבצעים ישירות במכשיר. תוכן ההודעה אינו נשלח לשרת לצורך הבדיקה.</span>
       </div>
 
       <div class="feature">
         <strong>זיהוי דפוסי הונאה ישראליים</strong>
-        <span>איתור מתקפות פישינג עדכניות, התחזות לבנקים, דואר ישראל, כביש 6, קנסות חניה, איומי סחיטה וגניבת קודי אימות.</span>
+        <span>זיהוי סימני אזהרה הקשורים להתחזות לבנקים, דואר ישראל, כביש 6, קנסות חניה, איומי סחיטה ובקשות לקודי אימות.</span>
       </div>
 
       <div class="feature">
-        <strong>אימות מספר מעקב דואר</strong>
-        <span>בדיקה מתמטית של מבנה מספר מעקב בינלאומי לפי תקן UPU S10 (סוג שירות, ספרת ביקורת וקוד מדינה).</span>
+        <strong>בדיקת מבנה מספר מעקב</strong>
+        <span>בדיקת מבנה וספרת ביקורת של מספרי מעקב נתמכים לפי תקן UPU S10. תקינות המבנה אינה מוכיחה שקיימת חבילה.</span>
       </div>
 
       <div class="feature">
@@ -352,14 +374,15 @@
       </div>
 
       <div class="feature">
-        <strong>פרטיות מלאה כעקרון יסוד</strong>
-        <span>ללא צורך בחשבון, ללא הרשאות פולשניות, ללא איסוף נתונים וללא מעקב אחר המשתמש.</span>
+        <strong>שליטה בהיסטוריה המקומית</strong>
+        <span>ללא צורך בחשבון. היסטוריית הבדיקות נשמרת במכשיר וניתנת למחיקה. שירותי פרסום ואבחון טכני פועלים כמתואר במדיניות הפרטיות.</span>
       </div>
     </section>
 
     <footer>
       <div class="footer-links">
         <a href="/">חזרה לאתר avih6</a>
+        <a href="/real-or-scam/terms-of-service/">תנאי שימוש</a>
         <a href="mailto:av6development@gmail.com" onclick="trackClick('Footer_Contact')">יצירת קשר</a>
       </div>
       <span>&copy; <span id="year">2026</span> avih6</span>
@@ -409,6 +432,7 @@
     }
 
     updateThemeIcon();
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
