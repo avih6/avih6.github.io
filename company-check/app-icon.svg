@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F2944" />
-      <stop offset="100%" stop-color="#183F66" />
+      <stop offset="0%" stop-color="#0C3547" />
+      <stop offset="100%" stop-color="#125468" />
     </linearGradient>
   </defs>
   <rect width="108" height="108" rx="24" fill="url(#bg)" />
-  <path d="M54 24L79 33V53C79 68.5 68.5 81 54 85C39.5 81 29 68.5 29 53V33L54 24Z" fill="#FFFFFF" />
-  <path d="M42.5 54.5L50.5 62.5L66.5 45" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M29 30C29 27 31.4 24.5 34.5 24.5H58C61.1 24.5 63.5 27 63.5 30V76H29V30Z" fill="#FFFFFF" />
+  <rect x="35" y="34.5" width="22" height="4.5" rx="2.25" fill="#0F4457" />
+  <rect x="35" y="45.5" width="22" height="4.5" rx="2.25" fill="#0F4457" />
+  <circle cx="66" cy="63" r="16" fill="#0F4457" />
+  <circle cx="66" cy="63" r="10.5" fill="none" stroke="#F59E0B" stroke-width="5" />
+  <line x1="73.5" y1="70.5" x2="81" y2="78" stroke="#F59E0B" stroke-width="5.5" stroke-linecap="round" />
 </svg>
