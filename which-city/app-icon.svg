@@ -1,22 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0C2440" />
-      <stop offset="55%" stop-color="#12406A" />
-      <stop offset="100%" stop-color="#175D7A" />
+      <stop offset="0%" stop-color="#10233B" />
+      <stop offset="100%" stop-color="#183B63" />
     </linearGradient>
     <clipPath id="squircle">
       <rect width="108" height="108" rx="24" />
     </clipPath>
+    <clipPath id="cityShape">
+      <path d="M31,35 L53,23 L76,31 L83,53 L74,75 L51,85 L30,76 L24,54 Z" />
+    </clipPath>
   </defs>
   <g clip-path="url(#squircle)">
     <rect width="108" height="108" fill="url(#bgGrad)" />
-    <path d="M0,27 L108,27 M0,54 L108,54 M0,81 L108,81 M27,0 L27,108 M54,0 L54,108 M81,0 L81,108" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="0.9" fill="none" />
-    <path d="M31,42 L47,30 L70,33 L79,49 L76,70 L59,80 L36,75 L27,59 Z" fill="#4DD0E1" fill-opacity="0.18" stroke="#4DD0E1" stroke-width="2.6" stroke-linejoin="round" />
-    <path d="M33,57 L75,51 M42,37 L53,76 M59,34 L66,73 M37,67 L71,63" stroke="#B2EBF2" stroke-width="1.8" stroke-linecap="round" fill="none" />
-    <path d="M54,24 C46,24 39.5,30.5 39.5,38.5 C39.5,49 54,64 54,64 C54,64 68.5,49 68.5,38.5 C68.5,30.5 62,24 54,24 Z" fill="#FFB74D" />
-    <circle cx="54" cy="38.5" r="7.2" fill="#0E2A47" />
-    <circle cx="54" cy="36.2" r="2.4" fill="#FFFFFF" />
-    <rect x="52.4" y="40.5" width="3.2" height="3.0" rx="0.8" fill="#FFFFFF" />
+    <path d="M31,35 L53,23 L76,31 L83,53 L74,75 L51,85 L30,76 L24,54 Z" fill="#F5F8FC" />
+    <g clip-path="url(#cityShape)">
+      <path d="M22,57 L85,46" stroke="#143254" stroke-width="3.6" fill="none" />
+      <path d="M48,22 L58,86" stroke="#143254" stroke-width="3.6" fill="none" />
+    </g>
+    <circle cx="53" cy="52" r="10.5" fill="none" stroke="#FF6B4A" stroke-width="2.6" />
+    <circle cx="53" cy="52" r="5.2" fill="#FF6B4A" />
   </g>
 </svg>

@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
+  <script>if(location.pathname.length>1&&location.pathname.endsWith("/")){history.replaceState(null,"",location.pathname.slice(0,-1)+location.search+location.hash);}</script>
   <meta name="robots" content="noindex, follow">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>תנאי שימוש | חיפוש תרופות</title><meta name="description" content="תנאי השימוש של חיפוש תרופות.">
-  <link rel="canonical" href="https://avih6.github.io/medsearch/terms-of-service/"><link rel="icon" type="image/svg+xml" href="/medsearch/app-icon.svg"><link rel="stylesheet" href="/medsearch/legal.css">
+  <link rel="canonical" href="https://avih6.github.io/medsearch/terms-of-service"><link rel="icon" type="image/svg+xml" href="/medsearch/app-icon.svg"><link rel="stylesheet" href="/medsearch/legal.css">
   <script>
     const sunIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`,moonIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
     (function(){try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(_){}})();function dark(){return document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches}function toggleTheme(){const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(_){} updateTheme()}function updateTheme(){const d=dark(),b=document.getElementById('theme-btn'),label=d?'מעבר למצב בהיר':'מעבר למצב כהה';document.getElementById('theme-icon-container').innerHTML=d?sunIcon:moonIcon;b.setAttribute('aria-label',label);b.setAttribute('title',label)}addEventListener('DOMContentLoaded',()=>{updateTheme();document.getElementById('year').textContent=new Date().getFullYear()});
@@ -26,5 +27,5 @@
     <section id="s9"><h2>9. זמינות, מצגים ואחריות</h2><p>השירות מסופק כפי שהוא וכפי שזמין. אין התחייבות לזמינות רציפה, לשלמות התוצאות או להתאמה למטרה מסוימת. במידה המרבית המותרת בדין, לא תוטל אחריות לנזק עקיף, תוצאתי או מיוחד הנובע מהשימוש או מאי היכולת להשתמש בשירות.</p></section>
     <section id="s10"><h2>10. שינויים ודין חל</h2><p>התנאים עשויים להתעדכן או שתכונות עשויות להשתנות. המשך שימוש לאחר עדכון כפוף לגרסה המעודכנת. תנאים אלה כפופים לדיני מדינת ישראל, בכפוף להגנות צרכניות מחייבות החלות במקום המגורים של המשתמש.</p></section>
     <section id="s11"><h2>11. יצירת קשר</h2><p>לשאלות בנוגע לתנאים: <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p></section>
-  </article><footer>© <span id="year"></span> avih6 - <a href="/medsearch/privacy-policy/">מדיניות פרטיות</a></footer>
+  </article><footer>© <span id="year"></span> avih6 - <a href="/medsearch/privacy-policy">מדיניות פרטיות</a></footer>
 </main><button class="theme-fab" id="theme-btn" onclick="toggleTheme()"><span id="theme-icon-container"></span></button></body></html>
