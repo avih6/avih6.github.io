@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta name="robots" content="noindex, follow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F2944">
+  <title>Terms of Service - Company Check (בדיקת חברה)</title>
+  <link rel="canonical" href="https://avih6.github.io/company-check/terms-of-service/">
+  <link rel="icon" type="image/svg+xml" href="/company-check/app-icon.svg">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-650BH6MCPS');
+
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    function safeGetTheme() {
+      try { return localStorage.getItem('theme'); } catch (_) { return null; }
+    }
+    function safeSetTheme(val) {
+      try { localStorage.setItem('theme', val); } catch (_) {}
+    }
+
+    (function() {
+      var saved = safeGetTheme();
+      if (saved === 'light') {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+      } else if (saved === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+      }
+    })();
+
+    function isCurrentlyDark() {
+      if (document.documentElement.classList.contains('light-mode')) return false;
+      if (document.documentElement.classList.contains('dark-mode')) return true;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function updateThemeIcon() {
+      var container = document.getElementById('theme-icon-container');
+      var btn = document.getElementById('theme-btn');
+      var dark = isCurrentlyDark();
+      if (container) container.innerHTML = dark ? sunIcon : moonIcon;
+      if (btn) {
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', dark ? '#0B1320' : '#FFFFFF');
+    }
+
+    function toggleTheme() {
+      var willBeDark = !isCurrentlyDark();
+      if (willBeDark) {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        safeSetTheme('dark');
+      } else {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        safeSetTheme('light');
+      }
+      updateThemeIcon();
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+        if (!safeGetTheme()) updateThemeIcon();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateThemeIcon();
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    });
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    :root {
+      --bg: #ffffff;
+      --text: #0f172a;
+      --primary: #0f2944;
+      --subtitle: #475569;
+      --border: #e2e8f0;
+      --toc-bg: #f8fafc;
+      --toc-link: #334155;
+      --warning-bg: #fef3c7;
+      --warning-border: #d97706;
+      --warning-text: #78350f;
+      --fab-bg: rgba(255, 255, 255, 0.92);
+      --fab-border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1320;
+        --text: #f1f5f9;
+        --primary: #7dd3fc;
+        --subtitle: #cbd5e1;
+        --border: #253347;
+        --toc-bg: #111b2b;
+        --toc-link: #cbd5e1;
+        --warning-bg: #3b2a06;
+        --warning-border: #f59e0b;
+        --warning-text: #fde68a;
+        --fab-bg: rgba(22, 34, 52, 0.92);
+        --fab-border: #2d3f59;
+      }
+    }
+    html.dark-mode {
+      --bg: #0b1320;
+      --text: #f1f5f9;
+      --primary: #7dd3fc;
+      --subtitle: #cbd5e1;
+      --border: #253347;
+      --toc-bg: #111b2b;
+      --toc-link: #cbd5e1;
+      --warning-bg: #3b2a06;
+      --warning-border: #f59e0b;
+      --warning-text: #fde68a;
+      --fab-bg: rgba(22, 34, 52, 0.92);
+      --fab-border: #2d3f59;
+    }
+    html.light-mode {
+      --bg: #ffffff;
+      --text: #0f172a;
+      --primary: #0f2944;
+      --subtitle: #475569;
+      --border: #e2e8f0;
+      --toc-bg: #f8fafc;
+      --toc-link: #334155;
+      --warning-bg: #fef3c7;
+      --warning-border: #d97706;
+      --warning-text: #78350f;
+      --fab-bg: rgba(255, 255, 255, 0.92);
+      --fab-border: #e2e8f0;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 88px;
+      background-color: var(--bg);
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .brand-row img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+    }
+    h1 { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 0; }
+    .subtitle { color: var(--subtitle); margin: 6px 0 24px; }
+    h2 { font-size: 1.3rem; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    .toc {
+      background-color: var(--toc-bg);
+      padding: 20px 24px;
+      border-radius: 14px;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+    }
+    .toc h3 { margin-top: 0; color: var(--primary); }
+    .toc ol { margin-bottom: 0; padding-left: 20px; }
+    .toc li { margin-bottom: 6px; }
+    .toc a { color: var(--toc-link); }
+    .warning-box {
+      background-color: var(--warning-bg);
+      border-left: 4px solid var(--warning-border);
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+      color: var(--warning-text);
+    }
+    .warning-box p { margin: 0 0 10px; }
+    .warning-box p:last-child { margin-bottom: 0; }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--subtitle);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .theme-fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--fab-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      border: 1px solid var(--fab-border);
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-fab svg { width: 22px; height: 22px; }
+    @media (max-width: 640px) { .theme-fab { bottom: 20px; right: 20px; } }
+  </style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="Document navigation">
+    <a href="/company-check/">Back to Company Check</a>
+    <a href="/company-check/privacy-policy/">Privacy Policy</a>
+  </nav>
+
+  <div class="brand-row">
+    <img src="/company-check/app-icon.svg" alt="Company Check icon">
+    <h1>Terms of Service</h1>
+  </div>
+  <p class="subtitle">Company &amp; NGO Check Israel (בדיקת חברה) - avih6 | Last updated: December 1, 2026</p>
+
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <ol>
+      <li><a href="#acceptance">1. Acceptance &amp; Scope of Service</a></li>
+      <li><a href="#independence">2. Non-Governmental Notice &amp; No Legal Advice</a></li>
+      <li><a href="#acceptable-use">3. User Responsibilities &amp; Acceptable Use</a></li>
+      <li><a href="#offline-tools">4. Offline Validation &amp; Calculation Tools</a></li>
+      <li><a href="#third-party">5. Third-Party Data Sources &amp; Advertising</a></li>
+      <li><a href="#ip">6. Intellectual Property &amp; Open Data Licensing</a></li>
+      <li><a href="#availability">7. Availability &amp; Disclaimers of Warranties</a></li>
+      <li><a href="#liability">8. Limitation of Liability</a></li>
+      <li><a href="#changes">9. Modifications to the App &amp; Terms</a></li>
+      <li><a href="#governing-law">10. Governing Law</a></li>
+      <li><a href="#contact">11. Contact</a></li>
+    </ol>
+  </div>
+
+  <h2 id="acceptance">1. Acceptance &amp; Scope of Service</h2>
+  <p>By installing or using <strong>Company &amp; NGO Check Israel</strong> (<code>com.avih6.companycheck</code>), these Terms of Service apply. The app provides lookup access to publicly available Israeli corporate and non-profit open datasets alongside offline business utilities.</p>
+
+  <h2 id="independence">2. Non-Governmental Notice &amp; No Legal Advice</h2>
+  <div class="warning-box">
+    <p><strong>INDEPENDENT UTILITY:</strong> Company Check is not affiliated with, endorsed by, or operating on behalf of the Israeli Corporations Authority, the Ministry of Justice, or the Government of Israel.</p>
+    <p><strong>NO LEGAL OR FINANCIAL ADVICE:</strong> Information presented in the app is provided strictly for general informational convenience and does not constitute legal advice, financial advice, due diligence certification, or an official registry extract.</p>
+  </div>
+
+  <h2 id="acceptable-use">3. User Responsibilities &amp; Acceptable Use</h2>
+  <p>Users agree to use the app lawfully and to independently verify critical business, legal, or compliance decisions directly through official Israeli Corporations Authority channels before relying on any record. Automated scraping, reverse engineering, or abusive load generation against public endpoints through modified builds is prohibited.</p>
+
+  <h2 id="offline-tools">4. Offline Validation &amp; Calculation Tools</h2>
+  <p>The offline ID, company, NGO, partnership, and Israeli IBAN validators perform mathematical format and check-digit validation only. A valid check digit confirms structural validity and does not guarantee that an entity, person, or bank account is active or authentic. VAT calculations are rounding-based estimates and should be confirmed against official accounting documents.</p>
+
+  <h2 id="third-party">5. Third-Party Data Sources &amp; Advertising</h2>
+  <p>Entity data is retrieved live from <a href="https://data.gov.il" target="_blank" rel="noopener">data.gov.il</a>. Accuracy, completeness, update frequency, and availability of those datasets depend entirely on the respective public publishers. Advertisements in the app are served by Google AdMob; interactions with advertised third-party products or services are solely between the user and the respective advertiser.</p>
+
+  <h2 id="ip">6. Intellectual Property &amp; Open Data Licensing</h2>
+  <p>The application interface, source code, and original graphics are protected under applicable copyright laws under the avih6 brand. Public datasets retrieved from <code>data.gov.il</code> remain subject to their respective Israeli Open Government Data and CC-BY license terms.</p>
+
+  <h2 id="availability">7. Availability &amp; Disclaimers of Warranties</h2>
+  <p>The app and all displayed records are provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express or implied, including accuracy, timeliness, completeness, or uninterrupted availability.</p>
+
+  <h2 id="liability">8. Limitation of Liability</h2>
+  <p>To the maximum extent permitted by applicable law, avih6 shall not be liable for any direct, indirect, incidental, special, or consequential damages resulting from reliance on registry records, delayed government dataset updates, calculation outputs, service interruptions, or third-party advertisements.</p>
+
+  <h2 id="changes">9. Modifications to the App &amp; Terms</h2>
+  <p>Features, supported datasets, or these Terms of Service may be updated or discontinued over time. Continued use of the app after updated terms are posted on this page constitutes acceptance of the revised terms.</p>
+
+  <h2 id="governing-law">10. Governing Law</h2>
+  <p>These Terms of Service are governed by the laws of the State of Israel, without regard to conflict-of-law principles.</p>
+
+  <h2 id="contact">11. Contact</h2>
+  <p>For questions regarding these Terms of Service:</p>
+  <ul>
+    <li><strong>Brand:</strong> avih6</li>
+    <li><strong>Contact Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
+  </ul>
+
+  <footer>
+    <span>© <span id="year">2026</span> avih6</span>
+    <span><a href="/company-check/">App Page</a> | <a href="/company-check/privacy-policy/">Privacy Policy</a></span>
+  </footer>
+
+  <button class="theme-fab" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle Theme">
+    <span id="theme-icon-container"></span>
+  </button>
+</body>
+</html>
