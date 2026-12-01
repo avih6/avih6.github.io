@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenStreetMap Data (ODbL 1.0) | Which City? (איזו עיר?)</title>
+  <meta name="description" content="OpenStreetMap ODbL 1.0 attribution and derived geographic dataset download for Which City? (איזו עיר?).">
+  <link rel="canonical" href="https://avih6.github.io/which-city/osm-data/">
+  <link rel="icon" type="image/svg+xml" href="/which-city/app-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/which-city/legal.css">
+  <script>
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    function safeGetTheme() { try { return localStorage.getItem('theme'); } catch (_) { return null; } }
+    function safeSetTheme(v) { try { localStorage.setItem('theme', v); } catch (_) {} }
+
+    (function() {
+      var saved = safeGetTheme();
+      if (saved === 'light') {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+      } else if (saved === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+
+    function isCurrentlyDark() {
+      if (document.documentElement.classList.contains('light-mode') || document.documentElement.dataset.theme === 'light') return false;
+      if (document.documentElement.classList.contains('dark-mode') || document.documentElement.dataset.theme === 'dark') return true;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function updateThemeIcon() {
+      var container = document.getElementById('theme-icon-container');
+      var btn = document.getElementById('theme-btn');
+      var dark = isCurrentlyDark();
+      if (container) container.innerHTML = dark ? sunIcon : moonIcon;
+      if (btn) {
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+    }
+
+    function toggleTheme() {
+      var willBeDark = !isCurrentlyDark();
+      if (willBeDark) {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+        safeSetTheme('dark');
+      } else {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+        safeSetTheme('light');
+      }
+      updateThemeIcon();
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+        if (!safeGetTheme()) updateThemeIcon();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateThemeIcon();
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-650BH6MCPS')</script>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/which-city">&larr; Back to Which City?</a>
+  <header class="hero">
+    <div class="brand-row">
+      <img src="/which-city/app-icon.svg" alt="Which City? icon">
+      <div class="brand">Which City? (איזו עיר?) - Open Data</div>
+    </div>
+    <h1>OpenStreetMap Data (ODbL 1.0)</h1>
+    <p class="updated">Dataset build date: December 1, 2026</p>
+    <p class="subtitle">Attribution and access to the derived offline geographic dataset</p>
+  </header>
+
+  <article class="card">
+    <section id="attribution">
+      <h2>1. Attribution and License</h2>
+      <p>All municipal boundary silhouettes, street networks, city centroids and signature street names in Which City? are derived from <strong>&copy; OpenStreetMap contributors</strong>.</p>
+      <p>OpenStreetMap data is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">Open Database License (ODbL 1.0)</a>. For full copyright details, see <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">openstreetmap.org/copyright</a>.</p>
+    </section>
+
+    <section id="processing">
+      <h2>2. Source and Processing Summary</h2>
+      <ul>
+        <li><strong>Source extract:</strong> Geofabrik OpenStreetMap PBF extract (<code>israel-and-palestine-latest.osm.pbf</code>).</li>
+        <li><strong>Coverage:</strong> 105 Israeli cities and local councils (45 Tier-1 major cities and 60 Tier-2 towns and local councils).</li>
+        <li><strong>Boundaries:</strong> Administrative relations (<code>boundary=administrative</code>, <code>admin_level=8</code>) assembled into closed outer rings, aspect-ratio corrected by <code>cos(lat)</code>, normalized to a <code>0..1000</code> coordinate space and simplified with Douglas-Peucker.</li>
+        <li><strong>Street networks:</strong> Highways classified as arterial/primary, collector and residential skeleton clipped to each municipal polygon, plus distinctive street names filtered against common nationwide street names.</li>
+      </ul>
+    </section>
+
+    <section id="download">
+      <h2>3. Download Derived Dataset (ODbL 1.0 Section 4.6)</h2>
+      <p>In compliance with Section 4.6 of the Open Database License (ODbL 1.0), the processed derived dataset bundled in the Which City? Android app is publicly available for download below under the same ODbL 1.0 license:</p>
+      <a class="cta-btn" href="/which-city/osm-data/israel_cities_odbl.json.gz" download>Download israel_cities_odbl.json.gz (~360 KB)</a>
+      <div class="notice"><strong>License notice:</strong> Any reuse or redistribution of this derived dataset must preserve OpenStreetMap attribution and remain licensed under ODbL 1.0.</div>
+      <div class="doc-links">
+        <a href="/which-city">App Page</a>
+        <a href="/which-city/privacy-policy/">Privacy Policy</a>
+        <a href="/which-city/terms-of-service/">Terms of Service</a>
+        <a href="mailto:av6development@gmail.com">Contact</a>
+      </div>
+    </section>
+  </article>
+
+  <footer><p>&copy; <span id="year">2026</span> avih6. All rights reserved.</p></footer>
+</main>
+<button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+  <span id="theme-icon-container"></span>
+</button>
+</body>
+</html>

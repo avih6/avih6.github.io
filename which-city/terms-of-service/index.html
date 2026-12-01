@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, follow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terms of Service | Which City? (איזו עיר?)</title>
+  <meta name="description" content="Terms of Service for Which City? (איזו עיר?) by avih6.">
+  <link rel="canonical" href="https://avih6.github.io/which-city/terms-of-service/">
+  <link rel="icon" type="image/svg+xml" href="/which-city/app-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/which-city/legal.css">
+  <script>
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    function safeGetTheme() { try { return localStorage.getItem('theme'); } catch (_) { return null; } }
+    function safeSetTheme(v) { try { localStorage.setItem('theme', v); } catch (_) {} }
+
+    (function() {
+      var saved = safeGetTheme();
+      if (saved === 'light') {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+      } else if (saved === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+
+    function isCurrentlyDark() {
+      if (document.documentElement.classList.contains('light-mode') || document.documentElement.dataset.theme === 'light') return false;
+      if (document.documentElement.classList.contains('dark-mode') || document.documentElement.dataset.theme === 'dark') return true;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function updateThemeIcon() {
+      var container = document.getElementById('theme-icon-container');
+      var btn = document.getElementById('theme-btn');
+      var dark = isCurrentlyDark();
+      if (container) container.innerHTML = dark ? sunIcon : moonIcon;
+      if (btn) {
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+    }
+
+    function toggleTheme() {
+      var willBeDark = !isCurrentlyDark();
+      if (willBeDark) {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+        safeSetTheme('dark');
+      } else {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+        safeSetTheme('light');
+      }
+      updateThemeIcon();
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+        if (!safeGetTheme()) updateThemeIcon();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateThemeIcon();
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-650BH6MCPS')</script>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/which-city">&larr; Back to Which City?</a>
+  <header class="hero">
+    <div class="brand-row">
+      <img src="/which-city/app-icon.svg" alt="Which City? icon">
+      <div class="brand">Which City? (איזו עיר?) - avih6</div>
+    </div>
+    <h1>Terms of Service</h1>
+    <p class="updated">Last updated: December 1, 2026</p>
+    <p class="subtitle">Android app (`com.avih6.whichcity`) and accompanying web pages</p>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#section-1">Acceptance of Terms</a></li>
+      <li><a href="#section-2">Description of Service</a></li>
+      <li><a href="#section-3">Geographic Data and Accuracy Notice</a></li>
+      <li><a href="#section-4">Acceptable Use</a></li>
+      <li><a href="#section-5">Advertising and Third-Party Services</a></li>
+      <li><a href="#section-6">OpenStreetMap ODbL 1.0 License</a></li>
+      <li><a href="#section-7">Intellectual Property</a></li>
+      <li><a href="#section-8">Disclaimer of Warranties</a></li>
+      <li><a href="#section-9">Limitation of Liability</a></li>
+      <li><a href="#section-10">Changes and Availability</a></li>
+      <li><a href="#section-11">Governing Law and Contact</a></li>
+    </ol>
+  </nav>
+
+  <article class="card">
+    <section id="section-1">
+      <h2>1. Acceptance of Terms</h2>
+      <p>By downloading, installing or using Which City? (איזו עיר?) or visiting its companion pages on <code>avih6.github.io</code>, you agree to these Terms of Service. If you do not agree, do not use the application or website.</p>
+    </section>
+
+    <section id="section-2">
+      <h2>2. Description of Service</h2>
+      <p>Which City? is an offline-first Android geography guessing game featuring daily and free-play rounds based on municipal boundary silhouettes and vector street networks of cities and towns in Israel, along with local statistics, theme and language customization, and optional result sharing.</p>
+    </section>
+
+    <section id="section-3">
+      <h2>3. Geographic Data and Accuracy Notice</h2>
+      <p>City silhouettes, street networks, distances, compass bearings and street hints are simplified for entertainment and gameplay clarity. They are not official municipal boundaries, cadastral records, surveying data or navigation guidance.</p>
+      <div class="notice"><strong>Entertainment only:</strong> Do not rely on Which City? for navigation, legal boundary determination, emergency response or official geographic reference.</div>
+    </section>
+
+    <section id="section-4">
+      <h2>4. Acceptable Use</h2>
+      <p>Use the application and website lawfully and for personal, non-commercial entertainment. Do not attempt to interfere with ad delivery integrity, bypass technical protections, redistribute the compiled application as a competing product, or reverse engineer code beyond what applicable law permits.</p>
+    </section>
+
+    <section id="section-5">
+      <h2>5. Advertising and Third-Party Services</h2>
+      <p>Which City? integrates Google AdMob to display banner and native ads when online, and the companion website uses Google Analytics. Availability, content and data handling of third-party services are governed by their respective terms and privacy policies and are outside the control of avih6.</p>
+    </section>
+
+    <section id="section-6">
+      <h2>6. OpenStreetMap ODbL 1.0 License</h2>
+      <p>The geographic dataset bundled in Which City? is derived from OpenStreetMap data (&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>) licensed under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">Open Database License (ODbL 1.0)</a>. In accordance with ODbL 1.0, the processed geographic dataset is made publicly available on the <a href="/which-city/osm-data/">OpenStreetMap Data page</a> under the same ODbL 1.0 terms.</p>
+    </section>
+
+    <section id="section-7">
+      <h2>7. Intellectual Property</h2>
+      <p>Except for OpenStreetMap-derived geographic data governed by ODbL 1.0 and third-party open-source libraries under their respective licenses, the application code, user interface, icon, branding and original text are owned by avih6 and protected by applicable law.</p>
+    </section>
+
+    <section id="section-8">
+      <h2>8. Disclaimer of Warranties</h2>
+      <p>Which City? and its companion pages are provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied, including merchantability, fitness for a particular purpose, uninterrupted operation or absolute geographic accuracy.</p>
+    </section>
+
+    <section id="section-9">
+      <h2>9. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by law, avih6 is not liable for indirect, incidental, special, consequential or punitive damages arising out of or related to the use of, or inability to use, Which City? or its companion web pages.</p>
+    </section>
+
+    <section id="section-10">
+      <h2>10. Changes and Availability</h2>
+      <p>Features, city lists, puzzle schedules and these Terms may be updated, modified or discontinued at any time. Continued use after an update indicates acceptance of the revised Terms.</p>
+    </section>
+
+    <section id="section-11">
+      <h2>11. Governing Law and Contact</h2>
+      <p>These Terms are governed by the laws of the State of Israel, subject to mandatory consumer protections that apply in your jurisdiction. For questions or feedback, contact <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p>
+      <div class="doc-links">
+        <a href="/which-city">App Page</a>
+        <a href="/which-city/privacy-policy/">Privacy Policy</a>
+        <a href="/which-city/osm-data/">OpenStreetMap Data (ODbL 1.0)</a>
+      </div>
+    </section>
+  </article>
+
+  <footer><p>&copy; <span id="year">2026</span> avih6. All rights reserved.</p></footer>
+</main>
+<button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+  <span id="theme-icon-container"></span>
+</button>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, follow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy | Which City? (איזו עיר?)</title>
+  <meta name="description" content="Privacy Policy for Which City? (איזו עיר?) by avih6.">
+  <link rel="canonical" href="https://avih6.github.io/which-city/privacy-policy/">
+  <link rel="icon" type="image/svg+xml" href="/which-city/app-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/which-city/legal.css">
+  <script>
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    function safeGetTheme() { try { return localStorage.getItem('theme'); } catch (_) { return null; } }
+    function safeSetTheme(v) { try { localStorage.setItem('theme', v); } catch (_) {} }
+
+    (function() {
+      var saved = safeGetTheme();
+      if (saved === 'light') {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+      } else if (saved === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+
+    function isCurrentlyDark() {
+      if (document.documentElement.classList.contains('light-mode') || document.documentElement.dataset.theme === 'light') return false;
+      if (document.documentElement.classList.contains('dark-mode') || document.documentElement.dataset.theme === 'dark') return true;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function updateThemeIcon() {
+      var container = document.getElementById('theme-icon-container');
+      var btn = document.getElementById('theme-btn');
+      var dark = isCurrentlyDark();
+      if (container) container.innerHTML = dark ? sunIcon : moonIcon;
+      if (btn) {
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+    }
+
+    function toggleTheme() {
+      var willBeDark = !isCurrentlyDark();
+      if (willBeDark) {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+        safeSetTheme('dark');
+      } else {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+        safeSetTheme('light');
+      }
+      updateThemeIcon();
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+        if (!safeGetTheme()) updateThemeIcon();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateThemeIcon();
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-650BH6MCPS')</script>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/which-city">&larr; Back to Which City?</a>
+  <header class="hero">
+    <div class="brand-row">
+      <img src="/which-city/app-icon.svg" alt="Which City? icon">
+      <div class="brand">Which City? (איזו עיר?) - avih6</div>
+    </div>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 1, 2026</p>
+    <p class="subtitle">Android app (`com.avih6.whichcity`) and accompanying web pages</p>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#section-1">Overview</a></li>
+      <li><a href="#section-2">Offline-First Design and Independence</a></li>
+      <li><a href="#section-3">Data Stored Locally on Your Device</a></li>
+      <li><a href="#section-4">Permissions and Device Access</a></li>
+      <li><a href="#section-5">Advertising and Third-Party Services</a></li>
+      <li><a href="#section-6">Website Data and Analytics</a></li>
+      <li><a href="#section-7">Distribution and External Links</a></li>
+      <li><a href="#section-8">Retention, Control and Deletion</a></li>
+      <li><a href="#section-9">Security and Children's Privacy</a></li>
+      <li><a href="#section-10">Changes to This Policy</a></li>
+      <li><a href="#section-11">Contact</a></li>
+    </ol>
+  </nav>
+
+  <article class="card">
+    <section id="section-1">
+      <h2>1. Overview</h2>
+      <p>This Privacy Policy explains how Which City? (איזו עיר?), provided under the avih6 brand, handles information when using the Android application and its accompanying web pages on <code>avih6.github.io</code>.</p>
+      <p>Which City? does not require user registration, sign-in, or an account. The app does not include Firebase Authentication, cloud user databases, social profiles, or location tracking.</p>
+    </section>
+
+    <section id="section-2">
+      <h2>2. Offline-First Design and Independence</h2>
+      <p>All geographic boundaries, street networks, city coordinates and daily puzzle generation run 100% locally on the device using a static dataset packaged inside the app. The app does not send guesses, search queries or gameplay history to any avih6 server.</p>
+      <div class="notice"><strong>Independent project:</strong> Which City? is an independent geography game and is not affiliated with, endorsed by, or operated by any Israeli municipality, government agency or mapping authority. Map geometry is derived from © OpenStreetMap contributors under ODbL 1.0.</div>
+    </section>
+
+    <section id="section-3">
+      <h2>3. Data Stored Locally on Your Device</h2>
+      <p>To preserve gameplay progress and preferences across restarts, the app stores the following information locally on the device using Android DataStore Preferences:</p>
+      <ul>
+        <li>App settings: selected theme (System, Light or Dark), Material You dynamic color preference (Android 12+), haptic feedback preference, and selected language.</li>
+        <li>Daily puzzle progress: the current Israel date index, guessed city identifiers, and revealed hint states for Daily Boundary and Daily Streets rounds.</li>
+        <li>Local game statistics: total games played, games won, current streak, best streak, last daily win date, and guess distribution (attempts 1 through 6).</li>
+      </ul>
+      <p>If Android Backup is enabled on the device, Android may back up local app preferences according to the device's system backup settings.</p>
+    </section>
+
+    <section id="section-4">
+      <h2>4. Permissions and Device Access</h2>
+      <p>The app requests only minimal permissions required for advertising display:</p>
+      <ul>
+        <li><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: used by the Google Mobile Ads SDK (AdMob) to load banner and native advertisements when online. Core gameplay works without an internet connection.</li>
+        <li><code>com.google.android.gms.permission.AD_ID</code>: used by Google AdMob in accordance with Android advertising ID settings.</li>
+      </ul>
+      <p>The app does not request location, camera, microphone, contacts, storage, notifications or phone permissions. Optional contact emails open the device's mail app via <code>mailto:</code> and include diagnostic device details (app name, version, Android OS version and device model) only if the user chooses to send the draft.</p>
+    </section>
+
+    <section id="section-5">
+      <h2>5. Advertising and Third-Party Services</h2>
+      <p>Which City? displays advertisements through <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a> (Anchored Adaptive Banner ads and Native Advanced ads). When an internet connection is available, Google and its advertising partners may process device identifiers (such as the Advertising ID), IP address, approximate network-derived location, ad interaction signals and diagnostic data to deliver, measure and prevent fraud in ads under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+      <p>Ad personalization and Advertising ID reset or deletion can be managed at any time in Android system settings (Google &gt; Ads).</p>
+    </section>
+
+    <section id="section-6">
+      <h2>6. Website Data and Analytics</h2>
+      <p>The companion pages under <code>avih6.github.io/which-city/</code> store the selected light or dark theme locally in browser <code>localStorage</code> under the key <code>theme</code>. These pages also use <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Analytics</a> to measure aggregate page visits under Google's privacy terms.</p>
+    </section>
+
+    <section id="section-7">
+      <h2>7. Distribution and External Links</h2>
+      <p>When distributed through Google Play, Google Play services may process installation, update and billing-free distribution telemetry under Google Play's terms. The app includes external links to these legal pages, the OpenStreetMap copyright notice and the ODbL 1.0 open data page; external sites operate under their own privacy policies.</p>
+    </section>
+
+    <section id="section-8">
+      <h2>8. Retention, Control and Deletion</h2>
+      <p>Because gameplay data and preferences are stored locally on the device, no remote account deletion is needed. Clearing app storage in Android system settings or uninstalling Which City? permanently deletes all locally stored game statistics, daily progress and preferences. Any diagnostic email sent to <code>av6development@gmail.com</code> is retained only as long as reasonably necessary to respond to the inquiry or resolve a reported issue.</p>
+    </section>
+
+    <section id="section-9">
+      <h2>9. Security and Children's Privacy</h2>
+      <p>Local preferences remain within Android's standard application sandbox. Which City? is a general-audience geography game and does not knowingly collect personal information from children under 13. If a parent or guardian believes personal information was sent via email support by a child under 13, please contact <code>av6development@gmail.com</code> for removal.</p>
+    </section>
+
+    <section id="section-10">
+      <h2>10. Changes to This Policy</h2>
+      <p>This Privacy Policy may be updated when app features, third-party SDKs, website behavior or applicable legal requirements change. The revision date at the top of this page reflects the most recent update.</p>
+    </section>
+
+    <section id="section-11">
+      <h2>11. Contact</h2>
+      <p>For privacy questions, data inquiries or feedback, contact <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p>
+      <div class="doc-links">
+        <a href="/which-city">App Page</a>
+        <a href="/which-city/terms-of-service/">Terms of Service</a>
+        <a href="/which-city/osm-data/">OpenStreetMap Data (ODbL 1.0)</a>
+      </div>
+    </section>
+  </article>
+
+  <footer><p>&copy; <span id="year">2026</span> avih6. All rights reserved.</p></footer>
+</main>
+<button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+  <span id="theme-icon-container"></span>
+</button>
+</body>
+</html>
