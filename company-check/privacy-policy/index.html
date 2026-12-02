@@ -273,8 +273,8 @@
   </div>
 
   <h2 id="data-handling">3. Data Categories, Permissions &amp; Local Storage</h2>
-  <h3>3.1 Registry Search Queries (data.gov.il)</h3>
-  <p>When a search is performed, the app sends an HTTPS request directly to the public CKAN API at <code>https://data.gov.il/api/3/action/datastore_search</code> to fetch publicly available corporate and NGO records. Short-lived in-memory caching is used during the session to reduce redundant network requests.</p>
+  <h3>3.1 Registry Search &amp; Public Procurement Queries</h3>
+  <p>When a search or detail view is opened, the app sends HTTPS requests directly to the public CKAN API at <code>https://data.gov.il/api/3/action/datastore_search</code> (Israeli Open Government Data) and the open BudgetKey API at <code>https://next.obudget.org</code> (Public Knowledge Workshop, CC-BY 4.0) to fetch publicly available corporate, NGO, government procurement, and government grant records. Short-lived in-memory caching is used during the session to reduce redundant network requests.</p>
 
   <h3>3.2 Offline Business Tools (100% On-Device)</h3>
   <p>The Israeli ID / Authorized Dealer / Company / NGO / Partnership check-digit validator, the Israeli IBAN (ISO 13616) validator and bank/branch lookup, and the bidirectional VAT calculator run 100% locally on the device. Numbers entered into the offline validator are never saved to persistent storage and never transmitted to any server.</p>
