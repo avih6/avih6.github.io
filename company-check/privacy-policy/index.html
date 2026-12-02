@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <script>if(location.pathname.length>1&&location.pathname.endsWith("/")){history.replaceState(null,"",location.pathname.slice(0,-1)+location.search+location.hash);}</script>
   <meta name="robots" content="noindex, follow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0F2944">
   <title>Privacy Policy - Company Check (בדיקת חברה)</title>
-  <link rel="canonical" href="https://avih6.github.io/company-check/privacy-policy">
+  <link rel="canonical" href="https://avih6.github.io/company-check/privacy-policy/">
   <link rel="icon" type="image/svg+xml" href="/company-check/app-icon.svg">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
   <script>
@@ -15,201 +13,117 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-650BH6MCPS');
-
-    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
-    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
-
-    function safeGetTheme() {
-      try { return localStorage.getItem('theme'); } catch (_) { return null; }
-    }
-    function safeSetTheme(val) {
-      try { localStorage.setItem('theme', val); } catch (_) {}
-    }
-
-    (function() {
-      var saved = safeGetTheme();
-      if (saved === 'light') {
-        document.documentElement.classList.add('light-mode');
-        document.documentElement.classList.remove('dark-mode');
-      } else if (saved === 'dark') {
-        document.documentElement.classList.add('dark-mode');
-        document.documentElement.classList.remove('light-mode');
-      }
-    })();
-
-    function isCurrentlyDark() {
-      if (document.documentElement.classList.contains('light-mode')) return false;
-      if (document.documentElement.classList.contains('dark-mode')) return true;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-
-    function updateThemeIcon() {
-      var container = document.getElementById('theme-icon-container');
-      var btn = document.getElementById('theme-btn');
-      var dark = isCurrentlyDark();
-      if (container) container.innerHTML = dark ? sunIcon : moonIcon;
-      if (btn) {
-        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
-        btn.setAttribute('aria-label', label);
-        btn.setAttribute('title', label);
-      }
-      var metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', dark ? '#0B1320' : '#FFFFFF');
-    }
-
-    function toggleTheme() {
-      var willBeDark = !isCurrentlyDark();
-      if (willBeDark) {
-        document.documentElement.classList.add('dark-mode');
-        document.documentElement.classList.remove('light-mode');
-        safeSetTheme('dark');
-      } else {
-        document.documentElement.classList.add('light-mode');
-        document.documentElement.classList.remove('dark-mode');
-        safeSetTheme('light');
-      }
-      updateThemeIcon();
-    }
-
-    if (window.matchMedia) {
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
-        if (!safeGetTheme()) updateThemeIcon();
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', function() {
-      updateThemeIcon();
-      var yearEl = document.getElementById('year');
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-    });
   </script>
   <style>
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; touch-action: manipulation; }
     :root {
       --bg: #ffffff;
-      --text: #0f172a;
-      --primary: #0f2944;
-      --subtitle: #475569;
-      --border: #e2e8f0;
-      --toc-bg: #f8fafc;
-      --toc-link: #334155;
-      --warning-bg: #fef3c7;
-      --warning-border: #d97706;
-      --warning-text: #78350f;
-      --fab-bg: rgba(255, 255, 255, 0.92);
-      --fab-border: #e2e8f0;
+      --text: #202124;
+      --primary: #1a73e8;
+      --subtitle: #5f6368;
+      --border: #ebebeb;
+      --card-bg: #ffffff;
+      --toc-bg: #f8f9fa;
+      --toc-border: #eee;
+      --toc-link: #5f6368;
+      --warning-bg: #fef7e0;
+      --warning-border: #f9ab00;
+      --warning-text: #202124;
+      --fab-bg: rgba(255, 255, 255, 0.85);
+      --fab-border: #eee;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1320;
-        --text: #f1f5f9;
-        --primary: #7dd3fc;
-        --subtitle: #cbd5e1;
-        --border: #253347;
-        --toc-bg: #111b2b;
-        --toc-link: #cbd5e1;
-        --warning-bg: #3b2a06;
-        --warning-border: #f59e0b;
-        --warning-text: #fde68a;
-        --fab-bg: rgba(22, 34, 52, 0.92);
-        --fab-border: #2d3f59;
+        --bg: #121212;
+        --text: #e8eaed;
+        --primary: #8ab4f8;
+        --subtitle: #9aa0a6;
+        --border: #333333;
+        --card-bg: #1e1e1e;
+        --toc-bg: #1e1e1e;
+        --toc-border: #333333;
+        --toc-link: #9aa0a6;
+        --warning-bg: #3c2f00;
+        --warning-border: #f9ab00;
+        --warning-text: #ffd54f;
+        --fab-bg: rgba(30, 30, 30, 0.85);
+        --fab-border: #333333;
       }
     }
     html.dark-mode {
-      --bg: #0b1320;
-      --text: #f1f5f9;
-      --primary: #7dd3fc;
-      --subtitle: #cbd5e1;
-      --border: #253347;
-      --toc-bg: #111b2b;
-      --toc-link: #cbd5e1;
-      --warning-bg: #3b2a06;
-      --warning-border: #f59e0b;
-      --warning-text: #fde68a;
-      --fab-bg: rgba(22, 34, 52, 0.92);
-      --fab-border: #2d3f59;
+      --bg: #121212 !important;
+      --text: #e8eaed !important;
+      --primary: #8ab4f8 !important;
+      --subtitle: #9aa0a6 !important;
+      --border: #333333 !important;
+      --card-bg: #1e1e1e !important;
+      --toc-bg: #1e1e1e !important;
+      --toc-border: #333333 !important;
+      --toc-link: #9aa0a6 !important;
+      --warning-bg: #3c2f00 !important;
+      --warning-border: #f9ab00 !important;
+      --warning-text: #ffd54f !important;
+      --fab-bg: rgba(30, 30, 30, 0.85) !important;
+      --fab-border: #333333 !important;
     }
     html.light-mode {
-      --bg: #ffffff;
-      --text: #0f172a;
-      --primary: #0f2944;
-      --subtitle: #475569;
-      --border: #e2e8f0;
-      --toc-bg: #f8fafc;
-      --toc-link: #334155;
-      --warning-bg: #fef3c7;
-      --warning-border: #d97706;
-      --warning-text: #78350f;
-      --fab-bg: rgba(255, 255, 255, 0.92);
-      --fab-border: #e2e8f0;
+      --bg: #ffffff !important;
+      --text: #202124 !important;
+      --primary: #1a73e8 !important;
+      --subtitle: #5f6368 !important;
+      --border: #ebebeb !important;
+      --card-bg: #ffffff !important;
+      --toc-bg: #f8f9fa !important;
+      --toc-border: #eee !important;
+      --toc-link: #5f6368 !important;
+      --warning-bg: #fef7e0 !important;
+      --warning-border: #f9ab00 !important;
+      --warning-text: #202124 !important;
+      --fab-bg: rgba(255, 255, 255, 0.85) !important;
+      --fab-border: #eee !important;
     }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--text);
-      max-width: 820px;
+      max-width: 800px;
       margin: 0 auto;
-      padding: 36px 20px 88px;
+      padding: 40px 20px;
       background-color: var(--bg);
-      transition: background-color 0.25s, color 0.25s;
+      transition: background-color 0.3s, color 0.3s;
     }
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-    .brand-row img {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-    }
-    h1 { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 0; }
-    .subtitle { color: var(--subtitle); margin: 6px 0 24px; }
-    h2 { font-size: 1.3rem; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    h3 { font-size: 1.08rem; margin-top: 1.3em; }
-    a { color: var(--primary); text-decoration: none; font-weight: 500; }
-    a:hover, a:focus-visible { text-decoration: underline; }
+    h1 { font-size: 2.2em; font-weight: 800; color: var(--primary); margin-bottom: 5px; }
+    .subtitle { color: var(--subtitle); margin-top: 0; margin-bottom: 2rem; }
+    h2 { font-size: 1.3em; font-weight: bold; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 8px; color: var(--text); }
+    h3 { font-size: 1.1em; font-weight: bold; margin-top: 1.5em; color: var(--text); }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin-bottom: 1rem; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .back { text-decoration: none; color: var(--primary); font-weight: bold; display: inline-block; margin-bottom: 20px; }
+    .back:hover { text-decoration: underline; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .toc {
       background-color: var(--toc-bg);
-      padding: 20px 24px;
-      border-radius: 14px;
-      margin-bottom: 2rem;
-      border: 1px solid var(--border);
+      padding: 20px 25px;
+      border-radius: 12px;
+      margin-bottom: 2.5em;
+      border: 1px solid var(--toc-border);
     }
-    .toc h3 { margin-top: 0; color: var(--primary); }
-    .toc ol { margin-bottom: 0; padding-left: 20px; }
-    .toc li { margin-bottom: 6px; }
-    .toc a { color: var(--toc-link); }
+    .toc h3 { margin-top: 0; color: var(--primary); font-size: 1.2em; }
+    .toc a { color: var(--toc-link); font-weight: 500; }
+    .toc a:hover { color: var(--primary); }
+    .toc ol { margin-bottom: 0; }
     .warning-box {
       background-color: var(--warning-bg);
       border-left: 4px solid var(--warning-border);
-      padding: 16px 20px;
-      border-radius: 10px;
-      margin: 1.5rem 0;
+      padding: 18px 22px;
+      border-radius: 8px;
+      margin: 1.8rem 0;
       color: var(--warning-text);
     }
-    .warning-box p { margin: 0 0 10px; }
+    .warning-box p { margin: 0 0 12px 0; font-weight: 500; }
     .warning-box p:last-child { margin-bottom: 0; }
-    footer {
-      margin-top: 40px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      color: var(--subtitle);
-      font-size: 0.92rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
     .theme-fab {
       position: fixed;
       bottom: 30px;
@@ -223,115 +137,132 @@
       height: 50px;
       border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 1000;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .theme-fab:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.2); background: var(--card-bg); }
+    .theme-fab span { display: flex; align-items: center; justify-content: center; }
     .theme-fab svg { width: 22px; height: 22px; }
     @media (max-width: 640px) { .theme-fab { bottom: 20px; right: 20px; } }
   </style>
+  <script>
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    (function() {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') document.documentElement.classList.add('dark-mode');
+        else if (saved === 'light') document.documentElement.classList.add('light-mode');
+      } catch (_) {}
+    })();
+    function isCurrentlyDark() {
+      if (document.documentElement.classList.contains('dark-mode')) return true;
+      if (document.documentElement.classList.contains('light-mode')) return false;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function updateThemeIcon() {
+      var container = document.getElementById('theme-icon-container');
+      if (container) container.innerHTML = isCurrentlyDark() ? sunIcon : moonIcon;
+    }
+    function toggleTheme() {
+      var willBeDark = !isCurrentlyDark();
+      document.documentElement.classList.toggle('dark-mode', willBeDark);
+      document.documentElement.classList.toggle('light-mode', !willBeDark);
+      try { localStorage.setItem('theme', willBeDark ? 'dark' : 'light'); } catch (_) {}
+      updateThemeIcon();
+    }
+    window.addEventListener('DOMContentLoaded', updateThemeIcon);
+  </script>
 </head>
 <body>
-  <nav class="top-nav" aria-label="Document navigation">
-    <a href="/company-check">Back to Company Check</a>
-    <a href="/company-check/terms-of-service">Terms of Service</a>
-  </nav>
+  <a href="/company-check/" class="back">← Back to App Site</a>
 
-  <div class="brand-row">
-    <img src="/company-check/app-icon.svg" alt="Company Check icon">
-    <h1>Privacy Policy</h1>
-  </div>
-  <p class="subtitle">Company &amp; NGO Check Israel (בדיקת חברה) - avih6 | Last updated: December 1, 2026</p>
+  <h1>Privacy Policy</h1>
+  <p class="subtitle">Company Check (בדיקת חברה)</p>
 
   <div class="toc">
     <h3>Table of Contents</h3>
     <ol>
-      <li><a href="#overview">1. Overview &amp; Privacy Approach</a></li>
-      <li><a href="#government-disclaimer">2. Independence &amp; Open Government Data Notice</a></li>
-      <li><a href="#data-handling">3. Data Categories, Permissions &amp; Local Storage</a></li>
-      <li><a href="#third-party-services">4. Third-Party Services &amp; Advertising</a></li>
-      <li><a href="#distribution">5. Official Distribution</a></li>
-      <li><a href="#user-rights">6. User Control, Deletion &amp; Retention</a></li>
-      <li><a href="#security">7. Data Security</a></li>
-      <li><a href="#children">8. Children's Privacy</a></li>
-      <li><a href="#regional-privacy">9. Regional Privacy Requests</a></li>
-      <li><a href="#changes">10. Changes to This Policy</a></li>
-      <li><a href="#contact">11. Contact</a></li>
+      <li><a href="#overview">Overview &amp; Privacy-First Principle</a></li>
+      <li><a href="#government-disclaimer">Important Legal &amp; Government Disclaimer</a></li>
+      <li><a href="#data-handling">Data Handling, Permissions &amp; Local Storage</a></li>
+      <li><a href="#third-party-services">Third-Party Advertising &amp; Technical Data Collection</a></li>
+      <li><a href="#distribution-channel">Official Distribution Channel</a></li>
+      <li><a href="#user-rights">User Rights, Data Control &amp; Deletion</a></li>
+      <li><a href="#data-security">Data Security</a></li>
+      <li><a href="#childrens-privacy">Children's Privacy</a></li>
+      <li><a href="#compliance">Compliance with Israeli Law &amp; International Scope</a></li>
+      <li><a href="#policy-changes">Policy Changes &amp; Transfer of Ownership</a></li>
+      <li><a href="#contact">Contact Information</a></li>
     </ol>
   </div>
 
-  <h2 id="overview">1. Overview &amp; Privacy Approach</h2>
-  <p>This Privacy Policy explains how the Android application <strong>Company &amp; NGO Check Israel</strong> (<code>com.avih6.companycheck</code>, short name: <strong>Company Check</strong> / <strong>בדיקת חברה</strong>) and its companion web pages under <code>avih6.github.io/company-check/</code> handle information.</p>
-  <p>The app does not require user accounts, login credentials, personal profiles, or cloud synchronization, and does not operate a private backend database storing user queries.</p>
+  <p><strong>Last Updated:</strong> December 2, 2026</p>
 
-  <h2 id="government-disclaimer">2. Independence &amp; Open Government Data Notice</h2>
+  <h2 id="overview">1. Overview &amp; Privacy-First Principle</h2>
+  <p>The "Company Check (בדיקת חברה)" application (package ID: <code>com.avih6.companycheck</code>, the "App") is provided under the avih6 brand as a free, ad-supported business and NGO registry lookup utility. This service is provided at no cost and is intended for use "AS IS".</p>
+  <p>The App operates on a strict <strong>privacy-first approach</strong>: it does not require user account registration, does not maintain remote user databases, and does not collect personally identifiable information (PII) such as personal names, email addresses, phone numbers, or user GPS location data.</p>
+
+  <h2 id="government-disclaimer">2. Important Legal &amp; Government Disclaimer</h2>
   <div class="warning-box">
-    <p><strong>NON-GOVERNMENTAL UTILITY:</strong> Company Check is an independent private utility under the avih6 brand. The app is NOT an official application of the Israeli Corporations Authority, the Ministry of Justice, or the Government of Israel, and does not operate on their behalf.</p>
-    <p><strong>Public Data Source:</strong> Entity records (companies, partnerships, registered NGOs, public benefit companies, voluntary liquidation, deletion notices, registry changes, proper management certificates, and foreign political entity donation reports) are retrieved directly from the Israeli Open Government Data portal (<a href="https://data.gov.il" target="_blank" rel="noopener">data.gov.il</a>), including datasets licensed under CC-BY.</p>
+    <p><strong>NON-GOVERNMENTAL ENTITY DISCLAIMER:</strong> Company Check (בדיקת חברה) is an independent private utility under the avih6 brand. <strong>The Application is NOT an official government application, does NOT represent, and is NOT affiliated with the State of Israel, the Ministry of Justice, the Israeli Corporations Authority, or any governmental agency.</strong></p>
+    <p>• <strong>Public Open Data Sources:</strong> Corporate, partnership, NGO, PBC, liquidation, deletion, registry change, proper management certificate, and foreign political entity donation records are retrieved from <a href="https://data.gov.il" target="_blank" rel="noopener">data.gov.il</a> (including CC-BY datasets). Public procurement contracts, government grants, and Section 46 status are retrieved from <a href="https://next.obudget.org" target="_blank" rel="noopener">BudgetKey (next.obudget.org, CC-BY 4.0)</a>.</p>
   </div>
 
-  <h2 id="data-handling">3. Data Categories, Permissions &amp; Local Storage</h2>
-  <h3>3.1 Registry Search &amp; Public Procurement Queries</h3>
-  <p>When a search or detail view is opened, the app sends HTTPS requests directly to the public CKAN API at <code>https://data.gov.il/api/3/action/datastore_search</code> (Israeli Open Government Data) and the open BudgetKey API at <code>https://next.obudget.org</code> (Public Knowledge Workshop, CC-BY 4.0) to fetch publicly available corporate, NGO, government procurement, and government grant records. Short-lived in-memory caching is used during the session to reduce redundant network requests.</p>
-
-  <h3>3.2 Offline Business Tools (100% On-Device)</h3>
-  <p>The Israeli ID / Authorized Dealer / Company / NGO / Partnership check-digit validator, the Israeli IBAN (ISO 13616) validator and bank/branch lookup, and the bidirectional VAT calculator run 100% locally on the device. Numbers entered into the offline validator are never saved to persistent storage and never transmitted to any server.</p>
-
+  <h2 id="data-handling">3. Data Handling, Permissions &amp; Local Storage</h2>
+  <h3>3.1 Registry &amp; Public Procurement Queries</h3>
+  <p>When a search or detail screen is opened, the App transmits secure HTTPS queries directly to the public APIs of <code>data.gov.il</code> and <code>next.obudget.org</code>. Short-lived in-memory caching is used during the active session to reduce redundant network requests. No searched company or NGO queries are stored on private external servers.</p>
+  <h3>3.2 100% Offline Business Tools</h3>
+  <p>The Israeli ID / Authorized Dealer / Company / NGO / Partnership check-digit validator, Israeli IBAN (ISO 13616) validator and bank lookup, and bidirectional VAT calculator run 100% locally on the device. Numbers entered into the offline validator are never stored and never transmitted to any server.</p>
   <h3>3.3 Local Preferences, Favorites &amp; Recent Checks</h3>
-  <p>App settings (theme mode, Material You dynamic colors, haptic feedback, language, custom VAT rate), saved favorite entities, and recent registry checks (up to 20 items) are stored locally on the device using Android DataStore Preferences.</p>
-
-  <h3>3.4 Android Permissions</h3>
+  <p>Preferences (theme mode, Material You dynamic colors, haptic feedback, language, custom VAT rate), saved favorite entities, and recent checks (up to 20 items) are stored strictly locally on the device using Android DataStore Preferences.</p>
+  <h3>3.4 Permissions &amp; Companion Web Pages</h3>
   <ul>
-    <li><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> - required to query public registries on <code>data.gov.il</code> and load advertisements.</li>
-    <li><code>com.google.android.gms.permission.AD_ID</code> - used by Google Mobile Ads (AdMob) for ad delivery and measurement in accordance with Android platform controls.</li>
+    <li><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> - required to query public open datasets and load ads.</li>
+    <li><code>com.google.android.gms.permission.AD_ID</code> - used by Google AdMob for ad delivery and measurement.</li>
+    <li>The companion web pages on <code>avih6.github.io/company-check/</code> use Google Analytics (<code>G-650BH6MCPS</code>). The Android app itself does not include Firebase Analytics or Crashlytics.</li>
   </ul>
 
-  <h3>3.5 Website Analytics</h3>
-  <p>The web pages hosted on <code>avih6.github.io/company-check/</code> use Google Analytics (<code>G-650BH6MCPS</code>) to measure page visits. The Android app itself does not include Firebase Analytics or Crashlytics.</p>
-
-  <h2 id="third-party-services">4. Third-Party Services &amp; Advertising</h2>
-  <p>To keep the app free to use, the Android app displays advertisements provided by <strong>Google AdMob</strong> (Anchored Adaptive Banner and Native Advanced ads). Google AdMob may process device advertising identifiers (AAID), coarse IP information, and diagnostic ad-performance signals according to Google's policies. External links (such as opening an address in Maps or viewing legal pages in Chrome Custom Tabs) are governed by the respective third-party apps or websites.</p>
+  <h2 id="third-party-services">4. Third-Party Advertising &amp; Technical Data Collection</h2>
+  <p>To support the App as a free utility, Google AdMob is integrated to serve Anchored Adaptive Banner and Native Advanced advertisements. AdMob may process advertising identifiers (AAID), coarse IP data, and diagnostic ad signals in accordance with Google's policies:</p>
   <ul>
     <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy &amp; Terms</a></li>
     <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob Policies</a></li>
   </ul>
 
-  <h2 id="distribution">5. Official Distribution</h2>
-  <p>Company Check is intended for distribution exclusively through the official Google Play Store under package ID <code>com.avih6.companycheck</code>. Unofficial APK mirrors or modified packages are not supported.</p>
+  <h2 id="distribution-channel">5. Official Distribution Channel</h2>
+  <p><strong>The only authorized and official distribution platform for Company Check is the Google Play Store:</strong></p>
+  <p><a href="https://play.google.com/store/apps/details?id=com.avih6.companycheck" target="_blank" rel="noopener">Google Play Store - Company Check</a></p>
 
-  <h2 id="user-rights">6. User Control, Deletion &amp; Retention</h2>
+  <h2 id="user-rights">6. User Rights, Data Control &amp; Deletion</h2>
   <ul>
-    <li><strong>Clear Recent Checks:</strong> Use the in-app "Clear history" action on the Search tab to erase recent registry checks immediately.</li>
-    <li><strong>Clear All Local Data:</strong> Removing favorites, settings, and cached data can be done at any time via Android Settings -&gt; Apps -&gt; Company Check -&gt; Storage -&gt; Clear storage, or by uninstalling the app.</li>
-    <li><strong>Advertising Controls:</strong> Advertising ID preferences and ad personalization can be reset or limited through Android Settings -&gt; Privacy -&gt; Ads.</li>
-    <li><strong>Retention:</strong> Local preferences and favorites remain on the device until cleared by the user or until the app is uninstalled. No user database is maintained on private external servers.</li>
+    <li><strong>Clear Recent Checks:</strong> Use the in-app "Clear history" action on the Search tab at any time.</li>
+    <li><strong>Clear All Local Data:</strong> Clear app storage in Android Settings or uninstall the App to remove all locally stored favorites, history, and preferences.</li>
+    <li><strong>Advertising Controls:</strong> Reset or limit the Advertising ID via Android Settings -&gt; Privacy -&gt; Ads.</li>
   </ul>
 
-  <h2 id="security">7. Data Security</h2>
-  <p>All registry queries to <code>data.gov.il</code> use HTTPS encryption in transit. Local app preferences and saved lists are stored in private Android app storage. No electronic transmission or storage method is completely immune to risk, and absolute security cannot be guaranteed.</p>
+  <h2 id="data-security">7. Data Security</h2>
+  <p>All network queries use HTTPS encryption in transit, and local preferences remain in private Android app storage. No electronic transmission or storage method is 100% immune to vulnerabilities, and absolute security cannot be guaranteed.</p>
 
-  <h2 id="children">8. Children's Privacy</h2>
-  <p>Company Check is a general business-verification utility and is not directed to children under 13. The app does not knowingly collect personal information from children. If a parent or guardian believes personal information was inadvertently shared via email support, a request may be sent to the contact address below for prompt removal.</p>
+  <h2 id="childrens-privacy">8. Children's Privacy</h2>
+  <p>The App is a general business-verification utility and is not directed to children under 13. There is no intentional collection of personal information from children under 13.</p>
 
-  <h2 id="regional-privacy">9. Regional Privacy Requests</h2>
-  <p>Inquiries regarding privacy practices under applicable Israeli Privacy Protection Law, GDPR, or other regional frameworks may be submitted using the contact address below. Because the app operates without user accounts or server-side user profiles, local data controls are available directly on the device.</p>
+  <h2 id="compliance">9. Compliance with Israeli Law &amp; International Scope</h2>
+  <p>Inquiries regarding data handling under Israeli Privacy Protection Law, GDPR, or other regional privacy frameworks may be directed to the contact email below.</p>
 
-  <h2 id="changes">10. Changes to This Policy</h2>
-  <p>This Privacy Policy may be updated when app functionality, permissions, or third-party integrations change. Updates are posted on this page with a revised "Last updated" date.</p>
+  <h2 id="policy-changes">10. Policy Changes &amp; Transfer of Ownership</h2>
+  <p>This Privacy Policy may be updated periodically by posting the revised version on this page with an updated "Last Updated" date.</p>
 
-  <h2 id="contact">11. Contact</h2>
-  <p>For questions or requests regarding this Privacy Policy:</p>
+  <h2 id="contact">11. Contact Information</h2>
+  <p>For any questions or requests regarding this Privacy Policy:</p>
   <ul>
     <li><strong>Brand:</strong> avih6</li>
-    <li><strong>Contact Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
+    <li><strong>Support Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
   </ul>
-
-  <footer>
-    <span>© <span id="year">2026</span> avih6</span>
-    <span><a href="/company-check">App Page</a> | <a href="/company-check/terms-of-service">Terms of Service</a></span>
-  </footer>
 
   <button class="theme-fab" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle Theme">
     <span id="theme-icon-container"></span>

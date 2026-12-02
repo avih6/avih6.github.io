@@ -1,12 +1,11 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <script>if(location.pathname.length>1&&location.pathname.endsWith("/")){history.replaceState(null,"",location.pathname.slice(0,-1)+location.search+location.hash);}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0F2944">
-  <meta name="description" content="בדיקת חברה ועמותה - איתור ח.פ, בדיקת חברה מפרת חוק, פירוק, אישור ניהול תקין לעמותות וכלים עסקיים אופליין לאנדרואיד מבית avih6.">
-  <link rel="canonical" href="https://avih6.github.io/company-check">
+  <meta name="theme-color" content="#0C3547">
+  <meta name="description" content="בדיקת חברה ועמותה - איתור ח.פ, בדיקת חברה מפרת חוק, פירוק, אישור ניהול תקין לעמותות, התקשרויות ציבוריות וכלים עסקיים אופליין לאנדרואיד מבית avih6.">
+  <link rel="canonical" href="https://avih6.github.io/company-check/">
   <link rel="icon" type="image/svg+xml" href="/company-check/app-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,16 +93,13 @@
     :root {
       --bg: #F6F8FB;
       --surface: #FFFFFF;
-      --primary: #0F2944;
-      --accent: #10B981;
+      --primary: #0C3547;
       --text: #0F172A;
       --muted: #475569;
       --border: #E2E8F0;
-      --shadow: 0 12px 32px rgba(15, 41, 68, 0.08);
+      --shadow: 0 12px 32px rgba(12, 53, 71, 0.08);
       --fab-bg: rgba(255, 255, 255, 0.92);
       --fab-border: #E2E8F0;
-      --badge-bg: #E0F2FE;
-      --badge-text: #0F2944;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -111,15 +107,12 @@
         --bg: #0B1320;
         --surface: #111B2B;
         --primary: #7DD3FC;
-        --accent: #34D399;
         --text: #F1F5F9;
         --muted: #CBD5E1;
         --border: #253347;
         --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
         --fab-bg: rgba(22, 34, 52, 0.92);
         --fab-border: #2D3F59;
-        --badge-bg: #163D66;
-        --badge-text: #E0F2FE;
       }
     }
 
@@ -127,30 +120,24 @@
       --bg: #0B1320;
       --surface: #111B2B;
       --primary: #7DD3FC;
-      --accent: #34D399;
       --text: #F1F5F9;
       --muted: #CBD5E1;
       --border: #253347;
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
       --fab-bg: rgba(22, 34, 52, 0.92);
       --fab-border: #2D3F59;
-      --badge-bg: #163D66;
-      --badge-text: #E0F2FE;
     }
 
     html.light-mode {
       --bg: #F6F8FB;
       --surface: #FFFFFF;
-      --primary: #0F2944;
-      --accent: #10B981;
+      --primary: #0C3547;
       --text: #0F172A;
       --muted: #475569;
       --border: #E2E8F0;
-      --shadow: 0 12px 32px rgba(15, 41, 68, 0.08);
+      --shadow: 0 12px 32px rgba(12, 53, 71, 0.08);
       --fab-bg: rgba(255, 255, 255, 0.92);
       --fab-border: #E2E8F0;
-      --badge-bg: #E0F2FE;
-      --badge-text: #0F2944;
     }
 
     * { box-sizing: border-box; }
@@ -164,7 +151,7 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 40px 20px 88px;
     }
@@ -180,17 +167,6 @@
       border-radius: 26px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 14px;
     }
 
     h1 {
@@ -226,7 +202,7 @@
       align-items: center;
       justify-content: center;
       min-height: 48px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 14px;
       text-decoration: none;
       font-weight: 700;
@@ -255,9 +231,17 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       margin-top: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -270,14 +254,14 @@
 
     .card h2 {
       margin: 0 0 8px;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--primary);
     }
 
     .card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .notice {
@@ -371,47 +355,54 @@
   <main class="container">
     <section class="hero">
       <img src="/company-check/app-icon.svg" alt="סמל אפליקציית בדיקת חברה" class="app-icon">
-      <div><span class="status-pill">בקרוב ב-Google Play</span></div>
       <h1>בדיקת חברה ועמותה - איתור ח.פ</h1>
       <p class="en-name">Company &amp; NGO Check Israel</p>
       <p class="lead">
-        כלי אנדרואיד מהיר ונקי לבדיקת חברות, עמותות, חברות לתועלת הציבור (חל"צ) ושותפויות בישראל מתוך מאגרי המידע הפתוחים ב-data.gov.il, לצד כלי אימות ומחשבון מע"מ הפועלים 100% אופליין.
+        כלי אנדרואיד מהיר ונקי לבדיקת חברות, עמותות, חברות לתועלת הציבור (חל"צ) ושותפויות בישראל מתוך מאגרי המידע הפתוחים, לצד כלי אימות ומחשבון מע"מ הפועלים 100% אופליין.
       </p>
       <div class="actions">
-        <a href="/company-check/privacy-policy" class="btn btn-primary">מדיניות פרטיות</a>
-        <a href="/company-check/terms-of-service" class="btn">תנאי שימוש</a>
-        <a href="mailto:av6development@gmail.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%97%D7%91%D7%A8%D7%94%20-%20%D7%99%D7%A6%D7%99%D7%A8%D7%AA%20%D7%A7%D7%A9%D7%A8%20%D7%95%D7%9E%D7%A9%D7%95%D7%91" class="btn">יצירת קשר</a>
+        <a href="https://play.google.com/store/apps/details?id=com.avih6.companycheck" class="btn btn-primary" target="_blank" rel="noopener">Google Play</a>
+        <a href="/company-check/privacy-policy/" class="btn">מדיניות פרטיות</a>
+        <a href="/company-check/terms-of-service/" class="btn">תנאי שימוש</a>
       </div>
     </section>
 
     <section class="grid" aria-label="יכולות האפליקציה">
       <article class="card">
         <h2>חיפוש מאוחד במאגרי התאגידים</h2>
-        <p>איתור לפי שם בעברית/אנגלית או מספר תאגיד בן 9 ספרות עם סינון מהיר לחברות, עמותות וחל"צ ושותפויות, ותמיכה בשיתוף טקסט ישיר מכל אפליקציה.</p>
+        <p>איתור לפי שם בעברית/אנגלית או מספר תאגיד בן 9 ספרות עם סינון מהיר לחברות, עמותות וחל"צ ושותפויות.</p>
       </article>
       <article class="card">
         <h2>חיווי סיכון ותקינות מיידי</h2>
-        <p>בדיקת חברה מפרת חוק, פירוק מרצון, מועמדות למחיקה, שינויים ושעבודים אחרונים, וכן בדיקת אישור ניהול תקין לפי שנים ותרומות מישות מדינית זרה בעמותות.</p>
+        <p>בדיקת חברה מפרת חוק, פירוק מרצון, מועמדות למחיקה, שינויים ושעבודים אחרונים, ואישור ניהול תקין לפי שנים בעמותות.</p>
+      </article>
+      <article class="card">
+        <h2>התקשרויות ותמיכות ממשלתיות</h2>
+        <p>צפייה בהתקשרויות ציבוריות, היקפי זכייה, תמיכות ממשלתיות ואישור סעיף 46 ממפתח התקציב, ללא הגבלה.</p>
       </article>
       <article class="card">
         <h2>כלים עסקיים 100% אופליין</h2>
-        <p>אימות ספרת ביקורת לת.ז, עוסק מורשה, ח.פ, עמותה ושותפות, אימות IBAN ישראלי (ISO 13616) עם זיהוי בנק וסניף, ומחשבון מע"מ דו-כיווני ללא שליחת נתונים לשרת.</p>
+        <p>אימות ספרת ביקורת לת.ז, עוסק מורשה, ח.פ, עמותה ושותפות, אימות IBAN ישראלי עם זיהוי בנק וסניף ומחשבון מע"מ דו-כיווני.</p>
+      </article>
+      <article class="card">
+        <h2>שיתוף ישיר וניווט מהיר</h2>
+        <p>תמיכה בשיתוף וסימון טקסט מכל אפליקציה להרצת בדיקה מיידית, העתקת פרטים, שיתוף סיכום וניווט לכתובת הרשומה במפות.</p>
       </article>
       <article class="card">
         <h2>מועדפים והיסטוריה מקומית</h2>
-        <p>שמירה מקומית על גבי המכשיר בלבד לגישה מהירה לבדיקות אחרונות ולתאגידים מועדפים, עם עברית ואנגלית, מצב כהה/בהיר ו-Material You.</p>
+        <p>שמירה מקומית על גבי המכשיר בלבד לגישה מהירה לבדיקות אחרונות ולתאגידים מועדפים, עם מצב כהה/בהיר ו-Material You.</p>
       </article>
     </section>
 
     <section class="notice">
-      <strong>מקור הנתונים והיעדר חסות רשמית:</strong> המידע העסקי באפליקציה נשלף ממאגרי רשות התאגידים (משרד המשפטים) בפורטל המידע הפתוח הממשלתי <a href="https://data.gov.il" target="_blank" rel="noopener">data.gov.il</a> (כולל מאגרים ברישיון CC-BY). אפליקציה זו היא כלי עזר עצמאי ופרטי, אינה אפליקציה רשמית של משרד המשפטים או ממשלת ישראל ואינה פועלת מטעמם. המידע מוצג כמות שהוא (As-Is) ואינו מהווה ייעוץ משפטי או אסמכתא רשמית.
+      <strong>מקורות הנתונים והיעדר חסות רשמית:</strong> המידע העסקי באפליקציה נשלף ממאגרי רשות התאגידים (משרד המשפטים) בפורטל המידע הפתוח <a href="https://data.gov.il" target="_blank" rel="noopener">data.gov.il</a> ומנתוני התקשרויות ותמיכות ממשלתיות ב<a href="https://next.obudget.org" target="_blank" rel="noopener">מפתח התקציב</a> (הסדנא לידע ציבורי, רישיון CC-BY 4.0). אפליקציה זו היא כלי עזר עצמאי ופרטי, אינה אפליקציה רשמית של משרד המשפטים או ממשלת ישראל ואינה פועלת מטעמם. המידע מוצג כמות שהוא (As-Is) ואינו מהווה ייעוץ משפטי או אסמכתא רשמית.
     </section>
 
     <footer>
       <div>© <span id="year">2026</span> avih6</div>
       <nav aria-label="קישורי תחתית">
-        <a href="/company-check/privacy-policy">מדיניות פרטיות</a>
-        <a href="/company-check/terms-of-service">תנאי שימוש</a>
+        <a href="/company-check/privacy-policy/">מדיניות פרטיות</a>
+        <a href="/company-check/terms-of-service/">תנאי שימוש</a>
         <a href="mailto:av6development@gmail.com">יצירת קשר</a>
         <a href="/">avih6</a>
       </nav>
