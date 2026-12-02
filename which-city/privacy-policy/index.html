@@ -91,7 +91,7 @@
       <div class="brand">Which City? (איזו עיר?) - avih6</div>
     </div>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 1, 2026</p>
+    <p class="updated">Last updated: December 2, 2026</p>
     <p class="subtitle">Android app (`com.avih6.whichcity`) and accompanying web pages</p>
   </header>
 
@@ -116,12 +116,12 @@
     <section id="section-1">
       <h2>1. Overview</h2>
       <p>This Privacy Policy explains how Which City? (איזו עיר?), provided under the avih6 brand, handles information when using the Android application and its accompanying web pages on <code>avih6.github.io</code>.</p>
-      <p>Which City? does not require user registration, sign-in, or an account. The app does not include Firebase Authentication, cloud user databases, social profiles, or location tracking.</p>
+      <p>Which City? does not require registration, sign-in, or an account to play. Optional sign-in via Google Play Games Services is available for cloud progress sync, leaderboards, and achievements. The app does not include custom user accounts, social profiles, or location tracking.</p>
     </section>
 
     <section id="section-2">
       <h2>2. Offline-First Design and Independence</h2>
-      <p>All geographic boundaries, street networks, city coordinates and daily puzzle generation run 100% locally on the device using a static dataset packaged inside the app. The app does not send guesses, search queries or gameplay history to any avih6 server.</p>
+      <p>All geographic boundaries, street networks, city coordinates and daily puzzle generation run 100% locally on the device using a static dataset packaged inside the app. The app does not send guesses or search queries to any avih6 server.</p>
       <div class="notice"><strong>Independent project:</strong> Which City? is an independent geography game and is not affiliated with, endorsed by, or operated by any Israeli municipality, government agency or mapping authority. Map geometry is derived from © OpenStreetMap contributors under ODbL 1.0.</div>
     </section>
 
@@ -130,31 +130,38 @@
       <p>To preserve gameplay progress and preferences across restarts, the app stores the following information locally on the device using Android DataStore Preferences:</p>
       <ul>
         <li>App settings: selected theme (System, Light or Dark), Material You dynamic color preference (Android 12+), haptic feedback preference, and selected language.</li>
-        <li>Daily puzzle progress: the current Israel date index, guessed city identifiers, and revealed hint states for Daily Boundary and Daily Streets rounds.</li>
-        <li>Local game statistics: total games played, games won, current streak, best streak, last daily win date, and guess distribution (attempts 1 through 6).</li>
+        <li>Daily puzzle progress: the current Israel date index, guessed city identifiers, and revealed hint states for Daily Boundary rounds.</li>
+        <li>Local game statistics: total games played, games won, current streak, best streak, last daily win date, guess distribution (attempts 1 through 6), City Sprint best scores, district mastery progress, and unlocked achievements.</li>
       </ul>
-      <p>If Android Backup is enabled on the device, Android may back up local app preferences according to the device's system backup settings.</p>
+      <p>If Android Backup is enabled on the device, Android may back up local app preferences according to the device's system backup settings. When optionally signed in to Google Play Games Services, game statistics, daily progress, and achievements may also be synced through Google Play Games Saved Games (Snapshots).</p>
     </section>
 
     <section id="section-4">
       <h2>4. Permissions and Device Access</h2>
-      <p>The app requests only minimal permissions required for advertising display:</p>
+      <p>The app requests only minimal permissions required for network-connected features:</p>
       <ul>
-        <li><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: used by the Google Mobile Ads SDK (AdMob) to load banner and native advertisements when online. Core gameplay works without an internet connection.</li>
-        <li><code>com.google.android.gms.permission.AD_ID</code>: used by Google AdMob in accordance with Android advertising ID settings.</li>
+        <li><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: used by Google AdMob to load banner and native advertisements, by Firebase services (Crashlytics, Analytics, and Remote Config), and by optional Google Play Games Services synchronization when online. Core gameplay works without an internet connection.</li>
+        <li><code>com.google.android.gms.permission.AD_ID</code>: used by Google AdMob and Firebase Analytics in accordance with Android advertising ID settings.</li>
       </ul>
       <p>The app does not request location, camera, microphone, contacts, storage, notifications or phone permissions. Optional contact emails open the device's mail app via <code>mailto:</code> and include diagnostic device details (app name, version, Android OS version and device model) only if the user chooses to send the draft.</p>
     </section>
 
     <section id="section-5">
       <h2>5. Advertising and Third-Party Services</h2>
-      <p>Which City? displays advertisements through <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdMob</a> (Anchored Adaptive Banner ads and Native Advanced ads). When an internet connection is available, Google and its advertising partners may process device identifiers (such as the Advertising ID), IP address, approximate network-derived location, ad interaction signals and diagnostic data to deliver, measure and prevent fraud in ads under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+      <p>Which City? integrates the following Google services, each governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>:</p>
+      <ul>
+        <li><strong>Google AdMob:</strong> displays Anchored Adaptive Banner ads and Native Advanced ads (<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Policies</a>). When online, Google and its advertising partners may process device identifiers (such as the Advertising ID), IP address, approximate network-derived location, ad interaction signals, and diagnostic data to deliver, measure, and prevent fraud in ads.</li>
+        <li><strong>Firebase Crashlytics:</strong> collects crash stack traces, app state metadata, and device diagnostics (such as Android version and model) to identify and fix stability issues.</li>
+        <li><strong>Firebase Analytics:</strong> collects aggregate usage metrics and gameplay events (such as daily puzzle completion, City Sprint completion, and unlocked achievements) to understand feature usage and improve the game.</li>
+        <li><strong>Firebase Remote Config:</strong> fetches lightweight configuration flags (such as ad visibility toggles) without requiring an app update.</li>
+        <li><strong>Google Play Games Services (optional):</strong> when signed in, provides player profile display, leaderboards, achievements, and Saved Games cloud backup across devices.</li>
+      </ul>
       <p>Ad personalization and Advertising ID reset or deletion can be managed at any time in Android system settings (Google &gt; Ads).</p>
     </section>
 
     <section id="section-6">
       <h2>6. Website Data and Analytics</h2>
-      <p>The companion pages under <code>avih6.github.io/which-city/</code> store the selected light or dark theme locally in browser <code>localStorage</code> under the key <code>theme</code>. These pages also use <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Analytics</a> to measure aggregate page visits under Google's privacy terms.</p>
+      <p>The companion pages under <code>avih6.github.io/which-city</code> store the selected light or dark theme locally in browser <code>localStorage</code> under the key <code>theme</code>. These pages also use <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Analytics</a> to measure aggregate page visits under Google's privacy terms.</p>
     </section>
 
     <section id="section-7">
@@ -164,7 +171,7 @@
 
     <section id="section-8">
       <h2>8. Retention, Control and Deletion</h2>
-      <p>Because gameplay data and preferences are stored locally on the device, no remote account deletion is needed. Clearing app storage in Android system settings or uninstalling Which City? permanently deletes all locally stored game statistics, daily progress and preferences. Any diagnostic email sent to <code>av6development@gmail.com</code> is retained only as long as reasonably necessary to respond to the inquiry or resolve a reported issue.</p>
+      <p>Clearing app storage in Android system settings or uninstalling Which City? permanently deletes all locally stored game statistics, daily progress and preferences. Optional Google Play Games profile and saved game data can be managed or deleted at any time in Google Play Games settings. Any diagnostic email sent to <code>av6development@gmail.com</code> is retained only as long as reasonably necessary to respond to the inquiry or resolve a reported issue.</p>
     </section>
 
     <section id="section-9">
