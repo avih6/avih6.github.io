@@ -246,102 +246,98 @@
     <div class="toc">
         <h3>Table of Contents</h3>
         <ol>
-            <li><a href="#overview">Overview & Privacy-First Principle</a></li>
-            <li><a href="#hardware-data">Data Handling, Hardware Capabilities & Local Processing</a>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#hardware-data">Hardware, Sensors and Local Storage</a>
                 <ul>
-                    <li><a href="#camera-permissions">Device Permissions & Camera Hardware Access</a></li>
-                    <li><a href="#sensor-processing">On-Device Sensor Processing</a></li>
-                    <li><a href="#local-settings">Local Settings Storage</a></li>
+                    <li><a href="#camera-permissions">Camera Permission and Torch Access</a></li>
+                    <li><a href="#sensor-processing">On-Device Sensors</a></li>
+                    <li><a href="#local-settings">Settings, Morse History and Android Backup</a></li>
                 </ul>
             </li>
-            <li><a href="#third-party-services">Third-Party Services & Technical Data Collection</a>
+            <li><a href="#third-party-services">Advertising, Reviews and Website Services</a>
                 <ul>
-                    <li><a href="#ads-admob">Advertisements & Android Privacy Sandbox</a></li>
-                    <li><a href="#in-app-reviews">In-App Feedback & Reviews</a></li>
-                    <li><a href="#third-party-policies">Third-Party Privacy Policy References</a></li>
+                    <li><a href="#ads-admob">Google AdMob and Consent</a></li>
+                    <li><a href="#in-app-reviews">Google Play Reviews</a></li>
+                    <li><a href="#third-party-policies">Third-Party References</a></li>
+                    <li><a href="#website-privacy">App Website</a></li>
                 </ul>
             </li>
-            <li><a href="#distribution-channel">Official Distribution Channel</a></li>
-            <li><a href="#user-rights">User Rights & Local Data Management</a></li>
-            <li><a href="#data-security">Data Security</a></li>
-            <li><a href="#childrens-privacy">Children’s Privacy</a></li>
-            <li><a href="#international-regulations">International Privacy Regulations & Scope</a></li>
-            <li><a href="#policy-changes">Policy Changes & Transfer of Ownership</a></li>
-            <li><a href="#contact">Contact Information</a></li>
+            <li><a href="#support-messages">Support Messages</a></li>
+            <li><a href="#distribution-channel">Official Distribution</a></li>
+            <li><a href="#user-rights">Data Controls, Retention and Deletion</a></li>
+            <li><a href="#data-security">Security</a></li>
+            <li><a href="#childrens-privacy">Children's Privacy</a></li>
+            <li><a href="#international-regulations">Privacy Choices and Regional Requests</a></li>
+            <li><a href="#policy-changes">Policy Changes</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ol>
     </div>
 
-    <p><strong>Last Updated:</strong> August 22, 2026</p>
+    <p><strong>Last Updated:</strong> December 5, 2026</p>
 
-    <h2 id="overview">1. Overview & Privacy-First Principle</h2>
-    <p>The "Flashlight" application (the "App") is developed and maintained by avih6 as a free, ad-supported utility application. This SERVICE is provided at no cost and is intended for use "AS IS".</p>
-    <p>The App operates on a strict <strong>privacy-first approach</strong>: it does not require user registration, does not create cloud user accounts, and does not collect personally identifiable information (PII) such as personal names, email addresses, phone numbers, or user locations.</p>
+    <h2 id="overview">1. Overview</h2>
+    <p>Flashlight is a free Android utility that displays advertising on supported devices. The App does not require registration or provide user accounts or an app-operated cloud database. It does not include Firebase Analytics or Firebase Crashlytics. This does not mean that advertising services or support correspondence involve no personal data.</p>
+    <p>This policy distinguishes on-device flashlight functions, third-party SDK processing, voluntary support messages and the public app website. In version 3.1.5, the advertising, consent and in-app review module is delivered only to Android API 24 and later. API 21-23 run the core App without that module. Older installed releases may have different advertising compatibility settings.</p>
 
-    <h2 id="hardware-data">2. Data Handling, Hardware Capabilities & Local Processing</h2>
-    
-    <h3 id="camera-permissions">2.1 Device Permissions & Camera Hardware Access</h3>
-    <p>On modern Android versions (Android 6.0+ / API 23+), the App controls the physical LED flashlight directly via the system CameraManager API without requesting or requiring runtime camera permissions from the user. The legacy CAMERA permission declaration in the application manifest exists strictly for backward compatibility with legacy Android versions.</p>
-    <p><strong>The App never requests runtime camera access, does not access the camera sensor, and never captures, records, streams, or stores photographs, video frames, or audio feeds.</strong></p>
+    <h2 id="hardware-data">2. Hardware, Sensors and Local Storage</h2>
+    <h3 id="camera-permissions">2.1 Camera Permission and Torch Access</h3>
+    <p>The App declares the Android CAMERA permission. On Android API 23 and later, it requests runtime camera permission when needed for torch controls and uses CameraManager to operate the LED. Denying permission prevents permission-dependent torch actions; screen-light functions do not require camera images.</p>
+    <p>On Android API 21-22, version 3.1.5 uses the legacy Camera API and a temporary on-device camera preview to operate the LED. That preview is not displayed, recorded or uploaded by the App. The App has no photo or video recording feature and does not request microphone permission. It does not request precise or approximate Android location permission.</p>
 
-    <h3 id="sensor-processing">2.2 On-Device Sensor Processing</h3>
-    <p>The App processes real-time device orientation, rotation vector, and accelerometer sensor inputs to render the integrated compass and bubble level indicators, and to power the shake-to-light feature. All sensor computations are performed entirely in transient device memory and are never saved, cached, or transmitted to external servers.</p>
+    <h3 id="sensor-processing">2.2 On-Device Sensors</h3>
+    <p>Orientation, rotation and motion readings support the compass, bubble level and shake-to-light controls. These readings are processed on the device; the App does not upload raw sensor readings to an app-operated server.</p>
 
-    <h3 id="local-settings">2.3 Local Settings Storage</h3>
-    <p>User preferences (such as morse speed, SOS configurations, screen light colors, auto-off timers, pocket protection limiters, and theme options) are stored strictly locally on the device using Jetpack DataStore. No configuration data is synchronized to external servers.</p>
+    <h3 id="local-settings">2.3 Settings, Morse History and Android Backup</h3>
+    <p>Preferences such as theme, language, timers, sound options, light colors and Morse settings are stored in Jetpack DataStore on the device. Morse message history entered in the App is also stored locally.</p>
+    <p>Android backup and device-transfer features are enabled. Depending on Android version, device settings and the backup provider, App settings and locally stored history may be included in cloud backup or transferred to another device. The App does not operate its own settings-sync server. Manage these copies through the device's backup controls.</p>
 
-    <h2 id="third-party-services">3. Third-Party Services & Technical Data Collection</h2>
+    <h2 id="third-party-services">3. Advertising, Reviews and Website Services</h2>
+    <h3 id="ads-admob">3.1 Google AdMob and Consent</h3>
+    <p>On supported devices, Google Mobile Ads displays a banner. Google's disclosure for SDK version 25.5.0 describes processing of IP addresses that can indicate general location, ad interactions, device or advertising identifiers, and diagnostic information such as crashes and performance measurements. Google uses this information for advertising, measurement and fraud prevention. Identifiers and diagnostics are not guaranteed to be anonymous or unlinkable.</p>
+    <p>The App does not request GPS location, but that does not prevent an advertising provider from estimating general location from an IP address. Processing depends on the SDK, Android capabilities, provider settings and privacy choices; this policy does not promise a fixed retention period for Google's records.</p>
+    <p>Google's User Messaging Platform (UMP) manages advertising choices where required, including the published European message for the EEA, UK and Switzerland. Required privacy options can be reopened from App Settings. Ad requests wait until UMP permits them. Depending on the resulting permissions, Google may allow limited advertising after a refusal; refusing personalized advertising does not necessarily remove every banner.</p>
 
-    <h3 id="ads-admob">3.1 Advertisements & Android Privacy Sandbox</h3>
-    <p>To support the application as a free utility, the App integrates Google AdMob to display non-intrusive advertisements:</p>
+    <h3 id="in-app-reviews">3.2 Google Play Reviews</h3>
+    <p>Where available, Google Play's in-app review flow handles voluntary ratings and reviews under Google's service policies. The App does not receive Google account credentials through this flow. Information published as a Play review is governed by Google Play's review settings and policies.</p>
+
+    <h3 id="third-party-policies">3.3 Third-Party References</h3>
     <ul>
-        <li><strong>Google AdMob:</strong> AdMob may process advertising identifiers (Google Advertising ID / AAID) and coarse IP data to serve and measure ads in compliance with its privacy policies. Google automatically anonymizes log data by removing portions of IP addresses after 9 months and cookie data after 18 months.</li>
-        <li><strong>Privacy Sandbox for Android:</strong> The application supports modern privacy-preserving advertising APIs in Android 13+ (such as AdServices Topics and Attribution APIs) designed to limit cross-app tracking.</li>
-        <li><strong>GDPR & Consent Management (EEA/UK):</strong> For users in the European Economic Area (EEA), UK, and Switzerland, the Google User Messaging Platform (UMP) SDK presents a regulatory consent dialog to manage advertising preferences. Choices can be modified at any time in the App Settings.</li>
+        <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener">Google Mobile Ads data disclosure</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+        <li><a href="https://developer.android.com/identity/data/autobackup" target="_blank" rel="noopener">Android backup information</a></li>
     </ul>
 
-    <h3 id="in-app-reviews">3.2 In-App Feedback & Reviews</h3>
-    <p>The App integrates the Google Play In-App Review API to facilitate native app rating prompts without redirecting the user away from the application.</p>
+    <h3 id="website-privacy">3.4 App Website</h3>
+    <p>The public app website and these legal pages are hosted on GitHub Pages and include Google Analytics. Website requests and analytics can involve browser or device information, IP-based general location, visited pages, interaction events and browser identifiers or cookies. The website stores the selected light or dark theme in browser local storage. This website processing is separate from the Android App and is not a Firebase SDK integration in the App. Hosting and analytics records follow their providers' policies; browser privacy controls can affect website tracking.</p>
 
-    <h3 id="third-party-policies">3.3 Third-Party Privacy Policy References</h3>
-    <p>For more information on the data processing practices of advertising services, review the official policy:</p>
-    <ul>
-        <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob Policies</a></li>
-    </ul>
+    <h2 id="support-messages">4. Support Messages</h2>
+    <p>The Contact action opens an external email app. Its draft includes the App name and version, Android version and API level, and device manufacturer and model. The user can edit or remove this information and chooses whether to send the message; the App does not send the draft automatically.</p>
+    <p>A sent support email contains the sender address, message contents and any information or attachments included by the sender. Correspondence is received at <a href="mailto:av6development@gmail.com">av6development@gmail.com</a> and is used to answer questions and investigate reported problems. Email delivery and mailbox storage also involve the selected email services. Avoid sending passwords or information unnecessary for the request.</p>
 
-    <h2 id="distribution-channel">4. Official Distribution Channel</h2>
-    <p><strong>The only authorized and official distribution platform for Flashlight is the Google Play Store:</strong></p>
-    <p><a href="https://play.google.com/store/apps/details?id=com.avih6.flashlight" target="_blank" rel="noopener">Google Play Store - Flashlight</a></p>
-    <p>Any download or distribution through third-party websites, APK mirror portals, or unofficial app stores is unauthorized and unmaintained. avih6 assumes no responsibility for modified, corrupted, or potentially harmful APK files obtained outside the official Google Play Store.</p>
+    <h2 id="distribution-channel">5. Official Distribution</h2>
+    <p>The official distribution channel is <a href="https://play.google.com/store/apps/details?id=com.avih6.flashlight" target="_blank" rel="noopener">Flashlight on Google Play</a>. Modified or third-party APK copies are not maintained or verified through this distribution channel.</p>
 
-    <h2 id="user-rights">5. User Rights & Local Data Management</h2>
-    <p>Because the App operates without user accounts and stores no personal data on external servers, data control is managed directly on the local device:</p>
-    <ul>
-        <li><strong>Local Data Removal:</strong> Clearing application storage via Android OS Settings or uninstalling the App immediately and permanently erases all locally stored records, history, and preferences from the physical device.</li>
-        <li><strong>Anonymous Diagnostics:</strong> Technical telemetry and crash reports processed by advertising partners are pseudonymous, aggregated, and automatically expired according to standard retention schedules; they cannot be linked to individual user identities or email addresses.</li>
-        <li><strong>Privacy Inquiries:</strong> Users may direct any privacy inquiries to <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</li>
-    </ul>
+    <h2 id="user-rights">6. Data Controls, Retention and Deletion</h2>
+    <p>Clearing App storage or uninstalling removes the active local App copy of settings and history. It does not automatically remove Android backups, previously sent email, published Play reviews or records held by advertising, hosting or analytics providers. A later restore may recover data from an existing backup.</p>
+    <p>Manage backups through Android settings, advertising identifiers through Android's ad privacy controls, and applicable advertising choices through UMP. Support correspondence may remain in the mailbox for handling and following up on the request; no verified fixed deletion schedule is promised here. Requests about correspondence can be sent to the contact address. Provider-held records are subject to the provider's controls, retention practices and applicable obligations.</p>
 
-    <h2 id="data-security">6. Data Security</h2>
-    <p>Security of user information is prioritized, and commercially reasonable technical and organizational safeguards are employed. However, no method of electronic storage or internet transmission is 100% immune to vulnerabilities, and absolute security cannot be guaranteed.</p>
+    <h2 id="data-security">7. Security</h2>
+    <p>Google states that Mobile Ads SDK data is encrypted in transit using TLS. On-device storage, Android backups, external websites and email are also subject to the security settings and practices of the relevant device or service. No storage or transmission method can be guaranteed absolutely secure.</p>
 
-    <h2 id="childrens-privacy">7. Children’s Privacy</h2>
-    <p>The Service is designed for a general audience. There is no intentional collection or solicitation of personal information from children under the age of 13. If it is discovered that a child under 13 has provided personal data without parental consent, please send a notification immediately to the contact email so that the information can be promptly removed.</p>
+    <h2 id="childrens-privacy">8. Children's Privacy</h2>
+    <p>The App does not ask for a name, date of birth or child profile to operate the flashlight. Third-party processing is described above. A parent or guardian with a concern about information sent through support or processed in connection with the App can use the contact address. Store eligibility and third-party service requirements also apply.</p>
 
-    <h2 id="international-regulations">8. International Privacy Regulations & Scope</h2>
-    <ul>
-        <li><strong>European & UK GDPR Compliance:</strong> The Application respects the rights of users located in the European Economic Area (EEA), the UK, and Switzerland under the General Data Protection Regulation (GDPR). The App provides consent controls through the Google UMP SDK and collects no personal data without lawful basis.</li>
-        <li><strong>California Consumer Privacy Act (CCPA):</strong> The App does not sell or share personal consumer information. Users retain full rights to request information regarding data practices under applicable US state privacy laws.</li>
-    </ul>
+    <h2 id="international-regulations">9. Privacy Choices and Regional Requests</h2>
+    <p>Available privacy choices and request procedures depend on the region and service involved. Applicable advertising controls are provided through UMP and Android. Questions or requests about the practices described in this policy can be sent to the contact address. This policy does not claim that third-party advertising data is never shared or that all processing is anonymous.</p>
 
-    <h2 id="policy-changes">9. Policy Changes & Transfer of Ownership</h2>
-    <p>This Privacy Policy may be updated periodically by posting the revised version on this page with an updated "Last Updated" date. In the event of a merger, acquisition, or transfer of the application or its service, stored data will remain subject to the provisions of this Privacy Policy.</p>
+    <h2 id="policy-changes">10. Policy Changes</h2>
+    <p>Updates are published on this page with a revised date when App features, SDKs or data practices change. Review this page after an update. Any change affecting the handling of information remains subject to applicable requirements.</p>
 
-    <h2 id="contact">10. Contact Information</h2>
-    <p>For any questions, suggestions, or requests regarding this Privacy Policy, please contact:</p>
-    <ul>
-        <li><strong>Developer:</strong> avih6</li>
-        <li><strong>Support Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
-    </ul>
+    <h2 id="contact">11. Contact</h2>
+    <p><a href="mailto:av6development@gmail.com">av6development@gmail.com</a></p>
+    <p><a href="/flashlight/terms-of-service/">Terms of Service</a> | <a href="/flashlight/">Flashlight website</a></p>
+    <footer><p>&copy; <span id="copyright-year"></span> avih6</p></footer>
+    <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
 
     <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
         <span id="theme-icon-container"></span>
