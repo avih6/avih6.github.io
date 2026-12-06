@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <script>
+    if (window.location.pathname === "/photoseek/") {
+      window.history.replaceState(null, "", "/photoseek" + window.location.search + window.location.hash);
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1512">
+  <meta name="description" content="חיפוש בגלריה (PhotoSeek) - חיפוש ויזואלי מהיר ופרטי ב-100% אופליין לפי צבעים, דגלים, אזור מדוגמה, פנים וטקסט בתמונות.">
+  <link rel="canonical" href="https://avih6.github.io/photoseek">
+  <link rel="icon" type="image/svg+xml" href="/photoseek/app-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>חיפוש בגלריה - צבע, פנים ודפוס | PhotoSeek</title>
+  <script>
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved === 'light') {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+      } else if (saved === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+
+    function isCurrentlyDark() {
+      if (document.documentElement.classList.contains('light-mode') || document.documentElement.dataset.theme === 'light') return false;
+      if (document.documentElement.classList.contains('dark-mode') || document.documentElement.dataset.theme === 'dark') return true;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function updateThemeIcon() {
+      var container = document.getElementById('theme-icon-container');
+      var btn = document.getElementById('theme-btn');
+      var dark = isCurrentlyDark();
+      if (container) container.innerHTML = dark ? sunIcon : moonIcon;
+      if (btn) {
+        var label = dark ? 'מעבר למצב בהיר' : 'מעבר למצב כהה';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', dark ? '#0f1512' : '#f5f9f6');
+    }
+
+    function toggleTheme() {
+      var willBeDark = !isCurrentlyDark();
+      if (willBeDark) {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+        try { localStorage.setItem('theme', 'dark'); } catch (e) {}
+      } else {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+        try { localStorage.setItem('theme', 'light'); } catch (e) {}
+      }
+      updateThemeIcon();
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        if (!saved) updateThemeIcon();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateThemeIcon();
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    });
+  </script>
+  <style>
+    :root, html.dark-mode {
+      --bg: #0f1512;
+      --card: #17211c;
+      --text: #e8f1ec;
+      --muted: #a6b7ad;
+      --accent: #8ad6af;
+      --accent-strong: #145c3e;
+      --line: rgba(138, 214, 175, 0.22);
+      --fab-bg: rgba(23, 33, 28, 0.92);
+      --fab-border: rgba(138, 214, 175, 0.35);
+      --badge-bg: rgba(138, 214, 175, 0.14);
+    }
+    html.light-mode {
+      --bg: #f5f9f6;
+      --card: #ffffff;
+      --text: #16201a;
+      --muted: #4b5d52;
+      --accent: #145c3e;
+      --accent-strong: #145c3e;
+      --line: rgba(20, 92, 62, 0.16);
+      --fab-bg: rgba(255, 255, 255, 0.92);
+      --fab-border: #d5e2da;
+      --badge-bg: rgba(20, 92, 62, 0.1);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 10%, rgba(25, 114, 77, 0.24) 0, transparent 36%),
+                  radial-gradient(circle at 85% 85%, rgba(20, 92, 62, 0.18) 0, transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: "Heebo", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    main {
+      width: min(94vw, 960px);
+      margin: 0 auto;
+      padding: 48px 18px 80px;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      line-height: 1.15;
+    }
+    .lead {
+      max-width: 680px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--card);
+    }
+    .btn-primary {
+      background: var(--accent-strong);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .privacy-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 36px;
+    }
+    .privacy-box h2 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+    .privacy-box p {
+      margin: 0;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer nav {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    footer a:hover { text-decoration: underline; }
+    .theme-fab {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      border: 1px solid var(--fab-border);
+      background: var(--fab-bg);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1000;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .theme-fab svg { width: 22px; height: 22px; display: block; }
+    .theme-fab:hover { transform: translateY(-2px); }
+    .theme-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 640px) {
+      .theme-fab { right: 20px; bottom: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, .theme-fab { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <img class="app-icon" src="/photoseek/app-icon.svg" alt="סמל האפליקציה חיפוש בגלריה - PhotoSeek" width="96" height="96">
+      <div class="pill">100% אופליין - ללא הרשאת אינטרנט וללא פרסומות</div>
+      <h1>חיפוש בגלריה - צבע, פנים ודפוס</h1>
+      <p class="lead">מנוע חיפוש ויזואלי מהיר ופרטי לגלריית התמונות באנדרואיד: איתור תמונות לפי שילוב צבעים, דגלי מדינות, אזור מדוגמה, פנים דומות וטקסט בתוך תמונות - הכל על המכשיר בלבד.</p>
+      <div class="cta-row">
+        <span class="btn btn-primary" aria-label="זמין בקרוב ב-Google Play">בקרוב ב-Google Play</span>
+        <a class="btn" href="mailto:av6development@gmail.com?subject=PhotoSeek%20-%20%D7%99%D7%A6%D7%99%D7%A8%D7%AA%20%D7%A7%D7%A9%D7%A8%20%D7%95%D7%9E%D7%A9%D7%95%D7%91">יצירת קשר</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="יכולות מרכזיות">
+      <article class="card">
+        <h2>צבעים ודגלים</h2>
+        <p>בחירת צבע יחיד או שילוב של מספר צבעים שחייבים להופיע יחד באותה תמונה, לצד זיהוי דגלי מדינות ודפוסי פסים גם כשהדגל תופס חלק קטן מהתמונה.</p>
+      </article>
+      <article class="card">
+        <h2>חיפוש לפי דוגמה</h2>
+        <p>גרירת מסגרת על אזור ספציפי בתמונה - לוגו, בגד, חפץ או רקע - ואיתור תמונות דומות במהירות באמצעות התאמת תבנית רב-קנה-מידה.</p>
+      </article>
+      <article class="card">
+        <h2>פנים דומות אופליין</h2>
+        <p>זיהוי ויישור פנים מקומי על המכשיר, בחירת האדם הרצוי מתוך תמונה מרובת משתתפים ורגישות התאמה לבחירה (מדויק, רגיל או רחב).</p>
+      </article>
+      <article class="card">
+        <h2>טקסט בתמונה וצילומי מסך</h2>
+        <p>חיפוש מהיר לפי שם קובץ ואפשרות לסריקת טקסט מקומית על המכשיר (OCR) לאיתור קבלות, שלטים ומסמכים.</p>
+      </article>
+    </section>
+
+    <section class="privacy-box">
+      <h2>פרטיות מוכחת טכנית</h2>
+      <p>האפליקציה אינה מצהירה על הרשאת אינטרנט (INTERNET), אינה כוללת פרסומות ואינה שולחת תמונות, נתוני פנים או טקסט לשום שרת חיצוני. התמיכה כוללת עברית, English ו-Русский, וגישה מלאה או חלקית לגלריה וכן בחירה דרך Android Photo Picker.</p>
+    </section>
+
+    <footer>
+      <nav aria-label="קישורים משפטיים ויצירת קשר">
+        <a href="/photoseek/privacy-policy/">מדיניות פרטיות</a>
+        <a href="/photoseek/terms-of-service/">תנאי שימוש</a>
+        <a href="mailto:av6development@gmail.com">יצירת קשר</a>
+      </nav>
+      <p>&copy; <span id="year">2026</span> avih6. כל הזכויות שמורות.</p>
+    </footer>
+  </main>
+
+  <button class="theme-fab" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="מעבר ערכת נושא">
+    <span id="theme-icon-container"></span>
+  </button>
+</body>
+</html>

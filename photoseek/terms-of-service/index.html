@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>if(location.pathname.length>1&&location.pathname.endsWith("/")){history.replaceState(null,"",location.pathname.slice(0,-1)+location.search+location.hash);}</script>
+  <meta name="robots" content="noindex, follow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terms of Service | PhotoSeek</title>
+  <meta name="description" content="Terms of Service for PhotoSeek - 100% offline visual gallery search for Android.">
+  <link rel="canonical" href="https://avih6.github.io/photoseek/terms-of-service/">
+  <link rel="icon" type="image/svg+xml" href="/photoseek/app-icon.svg">
+  <link rel="stylesheet" href="/photoseek/legal.css">
+  <script>
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved === 'light') {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+      } else if (saved === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+
+    function isCurrentlyDark() {
+      if (document.documentElement.classList.contains('light-mode') || document.documentElement.dataset.theme === 'light') return false;
+      if (document.documentElement.classList.contains('dark-mode') || document.documentElement.dataset.theme === 'dark') return true;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function updateThemeIcon() {
+      var container = document.getElementById('theme-icon-container');
+      var btn = document.getElementById('theme-btn');
+      var dark = isCurrentlyDark();
+      if (container) container.innerHTML = dark ? sunIcon : moonIcon;
+      if (btn) {
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+    }
+
+    function toggleTheme() {
+      var willBeDark = !isCurrentlyDark();
+      if (willBeDark) {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+        try { localStorage.setItem('theme', 'dark'); } catch (e) {}
+      } else {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+        try { localStorage.setItem('theme', 'light'); } catch (e) {}
+      }
+      updateThemeIcon();
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        if (!saved) updateThemeIcon();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateThemeIcon();
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    });
+  </script>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/photoseek">&larr; Back to PhotoSeek</a>
+  <header class="hero">
+    <div class="brand"><img src="/photoseek/app-icon.svg" alt="" width="32" height="32">PhotoSeek</div>
+    <h1>Terms of Service</h1>
+    <p class="updated">Last updated: December 6, 2026</p>
+    <p class="subtitle">PhotoSeek - Color &amp; Face (com.avih6.photoseek)</p>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#section-1">Acceptance of Terms</a></li>
+      <li><a href="#section-2">Service Scope</a></li>
+      <li><a href="#section-3">Accuracy and Visual Matching</a></li>
+      <li><a href="#section-4">User Responsibilities</a></li>
+      <li><a href="#section-5">Privacy and Local Data</a></li>
+      <li><a href="#section-6">Third-Party Libraries</a></li>
+      <li><a href="#section-7">Intellectual Property</a></li>
+      <li><a href="#section-8">Disclaimer of Warranties</a></li>
+      <li><a href="#section-9">Limitation of Liability</a></li>
+      <li><a href="#section-10">Changes and Governing Law</a></li>
+      <li><a href="#section-11">Contact</a></li>
+    </ol>
+  </nav>
+
+  <article class="card">
+    <section id="section-1">
+      <h2>1. Acceptance of Terms</h2>
+      <p>By installing or using PhotoSeek (<code>com.avih6.photoseek</code>) or visiting its web pages, you agree to these Terms of Service. If you do not agree, do not use the application.</p>
+    </section>
+
+    <section id="section-2">
+      <h2>2. Service Scope</h2>
+      <p>PhotoSeek is an offline Android utility for searching local or user-selected images by color combinations, flag patterns, visual region samples, facial similarity, filenames, and on-device optical character recognition (OCR).</p>
+    </section>
+
+    <section id="section-3">
+      <h2>3. Accuracy and Visual Matching</h2>
+      <p>Visual search, flag detection, face similarity, and OCR results are algorithmic approximations. Lighting, compression, cropping, angle, and image quality may cause false positives or missed matches. PhotoSeek is not intended for biometric identity verification, security access control, or legal evidence.</p>
+    </section>
+
+    <section id="section-4">
+      <h2>4. User Responsibilities</h2>
+      <p>You are responsible for ensuring you have the legal right to access, index, view, and share any photos processed with PhotoSeek, and for complying with applicable privacy and data protection laws in your jurisdiction.</p>
+    </section>
+
+    <section id="section-5">
+      <h2>5. Privacy and Local Data</h2>
+      <p>PhotoSeek operates 100% offline without internet permissions. Full details on local storage and permissions are described in the <a href="/photoseek/privacy-policy/">Privacy Policy</a>.</p>
+    </section>
+
+    <section id="section-6">
+      <h2>6. Third-Party Libraries</h2>
+      <p>PhotoSeek incorporates open-source AndroidX libraries, Coil, and bundled Google ML Kit on-device vision libraries subject to their respective licenses and terms.</p>
+    </section>
+
+    <section id="section-7">
+      <h2>7. Intellectual Property</h2>
+      <p>The PhotoSeek application design, branding, icons, and source code are protected under applicable intellectual property laws. All rights in your own photos remain yours.</p>
+    </section>
+
+    <section id="section-8">
+      <h2>8. Disclaimer of Warranties</h2>
+      <p>PhotoSeek is provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied, including merchantability, fitness for a particular purpose, or uninterrupted operation.</p>
+    </section>
+
+    <section id="section-9">
+      <h2>9. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, avih6 shall not be liable for any indirect, incidental, special, consequential, or data-loss damages arising out of or related to the use or inability to use PhotoSeek.</p>
+    </section>
+
+    <section id="section-10">
+      <h2>10. Changes and Governing Law</h2>
+      <p>These Terms may be updated from time to time. The revision date at the top of this page reflects the latest version. These Terms are governed by the laws of Israel, without regard to conflict-of-law principles, unless mandatory local consumer law applies.</p>
+    </section>
+
+    <section id="section-11">
+      <h2>11. Contact</h2>
+      <p>For questions regarding these Terms, contact <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p>
+    </section>
+  </article>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> avih6. All rights reserved.</p>
+    <nav>
+      <a href="/photoseek">PhotoSeek</a>
+      <a href="/photoseek/privacy-policy/">Privacy Policy</a>
+      <a href="mailto:av6development@gmail.com">Contact</a>
+    </nav>
+  </footer>
+</main>
+<button class="theme-fab" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
+  <span id="theme-icon-container"></span>
+</button>
+</body>
+</html>
