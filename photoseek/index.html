@@ -46,7 +46,7 @@
       var dark = isCurrentlyDark();
       if (container) container.innerHTML = dark ? sunIcon : moonIcon;
       if (btn) {
-        var label = dark ? 'מעבר למצב בהיר' : 'מעבר למצב כהה';
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
         btn.setAttribute('aria-label', label);
         btn.setAttribute('title', label);
       }
@@ -78,16 +78,139 @@
       });
     }
 
+    const i18n = {
+      he: {
+        dir: 'rtl',
+        title: 'חיפוש בגלריה - צבע, פנים ודפוס | PhotoSeek',
+        pill: '100% אופליין - ללא הרשאת אינטרנט וללא פרסומות',
+        h1: 'חיפוש בגלריה - צבע, פנים ודפוס',
+        lead: 'מנוע חיפוש ויזואלי מהיר ופרטי לגלריית התמונות באנדרואיד: איתור תמונות לפי שילוב צבעים ו-RGB, דגלי מדינות, אזור מדוגמה, פנים דומות וטקסט בתוך תמונות - הכל על המכשיר בלבד.',
+        ctaPlay: 'הורדה מ-Google Play',
+        ctaContact: 'יצירת קשר',
+        stat1Title: '100% אופליין',
+        stat1Sub: 'ללא הרשאת אינטרנט',
+        stat2Title: '15 שפות',
+        stat2Sub: 'כולל עברית, אנגלית ורוסית',
+        stat3Title: 'מהיר כברק',
+        stat3Sub: 'אינדקס מקומי ב-Room',
+        f1Title: 'צבעים, RGB ודגלים',
+        f1Desc: 'בחירת צבע יחיד, שילוב מספר צבעים, או בחירת צבע RGB מדויק, לצד זיהוי 16 דגלי מדינות גם בחלק קטן מהתמונה.',
+        f2Title: 'חיפוש לפי דוגמה',
+        f2Desc: 'גרירת מסגרת על אזור ספציפי בתמונה - לוגו, בגד, חפץ או רקע - ואיתור תמונות דומות בהתאמה רב-קנה-מידה.',
+        f3Title: 'פנים דומות אופליין',
+        f3Desc: 'זיהוי ויישור פנים מקומי על המכשיר, בחירת האדם הרצוי מתמונות קבוצתיות ורגישות התאמה לבחירה.',
+        f4Title: 'טקסט בתמונה (OCR)',
+        f4Desc: 'חיפוש מהיר לפי שם קובץ וסריקת טקסט מקומית על המכשיר לאיתור קבלות, שלטים וצילומי מסך.',
+        galleryTitle: 'הצצה למסכי האפליקציה',
+        privacyTitle: 'פרטיות מוכחת טכנית',
+        privacyDesc: 'האפליקציה אינה מצהירה על הרשאת אינטרנט (INTERNET), אינה כוללת פרסומות ואינה שולחת תמונות, נתוני פנים או טקסט לשום שרת חיצוני. התמיכה כוללת גישה מלאה או חלקית לגלריה וכן בחירה דרך Android Photo Picker.',
+        navPrivacy: 'מדיניות פרטיות',
+        navTerms: 'תנאי שימוש',
+        navContact: 'יצירת קשר',
+        navHome: 'כל האפליקציות',
+        rights: 'כל הזכויות שמורות.',
+        shotDir: 'he'
+      },
+      en: {
+        dir: 'ltr',
+        title: 'PhotoSeek - Color & Face | 100% Offline Gallery Search',
+        pill: '100% Offline - No Internet Permission, No Ads',
+        h1: 'PhotoSeek - Color & Face',
+        lead: 'A fast, 100% offline visual search engine for your Android photo gallery: find photos by multi-color combinations, exact RGB, 16 country flags, visual region samples, faces, and on-device text.',
+        ctaPlay: 'Get it on Google Play',
+        ctaContact: 'Contact',
+        stat1Title: '100% Offline',
+        stat1Sub: 'Zero network permissions',
+        stat2Title: '15 Languages',
+        stat2Sub: 'Hebrew, English, Russian & more',
+        stat3Title: 'Blazing Fast',
+        stat3Sub: 'Local incremental Room index',
+        f1Title: 'Colors, RGB & Flags',
+        f1Desc: 'Combine multiple preset colors or pick an exact custom RGB shade, or switch to Flag Search to detect 16 country flags.',
+        f2Title: 'Visual Region Sample',
+        f2Desc: 'Drag a selection frame over any logo, object, clothing item, or background to find visually similar photos.',
+        f3Title: 'Offline Face Search',
+        f3Desc: 'On-device face detection and eye alignment with multi-person selection and adjustable sensitivity (Strict, Normal, Broad).',
+        f4Title: 'Text in Photo (OCR)',
+        f4Desc: 'Search by filename or enable local on-device OCR to locate receipts, signs, and screenshots.',
+        galleryTitle: 'App Preview',
+        privacyTitle: 'Technically Verified Privacy',
+        privacyDesc: 'PhotoSeek declares no INTERNET permission, includes no ads, and never uploads photos, face vectors, or text to any server. Supports full/partial gallery access and Android Photo Picker.',
+        navPrivacy: 'Privacy Policy',
+        navTerms: 'Terms of Service',
+        navContact: 'Contact',
+        navHome: 'All Apps',
+        rights: 'All rights reserved.',
+        shotDir: 'en'
+      },
+      ru: {
+        dir: 'ltr',
+        title: 'PhotoSeek - Поиск по фото | 100% Офлайн',
+        pill: '100% Офлайн - Без интернета и без рекламы',
+        h1: 'PhotoSeek - Поиск по фото',
+        lead: 'Быстрый и полностью приватный визуальный поиск по галерее Android: находите снимки по сочетаниям цветов, точному RGB, 16 флагам стран, фрагменту фото, лицам и тексту - только на устройстве.',
+        ctaPlay: 'Скачать в Google Play',
+        ctaContact: 'Связаться',
+        stat1Title: '100% Офлайн',
+        stat1Sub: 'Без разрешения на интернет',
+        stat2Title: '15 языков',
+        stat2Sub: 'Русский, иврит, английский и др.',
+        stat3Title: 'Мгновенный поиск',
+        stat3Sub: 'Локальный индекс Room',
+        f1Title: 'Цвета, RGB и флаги',
+        f1Desc: 'Выбор одного или нескольких цветов, точный подбор RGB или поиск 16 флагов стран даже на небольшом участке снимка.',
+        f2Title: 'Поиск по образцу',
+        f2Desc: 'Выделите рамкой логотип, предмет, одежду или фон на любом фото и найдите визуально похожие снимки.',
+        f3Title: 'Поиск лиц офлайн',
+        f3Desc: 'Локальное распознавание и выравнивание лиц на устройстве, выбор нужного человека и настройка чувствительности.',
+        f4Title: 'Текст на фото (OCR)',
+        f4Desc: 'Быстрый поиск по имени файла и локальное распознавание текста для чеков, вывесок и скриншотов.',
+        galleryTitle: 'Экраны приложения',
+        privacyTitle: 'Технически гарантированная приватность',
+        privacyDesc: 'Приложение не запрашивает разрешение INTERNET, не содержит рекламы и не отправляет фото, лица или текст на внешние серверы. Поддерживает Android Photo Picker и Google Фото.',
+        navPrivacy: 'Политика конфиденциальности',
+        navTerms: 'Условия использования',
+        navContact: 'Связаться',
+        navHome: 'Все приложения',
+        rights: 'Все права защищены.',
+        shotDir: 'en'
+      }
+    };
+
+    function applyLang(lang) {
+      const t = i18n[lang] || i18n.he;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-shot]').forEach(img => {
+        const file = img.getAttribute('data-shot');
+        img.src = `/photoseek/screenshots/${t.shotDir}/${file}`;
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      try { localStorage.setItem('photoseek_lang', lang); } catch (e) {}
+    }
+
     window.addEventListener('DOMContentLoaded', function() {
       updateThemeIcon();
       var yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      var savedLang = 'he';
+      try { savedLang = localStorage.getItem('photoseek_lang') || 'he'; } catch (e) {}
+      if (!i18n[savedLang]) savedLang = 'he';
+      applyLang(savedLang);
     });
   </script>
   <style>
     :root, html.dark-mode {
       --bg: #0f1512;
-      --card: #17211c;
+      --card: rgba(23, 33, 28, 0.88);
+      --card-solid: #17211c;
       --text: #e8f1ec;
       --muted: #a6b7ad;
       --accent: #8ad6af;
@@ -99,7 +222,8 @@
     }
     html.light-mode {
       --bg: #f5f9f6;
-      --card: #ffffff;
+      --card: rgba(255, 255, 255, 0.94);
+      --card-solid: #ffffff;
       --text: #16201a;
       --muted: #4b5d52;
       --accent: #145c3e;
@@ -113,8 +237,8 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 15% 10%, rgba(25, 114, 77, 0.24) 0, transparent 36%),
-                  radial-gradient(circle at 85% 85%, rgba(20, 92, 62, 0.18) 0, transparent 40%),
+      background: radial-gradient(circle at 15% 8%, rgba(25, 114, 77, 0.28) 0, transparent 36%),
+                  radial-gradient(circle at 85% 85%, rgba(20, 92, 62, 0.2) 0, transparent 42%),
                   var(--bg);
       color: var(--text);
       font-family: "Heebo", system-ui, -apple-system, sans-serif;
@@ -122,9 +246,46 @@
       transition: background-color 0.25s, color 0.25s;
     }
     main {
-      width: min(94vw, 960px);
+      width: min(94vw, 980px);
       margin: 0 auto;
-      padding: 48px 18px 80px;
+      padding: 24px 18px 84px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .home-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .lang-bar {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-strong);
+      color: #ffffff;
     }
     .hero {
       display: flex;
@@ -132,19 +293,19 @@
       align-items: center;
       text-align: center;
       gap: 14px;
-      margin-bottom: 42px;
+      margin-bottom: 36px;
     }
     .app-icon {
       width: 96px;
       height: 96px;
       border-radius: 24px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
     }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       background: var(--badge-bg);
       color: var(--accent);
@@ -153,14 +314,14 @@
     }
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 5vw, 2.9rem);
+      font-size: clamp(2rem, 5vw, 2.95rem);
       line-height: 1.15;
     }
     .lead {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0;
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
     }
     .cta-row {
       display: flex;
@@ -174,52 +335,100 @@
       align-items: center;
       justify-content: center;
       min-height: 48px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 12px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       border: 1px solid var(--line);
       color: var(--text);
       background: var(--card);
+      transition: transform 0.2s;
     }
+    .btn:hover { transform: translateY(-2px); }
     .btn-primary {
       background: var(--accent-strong);
       color: #ffffff;
       border-color: transparent;
     }
-    .grid {
+    .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 36px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+    .stat-card span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    /* Strict symmetrical 2x2 feature grid on desktop, 1 column on mobile */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 38px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
     }
     .card h2 {
       margin: 0 0 8px;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       color: var(--accent);
     }
     .card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.97rem;
+    }
+    .gallery-section {
+      margin-bottom: 38px;
+    }
+    .section-title {
+      text-align: center;
+      color: var(--accent);
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+    }
+    .shots-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .shots-row img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      display: block;
     }
     .privacy-box {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 24px;
       margin-bottom: 36px;
     }
     .privacy-box h2 {
       margin: 0 0 8px;
       color: var(--accent);
-      font-size: 1.2rem;
+      font-size: 1.22rem;
     }
     .privacy-box p {
       margin: 0;
@@ -267,62 +476,102 @@
     .theme-fab svg { width: 22px; height: 22px; display: block; }
     .theme-fab:hover { transform: translateY(-2px); }
     .theme-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .shots-row { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 640px) {
       .theme-fab { right: 20px; bottom: 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, .theme-fab { transition: none !important; }
+      *, .theme-fab, .btn { transition: none !important; }
     }
   </style>
 </head>
 <body>
   <main>
+    <div class="topbar">
+      <a class="home-link" href="/" data-i18n="navHome">כל האפליקציות</a>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button class="lang-btn active" type="button" data-lang="he" onclick="applyLang('he')">עברית</button>
+        <button class="lang-btn" type="button" data-lang="en" onclick="applyLang('en')">English</button>
+        <button class="lang-btn" type="button" data-lang="ru" onclick="applyLang('ru')">Русский</button>
+      </div>
+    </div>
+
     <section class="hero">
-      <img class="app-icon" src="/photoseek/app-icon.svg" alt="סמל האפליקציה חיפוש בגלריה - PhotoSeek" width="96" height="96">
-      <div class="pill">100% אופליין - ללא הרשאת אינטרנט וללא פרסומות</div>
-      <h1>חיפוש בגלריה - צבע, פנים ודפוס</h1>
-      <p class="lead">מנוע חיפוש ויזואלי מהיר ופרטי לגלריית התמונות באנדרואיד: איתור תמונות לפי שילוב צבעים, דגלי מדינות, אזור מדוגמה, פנים דומות וטקסט בתוך תמונות - הכל על המכשיר בלבד.</p>
+      <img class="app-icon" src="/photoseek/app-icon.svg" alt="PhotoSeek" width="96" height="96">
+      <div class="pill" data-i18n="pill">100% אופליין - ללא הרשאת אינטרנט וללא פרסומות</div>
+      <h1 data-i18n="h1">חיפוש בגלריה - צבע, פנים ודפוס</h1>
+      <p class="lead" data-i18n="lead">מנוע חיפוש ויזואלי מהיר ופרטי לגלריית התמונות באנדרואיד: איתור תמונות לפי שילוב צבעים ו-RGB, דגלי מדינות, אזור מדוגמה, פנים דומות וטקסט בתוך תמונות - הכל על המכשיר בלבד.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.avih6.photoseek" target="_blank" rel="noopener noreferrer">הורדה מ-Google Play</a>
-        <a class="btn" href="mailto:av6development@gmail.com?subject=PhotoSeek%20-%20%D7%99%D7%A6%D7%99%D7%A8%D7%AA%20%D7%A7%D7%A9%D7%A8%20%D7%95%D7%9E%D7%A9%D7%95%D7%91">יצירת קשר</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.avih6.photoseek" target="_blank" rel="noopener noreferrer" data-i18n="ctaPlay">הורדה מ-Google Play</a>
+        <a class="btn" href="mailto:av6development@gmail.com?subject=PhotoSeek%20-%20Support%20%26%20Feedback" data-i18n="ctaContact">יצירת קשר</a>
       </div>
     </section>
 
-    <section class="grid" aria-label="יכולות מרכזיות">
+    <section class="stats" aria-label="Highlights">
+      <div class="stat-card">
+        <strong data-i18n="stat1Title">100% אופליין</strong>
+        <span data-i18n="stat1Sub">ללא הרשאת אינטרנט</span>
+      </div>
+      <div class="stat-card">
+        <strong data-i18n="stat2Title">15 שפות</strong>
+        <span data-i18n="stat2Sub">כולל עברית, אנגלית ורוסית</span>
+      </div>
+      <div class="stat-card">
+        <strong data-i18n="stat3Title">מהיר כברק</strong>
+        <span data-i18n="stat3Sub">אינדקס מקומי ב-Room</span>
+      </div>
+    </section>
+
+    <section class="features-grid" aria-label="Features">
       <article class="card">
-        <h2>צבעים ודגלים</h2>
-        <p>בחירת צבע יחיד או שילוב של מספר צבעים שחייבים להופיע יחד באותה תמונה, לצד זיהוי דגלי מדינות ודפוסי פסים גם כשהדגל תופס חלק קטן מהתמונה.</p>
+        <h2 data-i18n="f1Title">צבעים, RGB ודגלים</h2>
+        <p data-i18n="f1Desc">בחירת צבע יחיד, שילוב מספר צבעים, או בחירת צבע RGB מדויק, לצד זיהוי 16 דגלי מדינות גם בחלק קטן מהתמונה.</p>
       </article>
       <article class="card">
-        <h2>חיפוש לפי דוגמה</h2>
-        <p>גרירת מסגרת על אזור ספציפי בתמונה - לוגו, בגד, חפץ או רקע - ואיתור תמונות דומות במהירות באמצעות התאמת תבנית רב-קנה-מידה.</p>
+        <h2 data-i18n="f2Title">חיפוש לפי דוגמה</h2>
+        <p data-i18n="f2Desc">גרירת מסגרת על אזור ספציפי בתמונה - לוגו, בגד, חפץ או רקע - ואיתור תמונות דומות בהתאמה רב-קנה-מידה.</p>
       </article>
       <article class="card">
-        <h2>פנים דומות אופליין</h2>
-        <p>זיהוי ויישור פנים מקומי על המכשיר, בחירת האדם הרצוי מתוך תמונה מרובת משתתפים ורגישות התאמה לבחירה (מדויק, רגיל או רחב).</p>
+        <h2 data-i18n="f3Title">פנים דומות אופליין</h2>
+        <p data-i18n="f3Desc">זיהוי ויישור פנים מקומי על המכשיר, בחירת האדם הרצוי מתמונות קבוצתיות ורגישות התאמה לבחירה.</p>
       </article>
       <article class="card">
-        <h2>טקסט בתמונה וצילומי מסך</h2>
-        <p>חיפוש מהיר לפי שם קובץ ואפשרות לסריקת טקסט מקומית על המכשיר (OCR) לאיתור קבלות, שלטים ומסמכים.</p>
+        <h2 data-i18n="f4Title">טקסט בתמונה (OCR)</h2>
+        <p data-i18n="f4Desc">חיפוש מהיר לפי שם קובץ וסריקת טקסט מקומית על המכשיר לאיתור קבלות, שלטים וצילומי מסך.</p>
       </article>
+    </section>
+
+    <section class="gallery-section" aria-label="App Screenshots">
+      <h2 class="section-title" data-i18n="galleryTitle">הצצה למסכי האפליקציה</h2>
+      <div class="shots-row">
+        <img loading="lazy" src="/photoseek/screenshots/he/01---Colors-Search.png" data-shot="01---Colors-Search.png" alt="Colors & RGB Search">
+        <img loading="lazy" src="/photoseek/screenshots/he/02---Flags-Detection.png" data-shot="02---Flags-Detection.png" alt="Flags Detection">
+        <img loading="lazy" src="/photoseek/screenshots/he/03---Visual-Sample.png" data-shot="03---Visual-Sample.png" alt="Visual Sample Search">
+        <img loading="lazy" src="/photoseek/screenshots/he/04---Offline-Text-OCR.png" data-shot="04---Offline-Text-OCR.png" alt="Offline Text OCR">
+        <img loading="lazy" src="/photoseek/screenshots/he/05---100-Offline-Privacy.png" data-shot="05---100-Offline-Privacy.png" alt="100% Offline Privacy Settings">
+      </div>
     </section>
 
     <section class="privacy-box">
-      <h2>פרטיות מוכחת טכנית</h2>
-      <p>האפליקציה אינה מצהירה על הרשאת אינטרנט (INTERNET), אינה כוללת פרסומות ואינה שולחת תמונות, נתוני פנים או טקסט לשום שרת חיצוני. התמיכה כוללת עברית, English ו-Русский, וגישה מלאה או חלקית לגלריה וכן בחירה דרך Android Photo Picker.</p>
+      <h2 data-i18n="privacyTitle">פרטיות מוכחת טכנית</h2>
+      <p data-i18n="privacyDesc">האפליקציה אינה מצהירה על הרשאת אינטרנט (INTERNET), אינה כוללת פרסומות ואינה שולחת תמונות, נתוני פנים או טקסט לשום שרת חיצוני. התמיכה כוללת גישה מלאה או חלקית לגלריה וכן בחירה דרך Android Photo Picker.</p>
     </section>
 
     <footer>
-      <nav aria-label="קישורים משפטיים ויצירת קשר">
-        <a href="/photoseek/privacy-policy/">מדיניות פרטיות</a>
-        <a href="/photoseek/terms-of-service/">תנאי שימוש</a>
-        <a href="mailto:av6development@gmail.com">יצירת קשר</a>
+      <nav aria-label="Legal and Contact">
+        <a href="/photoseek/privacy-policy/" data-i18n="navPrivacy">מדיניות פרטיות</a>
+        <a href="/photoseek/terms-of-service/" data-i18n="navTerms">תנאי שימוש</a>
+        <a href="mailto:av6development@gmail.com" data-i18n="navContact">יצירת קשר</a>
       </nav>
-      <p>&copy; <span id="year">2026</span> avih6. כל הזכויות שמורות.</p>
+      <p>&copy; <span id="year">2026</span> avih6. <span data-i18n="rights">כל הזכויות שמורות.</span></p>
     </footer>
   </main>
 
-  <button class="theme-fab" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="מעבר ערכת נושא">
+  <button class="theme-fab" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
     <span id="theme-icon-container"></span>
   </button>
 </body>
