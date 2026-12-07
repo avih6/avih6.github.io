@@ -358,14 +358,57 @@ body {
     });
   }
 
-  window.addEventListener('DOMContentLoaded', updateThemeIcon);
+  window.addEventListener('DOMContentLoaded', function() {
+    updateThemeIcon();
+    var params = new URLSearchParams(window.location.search);
+    var urlLang = (params.get('lang') || '').toLowerCase();
+    var savedLang = 'en';
+    try { savedLang = localStorage.getItem('site_lang') || 'en'; } catch (e) {}
+    var active = (urlLang === 'he' || urlLang === 'en' || urlLang === 'ru') ? urlLang : ((savedLang === 'he' || savedLang === 'en' || savedLang === 'ru') ? savedLang : 'en');
+    applySiteLang(active);
+  });
+
+  const siteI18n = {
+    en: { dir: 'ltr', sub: 'Practical Android apps and tools for everyday life', appSite: 'App Site' },
+    he: { dir: 'rtl', sub: 'אפליקציות וכלים שימושיים לאנדרואיד ליום-יום', appSite: 'אתר האפליקציה' },
+    ru: { dir: 'ltr', sub: 'Практичные Android-приложения и инструменты на каждый день', appSite: 'Сайт приложения' }
+  };
+
+  function applySiteLang(lang) {
+    const t = siteI18n[lang] || siteI18n.en;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+    const sub = document.getElementById('site-subtitle');
+    if (sub) sub.textContent = t.sub;
+    document.querySelectorAll('.btn-site').forEach(a => { a.textContent = t.appSite; });
+    document.querySelectorAll('.site-lang-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    const psLink = document.querySelector('a[href^="/photoseek"]');
+    if (psLink) psLink.setAttribute('href', '/photoseek/' + lang);
+    try { localStorage.setItem('site_lang', lang); } catch (e) {}
+    var targetPath = '/' + lang;
+    if (window.location.pathname !== targetPath || window.location.search) {
+      window.history.replaceState(null, '', targetPath + window.location.hash);
+    }
+  }
 </script>
+<style>
+  .site-lang-bar { display: inline-flex; gap: 6px; margin-top: 14px; padding: 4px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.28); }
+  .site-lang-btn { border: 0; background: transparent; color: inherit; opacity: 0.75; font: 600 0.88rem inherit; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
+  .site-lang-btn.active { background: #145c3e; color: #ffffff; opacity: 1; }
+</style>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header>
         <h1>avih6</h1>
-        <p>Android Developer · Practical apps and tools for everyday life</p>
+        <p id="site-subtitle">Practical Android apps and tools for everyday life</p>
+        <div class="site-lang-bar" role="group" aria-label="Language">
+            <button class="site-lang-btn" type="button" data-lang="he" onclick="applySiteLang('he')">עברית</button>
+            <button class="site-lang-btn active" type="button" data-lang="en" onclick="applySiteLang('en')">English</button>
+            <button class="site-lang-btn" type="button" data-lang="ru" onclick="applySiteLang('ru')">Русский</button>
+        </div>
     </header>
 
     <main id="main-content" class="container">
