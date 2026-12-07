@@ -369,9 +369,9 @@ body {
   });
 
   const siteI18n = {
-    en: { dir: 'ltr', sub: 'Practical Android apps and tools for everyday life', appSite: 'App Site' },
-    he: { dir: 'rtl', sub: 'אפליקציות וכלים שימושיים לאנדרואיד ליום-יום', appSite: 'אתר האפליקציה' },
-    ru: { dir: 'ltr', sub: 'Практичные Android-приложения и инструменты на каждый день', appSite: 'Сайт приложения' }
+    en: { dir: 'ltr', sub: 'Practical Android apps and tools for everyday life', appSite: 'App Site', pp: 'Privacy Policy', tos: 'Terms of Service', contact: 'Contact' },
+    he: { dir: 'rtl', sub: 'אפליקציות וכלים שימושיים לאנדרואיד ליום-יום', appSite: 'אתר', pp: 'מדיניות פרטיות', tos: 'תנאי שימוש', contact: 'יצירת קשר' },
+    ru: { dir: 'ltr', sub: 'Практичные Android-приложения и инструменты на каждый день', appSite: 'Сайт', pp: 'Политика конфиденциальности', tos: 'Условия использования', contact: 'Связаться' }
   };
 
   const appNamesI18n = {
@@ -403,6 +403,12 @@ body {
     document.documentElement.dir = t.dir;
     const sub = document.getElementById('site-subtitle');
     if (sub) sub.textContent = t.sub;
+    const fpp = document.getElementById('footer-pp');
+    if (fpp) fpp.textContent = t.pp;
+    const ftos = document.getElementById('footer-tos');
+    if (ftos) ftos.textContent = t.tos;
+    const fcon = document.getElementById('footer-contact');
+    if (fcon) fcon.textContent = t.contact;
     document.querySelectorAll('.btn-site').forEach(a => { a.textContent = t.appSite; });
     document.querySelectorAll('.card h2').forEach(h2 => {
       if (!h2.dataset.enName) h2.dataset.enName = h2.textContent.trim();
@@ -563,7 +569,7 @@ body {
         </div>
     </main>
     <footer>
-        <div>&copy; <span id="copyright-year">2026</span> avih6 | <a href="/privacy-policy" style="color:inherit">Privacy Policy</a> | <a href="/terms-of-service" style="color:inherit">Terms of Service</a> | <a href="mailto:av6development@gmail.com" style="color:inherit">Contact</a></div>
+        <div>&copy; <span id="copyright-year">2026</span> avih6 | <a id="footer-pp" href="/privacy-policy" style="color:inherit">Privacy Policy</a> | <a id="footer-tos" href="/terms-of-service" style="color:inherit">Terms of Service</a> | <a id="footer-contact" href="mailto:av6development@gmail.com" style="color:inherit">Contact</a></div>
         <div>
             <select id="site-lang-select" class="site-lang-select" aria-label="Language" onchange="applySiteLang(this.value)">
                 <option value="en">English</option>
