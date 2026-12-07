@@ -374,6 +374,29 @@ body {
     ru: { dir: 'ltr', sub: 'Практичные Android-приложения и инструменты на каждый день', appSite: 'Сайт приложения' }
   };
 
+  const appNamesI18n = {
+    'PhotoSeek': { he: 'חיפוש בגלריה', ru: 'Поиск фото' },
+    'My List': { he: 'הרשימה שלי', ru: 'Мой список' },
+    'Ad Matai!': { he: 'עד מתי!', ru: 'Ad Matai!' },
+    'Company & NGO Check': { he: 'בדיקת חברה ועמותה', ru: 'Проверка компаний' },
+    'Real or Scam?': { he: 'אמיתי או הונאה?', ru: 'Правда или обман?' },
+    'Vehicle Check': { he: 'בדיקת רכב', ru: 'Проверка авто' },
+    'Disabled Permit Check': { he: 'בדיקת תו נכה', ru: 'Проверка парковки' },
+    'New Driver': { he: 'נהג חדש', ru: 'Новый водитель' },
+    'Hofesh': { he: 'חופש', ru: 'Hofesh' },
+    'Flashlight': { he: 'פנס', ru: 'Фонарик' },
+    'QR Generator': { he: 'מחולל QR', ru: 'Генератор QR' },
+    'QR Scanner': { he: 'סורק QR', ru: 'Сканер QR' },
+    'Percentage Calculator': { he: 'מחשבון אחוזים', ru: 'Калькулятор процентов' },
+    'Electricity Calculator': { he: 'מחשבון חשמל', ru: 'Калькулятор электричества' },
+    'Which City': { he: 'איזו עיר', ru: 'Какой город' },
+    'MedSearch': { he: 'חיפוש תרופות', ru: 'Поиск лекарств' },
+    'WaveTune Radio': { he: 'רדיו WaveTune', ru: 'Радио WaveTune' },
+    'IP Lookup': { he: 'בדיקת IP', ru: 'Проверка IP' },
+    'Lie Detector': { he: 'גלאי שקר', ru: 'Детектор лжи' },
+    'Meteor Velocity': { he: 'מהירות מטאור', ru: 'Скорость метеора' }
+  };
+
   function applySiteLang(lang) {
     const t = siteI18n[lang] || siteI18n.en;
     document.documentElement.lang = lang;
@@ -381,6 +404,11 @@ body {
     const sub = document.getElementById('site-subtitle');
     if (sub) sub.textContent = t.sub;
     document.querySelectorAll('.btn-site').forEach(a => { a.textContent = t.appSite; });
+    document.querySelectorAll('.card h2').forEach(h2 => {
+      if (!h2.dataset.enName) h2.dataset.enName = h2.textContent.trim();
+      const base = h2.dataset.enName;
+      h2.textContent = (lang !== 'en' && appNamesI18n[base] && appNamesI18n[base][lang]) ? appNamesI18n[base][lang] : base;
+    });
     const sel = document.getElementById('site-lang-select');
     if (sel) sel.value = lang;
     const psLink = document.querySelector('a[href^="/photoseek"]');
