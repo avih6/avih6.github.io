@@ -200,10 +200,12 @@
       updateThemeIcon();
       var yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      var params = new URLSearchParams(window.location.search);
+      var urlLang = (params.get('lang') || '').toLowerCase();
       var savedLang = 'he';
       try { savedLang = localStorage.getItem('photoseek_lang') || 'he'; } catch (e) {}
-      if (!i18n[savedLang]) savedLang = 'he';
-      applyLang(savedLang);
+      var activeLang = i18n[urlLang] ? urlLang : (i18n[savedLang] ? savedLang : 'en');
+      applyLang(activeLang);
     });
   </script>
   <style>
