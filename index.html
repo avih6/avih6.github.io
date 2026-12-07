@@ -381,9 +381,8 @@ body {
     const sub = document.getElementById('site-subtitle');
     if (sub) sub.textContent = t.sub;
     document.querySelectorAll('.btn-site').forEach(a => { a.textContent = t.appSite; });
-    document.querySelectorAll('.site-lang-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
-    });
+    const sel = document.getElementById('site-lang-select');
+    if (sel) sel.value = lang;
     const psLink = document.querySelector('a[href^="/photoseek"]');
     if (psLink) psLink.setAttribute('href', '/photoseek/' + lang);
     try { localStorage.setItem('site_lang', lang); } catch (e) {}
@@ -394,9 +393,8 @@ body {
   }
 </script>
 <style>
-  .site-lang-bar { display: inline-flex; gap: 6px; margin-top: 14px; padding: 4px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.28); }
-  .site-lang-btn { border: 0; background: transparent; color: inherit; opacity: 0.75; font: 600 0.88rem inherit; padding: 5px 12px; border-radius: 7px; cursor: pointer; }
-  .site-lang-btn.active { background: #145c3e; color: #ffffff; opacity: 1; }
+  .site-lang-select { margin-top: 12px; padding: 7px 14px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.35); background: transparent; color: inherit; font: 600 0.9rem inherit; cursor: pointer; }
+  .site-lang-select option { color: #16201a; background: #ffffff; }
 </style>
 </head>
 <body>
@@ -404,11 +402,6 @@ body {
     <header>
         <h1>avih6</h1>
         <p id="site-subtitle">Practical Android apps and tools for everyday life</p>
-        <div class="site-lang-bar" role="group" aria-label="Language">
-            <button class="site-lang-btn" type="button" data-lang="he" onclick="applySiteLang('he')">עברית</button>
-            <button class="site-lang-btn active" type="button" data-lang="en" onclick="applySiteLang('en')">English</button>
-            <button class="site-lang-btn" type="button" data-lang="ru" onclick="applySiteLang('ru')">Русский</button>
-        </div>
     </header>
 
     <main id="main-content" class="container">
@@ -542,7 +535,14 @@ body {
         </div>
     </main>
     <footer>
-        &copy; <span id="copyright-year">2026</span> avih6 | <a href="/privacy-policy" style="color:inherit">Privacy Policy</a> | <a href="/terms-of-service" style="color:inherit">Terms of Service</a> | <a href="mailto:av6development@gmail.com" style="color:inherit">Contact</a>
+        <div>&copy; <span id="copyright-year">2026</span> avih6 | <a href="/privacy-policy" style="color:inherit">Privacy Policy</a> | <a href="/terms-of-service" style="color:inherit">Terms of Service</a> | <a href="mailto:av6development@gmail.com" style="color:inherit">Contact</a></div>
+        <div>
+            <select id="site-lang-select" class="site-lang-select" aria-label="Language" onchange="applySiteLang(this.value)">
+                <option value="en">English</option>
+                <option value="he">עברית</option>
+                <option value="ru">Русский</option>
+            </select>
+        </div>
     </footer>
     <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
         <span id="theme-icon-container"></span>

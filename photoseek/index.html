@@ -190,9 +190,8 @@
         const file = img.getAttribute('data-shot');
         img.src = `/photoseek/screenshots/${t.shotDir}/${file}`;
       });
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-      });
+      const sel = document.getElementById('lang-select');
+      if (sel) sel.value = lang;
       try { localStorage.setItem('photoseek_lang', lang); } catch (e) {}
       var targetPath = '/photoseek/' + lang;
       if (window.location.pathname !== targetPath || window.location.search) {
@@ -499,11 +498,6 @@
   <main>
     <div class="topbar">
       <a class="home-link" href="/" data-i18n="navHome">כל האפליקציות</a>
-      <div class="lang-bar" role="group" aria-label="Language">
-        <button class="lang-btn active" type="button" data-lang="he" onclick="applyLang('he')">עברית</button>
-        <button class="lang-btn" type="button" data-lang="en" onclick="applyLang('en')">English</button>
-        <button class="lang-btn" type="button" data-lang="ru" onclick="applyLang('ru')">Русский</button>
-      </div>
     </div>
 
     <section class="hero">
@@ -573,6 +567,13 @@
         <a href="/photoseek/terms-of-service/" data-i18n="navTerms">תנאי שימוש</a>
         <a href="mailto:av6development@gmail.com" data-i18n="navContact">יצירת קשר</a>
       </nav>
+      <div style="margin: 12px 0;">
+        <select id="lang-select" aria-label="Language" onchange="applyLang(this.value)" style="padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card-solid);color:var(--text);font:600 0.92rem inherit;cursor:pointer;">
+          <option value="he">עברית</option>
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+        </select>
+      </div>
       <p>&copy; <span id="year">2026</span> avih6. <span data-i18n="rights">כל הזכויות שמורות.</span></p>
     </footer>
   </main>
