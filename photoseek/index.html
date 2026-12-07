@@ -194,6 +194,10 @@
         btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
       });
       try { localStorage.setItem('photoseek_lang', lang); } catch (e) {}
+      var targetPath = '/photoseek/' + lang;
+      if (window.location.pathname !== targetPath || window.location.search) {
+        window.history.replaceState(null, '', targetPath + window.location.hash);
+      }
     }
 
     window.addEventListener('DOMContentLoaded', function() {
