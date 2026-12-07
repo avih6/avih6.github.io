@@ -5,9 +5,8 @@
   <meta name="robots" content="noindex, follow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Privacy Policy | PhotoSeek</title>
-  <meta name="description" content="Privacy Policy for PhotoSeek - 100% offline visual gallery search for Android.">
-  <link rel="canonical" href="https://avih6.github.io/photoseek/privacy-policy/">
+  <title>Privacy Policy | PhotoSeek (חיפוש בגלריה)</title>
+  <meta name="description" content="Privacy Policy for PhotoSeek">
   <link rel="icon" type="image/svg+xml" href="/photoseek/app-icon.svg">
   <link rel="stylesheet" href="/photoseek/legal.css">
   <script>
@@ -38,7 +37,9 @@
       var container = document.getElementById('theme-icon-container');
       var btn = document.getElementById('theme-btn');
       var dark = isCurrentlyDark();
-      if (container) container.innerHTML = dark ? sunIcon : moonIcon;
+      if (container) {
+        container.innerHTML = dark ? sunIcon : moonIcon;
+      }
       if (btn) {
         var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
         btn.setAttribute('aria-label', label);
@@ -66,116 +67,40 @@
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
         var saved = null;
         try { saved = localStorage.getItem('theme'); } catch (e) {}
-        if (!saved) updateThemeIcon();
+        if (!saved) {
+          updateThemeIcon();
+        }
       });
     }
 
-    window.addEventListener('DOMContentLoaded', function() {
-      updateThemeIcon();
-      var yearEl = document.getElementById('year');
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-    });
+    window.addEventListener('DOMContentLoaded', updateThemeIcon);
   </script>
 </head>
 <body>
 <main class="wrap">
   <a class="back" href="/photoseek">&larr; Back to PhotoSeek</a>
-  <header class="hero">
-    <div class="brand"><img src="/photoseek/app-icon.svg" alt="" width="32" height="32">PhotoSeek</div>
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 6, 2026</p>
-    <p class="subtitle">PhotoSeek (חיפוש בגלריה)</p>
-  </header>
-
-  <nav class="toc" aria-label="Table of contents">
-    <strong>Contents</strong>
-    <ol>
-      <li><a href="#section-1">Overview</a></li>
-      <li><a href="#section-2">100% Offline Architecture</a></li>
-      <li><a href="#section-3">Data Processed Locally on Device</a></li>
-      <li><a href="#section-4">Permissions and Device Access</a></li>
-      <li><a href="#section-5">Third-Party Services</a></li>
-      <li><a href="#section-6">Distribution and Website</a></li>
-      <li><a href="#section-7">Retention and Deletion</a></li>
-      <li><a href="#section-8">Security</a></li>
-      <li><a href="#section-9">Children's Privacy</a></li>
-      <li><a href="#section-10">Changes</a></li>
-      <li><a href="#section-11">Contact</a></li>
-    </ol>
-  </nav>
-
+  <header class="hero"><div class="brand">PhotoSeek</div><h1>Privacy Policy</h1><p class="updated">Last updated: December 6, 2026</p><p class="subtitle">PhotoSeek (חיפוש בגלריה)</p></header>
+  <nav class="toc" aria-label="Table of contents"><strong>Contents</strong><ol>
+    <li><a href="#section-1">Overview</a></li><li><a href="#section-2">100% Offline Architecture</a></li><li><a href="#section-3">Data Processed Locally on Device</a></li><li><a href="#section-4">Permissions and Device Access</a></li><li><a href="#section-5">Third-Party Services</a></li><li><a href="#section-6">Distribution and Website</a></li><li><a href="#section-7">Retention and Deletion</a></li><li><a href="#section-8">Security</a></li><li><a href="#section-9">Children's Privacy</a></li><li><a href="#section-10">Changes</a></li><li><a href="#section-11">Contact</a></li>
+  </ol></nav>
   <article class="card">
     <div class="notice"><strong>No internet permission:</strong> PhotoSeek does not declare Android internet or network-state permissions, contains no advertising SDKs, and does not include Firebase or analytics SDKs. All photo indexing, face analysis, and text recognition run strictly on the device.</div>
-
-    <section id="section-1">
-      <h2>1. Overview</h2>
-      <p>This Privacy Policy explains how PhotoSeek, provided under the avih6 brand, handles information in the Android application (<code>com.avih6.photoseek</code>) and its companion web pages.</p>
-    </section>
-
-    <section id="section-2">
-      <h2>2. 100% Offline Architecture</h2>
-      <p>PhotoSeek is built as a fully offline utility. The application does not request <code>android.permission.INTERNET</code> or <code>android.permission.ACCESS_NETWORK_STATE</code>. Because the app has no network access, photos, visual signatures, face descriptors, and recognized text cannot be transmitted to external servers.</p>
-    </section>
-
-    <section id="section-3">
-      <h2>3. Data Processed Locally on Device</h2>
-      <p>To enable fast visual search, PhotoSeek stores a compact local index in an on-device Room database (<code>photoseek_index.db</code>). For each indexed local image, the database stores the MediaStore identifier, content URI, display name, modification timestamp, dimensions, an 11-color HSV histogram, a 9x9 RGB color grid, flag pattern scores, quantized local face feature vectors, and optional on-device OCR text.</p>
-      <p>App settings such as theme, Material You dynamic color preference, haptic feedback preference, and language selection are stored locally on the device.</p>
-    </section>
-
-    <section id="section-4">
-      <h2>4. Permissions and Device Access</h2>
-      <p>PhotoSeek requests photo access only when searching the device gallery: <code>READ_MEDIA_IMAGES</code> on Android 13+, optional partial access via <code>READ_MEDIA_VISUAL_USER_SELECTED</code> on Android 14+, and <code>READ_EXTERNAL_STORAGE</code> on Android 12 and earlier.</p>
-      <p>Alternatively, photos can be searched without granting gallery permissions by using the Android Photo Picker or sharing images into PhotoSeek from another app.</p>
-    </section>
-
-    <section id="section-5">
-      <h2>5. Third-Party Services</h2>
-      <p>PhotoSeek uses bundled offline Google ML Kit libraries (Face Detection and Text Recognition) packaged directly inside the application. These libraries run locally on the device without downloading models or sending image data over the network. The app contains no ads, no crash reporting SDKs, and no cloud backends.</p>
-    </section>
-
-    <section id="section-6">
-      <h2>6. Distribution and Website</h2>
-      <p>When distributed through Google Play, Google may process installation and device telemetry under the Google Play Terms of Service and Google Privacy Policy. The PhotoSeek static web pages hosted on GitHub Pages store only the selected light/dark theme preference in browser <code>localStorage</code>.</p>
-    </section>
-
-    <section id="section-7">
-      <h2>7. Retention and Deletion</h2>
-      <p>All indexed data remains strictly on the user's device. Deleted photos are automatically pruned from the local index on the next sync. Users can clear and rebuild the local index at any time from Settings inside PhotoSeek, clear app storage in Android system settings, or uninstall the app to remove all local data.</p>
-    </section>
-
-    <section id="section-8">
-      <h2>8. Security</h2>
-      <p>Local index data is stored in the app's private Android sandbox directory and is not shared with external services. Opening or sharing a photo uses standard Android intents initiated directly by the user.</p>
-    </section>
-
-    <section id="section-9">
-      <h2>9. Children's Privacy</h2>
-      <p>PhotoSeek does not collect, transmit, or store personal information on external servers from any user, including children under 13.</p>
-    </section>
-
-    <section id="section-10">
-      <h2>10. Changes</h2>
-      <p>This Privacy Policy may be updated if app features or legal requirements change. The revision date at the top of this page reflects the latest update.</p>
-    </section>
-
-    <section id="section-11">
-      <h2>11. Contact</h2>
-      <p>For privacy questions or support requests, contact <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p>
-    </section>
+    <section id="section-1"><h2>1. Overview</h2><p>This Privacy Policy explains how PhotoSeek, provided by avih6, handles information when you use the Android app and its companion website.</p></section>
+    <section id="section-2"><h2>2. 100% Offline Architecture</h2><p>PhotoSeek is built as a fully offline utility. The application does not request <code>android.permission.INTERNET</code> or <code>android.permission.ACCESS_NETWORK_STATE</code>. Because the app has no network access, photos, visual signatures, face descriptors, and recognized text cannot be transmitted to external servers.</p></section>
+    <section id="section-3"><h2>3. Data Processed Locally on Device</h2><p>To enable fast visual search, PhotoSeek stores a compact local index in an on-device Room database. For each indexed local image, the database stores the MediaStore identifier, content URI, display name, modification timestamp, dimensions, an 11-color HSV histogram, a 9x9 RGB color grid, flag pattern scores, quantized local face feature vectors, and optional on-device OCR text. App preferences such as theme, Material You dynamic color, haptic feedback, and language selection are stored locally on the device.</p></section>
+    <section id="section-4"><h2>4. Permissions and Device Access</h2><p>PhotoSeek requests photo access only when searching the device gallery: <code>READ_MEDIA_IMAGES</code> on Android 13+, optional partial access via <code>READ_MEDIA_VISUAL_USER_SELECTED</code> on Android 14+, and <code>READ_EXTERNAL_STORAGE</code> on Android 12 and earlier. Alternatively, photos can be searched without granting gallery permissions by using the Android Photo Picker or sharing images into PhotoSeek from another app.</p></section>
+    <section id="section-5"><h2>5. Third-Party Services</h2><p>PhotoSeek uses bundled offline Google ML Kit libraries (Face Detection and Text Recognition) packaged directly inside the application. These libraries run locally on the device without downloading models or sending image data over the network. The app contains no ads, no crash reporting SDKs, and no cloud backends.</p></section>
+    <section id="section-6"><h2>6. Distribution and Website</h2><p>When distributed through Google Play, Google may process installation and device telemetry under the Google Play Terms of Service and Google Privacy Policy. The PhotoSeek static web pages hosted on GitHub Pages store only the selected light/dark theme preference in browser <code>localStorage</code>.</p></section>
+    <section id="section-7"><h2>7. Retention and Deletion</h2><p>All indexed data remains strictly on the user's device. Deleted photos are automatically pruned from the local index on the next sync. Users can clear and rebuild the local index at any time from Settings inside PhotoSeek, clear app storage in Android system settings, or uninstall the app to remove all local data.</p></section>
+    <section id="section-8"><h2>8. Security</h2><p>Local index data is stored in the app's private Android sandbox directory and is not shared with external services. Opening or sharing a photo uses standard Android intents initiated directly by the user.</p></section>
+    <section id="section-9"><h2>9. Children's Privacy</h2><p>PhotoSeek does not collect, transmit, or store personal information on external servers from any user, including children under 13.</p></section>
+    <section id="section-10"><h2>10. Changes</h2><p>This policy may be updated when the app, website or legal requirements change. The date above indicates the latest revision. Continued use after an update means you acknowledge the revised policy.</p></section>
+    <section id="section-11"><h2>11. Contact</h2><p>For privacy questions or requests, contact <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p></section>
   </article>
-
-  <footer>
-    <p>&copy; <span id="year">2026</span> avih6. All rights reserved.</p>
-    <nav>
-      <a href="/photoseek">PhotoSeek</a>
-      <a href="/photoseek/terms-of-service/">Terms of Service</a>
-      <a href="mailto:av6development@gmail.com">Contact</a>
-    </nav>
-  </footer>
+  <footer><p>&copy; <span id="year">2026</span> avih6. All rights reserved.</p></footer>
 </main>
 <button class="theme-fab" id="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">
   <span id="theme-icon-container"></span>
 </button>
-</body>
-</html>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body></html>
