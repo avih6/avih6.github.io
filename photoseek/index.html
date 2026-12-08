@@ -192,7 +192,9 @@
       });
       const sel = document.getElementById('lang-select');
       if (sel) sel.value = lang;
-      try { localStorage.setItem('photoseek_lang', lang); } catch (e) {}
+      const homeLink = document.querySelector('.home-link');
+      if (homeLink) homeLink.setAttribute('href', '/' + lang);
+      try { localStorage.setItem('site_lang', lang); } catch (e) {}
       var targetPath = '/photoseek/' + lang;
       if (window.location.pathname !== targetPath || window.location.search) {
         window.history.replaceState(null, '', targetPath + window.location.hash);
@@ -206,7 +208,7 @@
       var params = new URLSearchParams(window.location.search);
       var urlLang = (params.get('lang') || '').toLowerCase();
       var savedLang = 'he';
-      try { savedLang = localStorage.getItem('photoseek_lang') || 'he'; } catch (e) {}
+      try { savedLang = localStorage.getItem('site_lang') || 'he'; } catch (e) {}
       var activeLang = urlLang ? (i18n[urlLang] ? urlLang : 'en') : (i18n[savedLang] ? savedLang : 'en');
       applyLang(activeLang);
     });
