@@ -1,0 +1,20 @@
+# avih6
+
+> Practical Android utility apps published under the avih6 brand on Google Play.
+
+## Featured Apps
+
+- [PhotoSeek - Color & Face](https://avih6.github.io/photoseek/en): 100% offline visual photo gallery search for Android by colors, RGB, 16 country flags, visual region samples, faces, and on-device OCR text, with zero internet permission and no ads.
+- [Which City](https://avih6.github.io/which-city/en): Quick Israel city and street lookup utility.
+- [My List](https://avih6.github.io/my-list/en): Shared shopping and checklist app with real-time sync.
+- [Ad Matai!](https://avih6.github.io/admatai/he): Service-time tracker, rank milestones, and tools.
+- [Company & NGO Check](https://avih6.github.io/company-check/he): Look up Israeli companies and registered NGOs.
+- [Vehicle Check](https://avih6.github.io/vehicle-check/he): Check Israeli vehicle license plate details.
+- [Disabled Permit Check](https://avih6.github.io/disabled-permit/he): Verify Israeli disabled parking permits.
+- [New Driver](https://avih6.github.io/new-driver/he): Track accompanied-driving periods for new drivers.
+
+## Legal & Support
+
+- [Privacy Policy](https://avih6.github.io/privacy-policy)
+- [Terms of Service](https://avih6.github.io/terms-of-service)
+- Contact: av6development@gmail.com
