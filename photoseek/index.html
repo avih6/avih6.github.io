@@ -207,7 +207,7 @@
       var urlLang = (params.get('lang') || '').toLowerCase();
       var savedLang = 'he';
       try { savedLang = localStorage.getItem('photoseek_lang') || 'he'; } catch (e) {}
-      var activeLang = i18n[urlLang] ? urlLang : (i18n[savedLang] ? savedLang : 'en');
+      var activeLang = urlLang ? (i18n[urlLang] ? urlLang : 'en') : (i18n[savedLang] ? savedLang : 'en');
       applyLang(activeLang);
     });
   </script>
