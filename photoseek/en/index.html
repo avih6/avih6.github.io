@@ -19,6 +19,51 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <title>PhotoSeek - Color & Face | 100% Offline Gallery Search</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PhotoSeek - Color & Face",
+        "applicationCategory": "PhotographyApplication",
+        "operatingSystem": "Android 7.0+",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://avih6.github.io/photoseek/en",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.avih6.photoseek",
+        "description": "100% offline visual photo gallery search for Android by multi-color combinations, exact RGB, 16 country flags, visual region samples, faces, and on-device OCR text, with zero internet permission and no ads."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "avih6", "item": "https://avih6.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "PhotoSeek", "item": "https://avih6.github.io/photoseek/en" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does PhotoSeek upload photos to the cloud or require internet access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. PhotoSeek does not declare the Android INTERNET permission, contains no ads, and performs all color indexing, flag detection, face matching, and OCR strictly on the device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can PhotoSeek search photos from Google Photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. In Selected Photos mode, PhotoSeek uses the Android Photo Picker and Android Share intents to search selected Google Photos without requiring gallery permissions or cloud login."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <script>
     const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
     const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
