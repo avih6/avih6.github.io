@@ -1,1 +1,57 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/medsearch?lang=en"><script>try{localStorage.setItem('site_lang','en');}catch(e){}location.replace('/medsearch?lang=en');</script></head><body></body></html>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <script>if(location.pathname.length>1&&location.pathname.endsWith("/")){history.replaceState(null,"",location.pathname.slice(0,-1)+location.search+location.hash);}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062b29">
+  <meta name="description" content="חיפוש תרופות במאגר התרופות הישראלי, זיהוי ברקוד וטקסט מאריזה.">
+  <link rel="canonical" href="https://avih6.github.io/medsearch">
+  <link rel="icon" type="image/svg+xml" href="/medsearch/app-icon.svg">
+  <title>חיפוש תרופות</title>
+  <script>
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
+    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    (function () { try { const theme = localStorage.getItem('theme'); if (theme) document.documentElement.dataset.theme = theme; } catch (_) {} })();
+    function isDark() { return document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+    function updateTheme() { const dark = isDark(), button = document.getElementById('theme-btn'), label = dark ? 'מעבר למצב בהיר' : 'מעבר למצב כהה'; document.getElementById('theme-icon-container').innerHTML = dark ? sunIcon : moonIcon; button.setAttribute('aria-label', label); button.setAttribute('title', label); document.querySelector('meta[name="theme-color"]').content = dark ? '#062b29' : '#f5fbf9'; }
+    function toggleTheme() { const theme = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; try { localStorage.setItem('theme', theme); } catch (_) {} updateTheme(); }
+    addEventListener('DOMContentLoaded', () => { updateTheme(); document.getElementById('year').textContent = new Date().getFullYear(); });
+  </script>
+  <style>
+    :root { --bg:#062b29; --panel:#103c39; --text:#f2fffc; --muted:#b4d1cb; --line:#2b6760; --accent:#87ddd3; --shadow:0 20px 50px #00141366; }
+    html[data-theme="light"] { --bg:#f5fbf9; --panel:#fff; --text:#12312d; --muted:#52736d; --line:#c5e2dc; --accent:#006c63; --shadow:0 20px 50px #1e51461a; }
+    @media (prefers-color-scheme: light) { html:not([data-theme]) { --bg:#f5fbf9; --panel:#fff; --text:#12312d; --muted:#52736d; --line:#c5e2dc; --accent:#006c63; --shadow:0 20px 50px #1e51461a; } }
+    * { box-sizing:border-box; } body { margin:0; min-height:100vh; background:radial-gradient(circle at 85% 15%,#16786e88,transparent 35%),var(--bg); color:var(--text); font-family:Arial,sans-serif; }
+    main { width:min(92vw,920px); margin:auto; padding:72px 0 52px; } .hero { display:grid; grid-template-columns:1.3fr .7fr; gap:42px; align-items:center; min-height:440px; }
+    .eyebrow { color:var(--accent); font-weight:700; } h1 { font-size:clamp(44px,8vw,78px); margin:14px 0; letter-spacing:-.05em; } .lead { max-width:580px; color:var(--muted); font-size:20px; line-height:1.7; }
+    .icon { width:min(100%,260px); justify-self:center; filter:drop-shadow(var(--shadow)); } .features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:36px; }
+    .feature { background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:22px; box-shadow:var(--shadow); } .feature strong { color:var(--accent); display:block; margin-bottom:7px; } .feature span { color:var(--muted); line-height:1.55; }
+    footer { display:flex; gap:18px; flex-wrap:wrap; justify-content:space-between; margin-top:46px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); } a { color:inherit; } .theme-fab { position:fixed; right:30px; bottom:30px; width:50px; height:50px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--text); display:grid; place-items:center; cursor:pointer; box-shadow:var(--shadow); } .theme-fab svg { width:22px; height:22px; }
+    @media (max-width:700px) { main { padding:42px 0 80px; } .hero { grid-template-columns:1fr; text-align:center; min-height:auto; } .icon { grid-row:1; width:180px; } .lead { margin:auto; } .features { grid-template-columns:1fr; } .theme-fab { right:20px; bottom:20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">חיפוש תרופות</div>
+        <h1>המידע הנכון,<br>במקום אחד.</h1>
+        <p class="lead">חיפוש לפי שם תרופה, חומר פעיל או ברקוד. אפשר גם לבחור תמונה של אריזה לזיהוי מהיר.</p>
+      </div>
+      <img class="icon" src="/medsearch/app-icon.svg" alt="אייקון חיפוש תרופות">
+    </section>
+    <section class="features" aria-label="יכולות עיקריות">
+      <div class="feature"><strong>חיפוש רשמי</strong><span>תוצאות ממאגר התרופות הישראלי.</span></div>
+      <div class="feature"><strong>זיהוי אריזה</strong><span>זיהוי ברקוד או טקסט מתמונה שנבחרה.</span></div>
+      <div class="feature"><strong>פשוט וברור</strong><span>גישה מהירה לפרטי תרופה, ללא החלפת ייעוץ רפואי.</span></div>
+    </section>
+    <footer>
+      <span>© <span id="year"></span> avih6</span>
+      <span><a href="/medsearch/privacy-policy">מדיניות פרטיות</a> - <a href="/medsearch/terms-of-service">תנאי שימוש</a> - <a href="mailto:av6development@gmail.com">יצירת קשר</a></span>
+    </footer>
+  </main>
+  <button class="theme-fab" id="theme-btn" onclick="toggleTheme()"><span id="theme-icon-container"></span></button>
+<script data-avih6-lang-sync>(function(){var p=new URLSearchParams(location.search);var u=(p.get('lang')||'').toLowerCase();var s='en';try{s=localStorage.getItem('site_lang')||document.documentElement.lang||'en';}catch(e){}var a=(u==='he'||u==='en'||u==='ru')?u:((s==='he'||s==='en'||s==='ru')?s:'en');try{localStorage.setItem('site_lang',a);}catch(e){}var t='/medsearch/'+a;if(location.pathname!==t||location.search){history.replaceState(null,'',t+location.hash);}})();</script>
+</body>
+</html>

@@ -1,1 +1,505 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/which-city?lang=en"><script>try{localStorage.setItem('site_lang','en');}catch(e){}location.replace('/which-city?lang=en');</script></head><body></body></html>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <script>
+    if (window.location.pathname === "/which-city/") {
+      window.history.replaceState(null, "", "/which-city" + window.location.search + window.location.hash);
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b131d">
+  <meta name="description" content="איזו עיר? - משחק אנדרואיד יומי ואינסופי לניחוש ערים ויישובים בישראל לפי צללית גבול השיפוט ורשת הרחובות האמיתית, 100% אופליין על נתוני OpenStreetMap.">
+  <link rel="canonical" href="https://avih6.github.io/which-city">
+  <link rel="icon" type="image/svg+xml" href="/which-city/app-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>איזו עיר? | ניחוש ערים ורחובות בישראל</title>
+  <script>
+    const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+    const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+    function safeGetTheme() {
+      try { return localStorage.getItem('theme'); } catch (_) { return null; }
+    }
+
+    function safeSetTheme(val) {
+      try { localStorage.setItem('theme', val); } catch (_) {}
+    }
+
+    (function() {
+      var saved = safeGetTheme();
+      if (saved === 'light') {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+      } else if (saved === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+
+    function isCurrentlyDark() {
+      if (document.documentElement.classList.contains('light-mode') || document.documentElement.dataset.theme === 'light') return false;
+      if (document.documentElement.classList.contains('dark-mode') || document.documentElement.dataset.theme === 'dark') return true;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function updateThemeIcon() {
+      var container = document.getElementById('theme-icon-container');
+      var btn = document.getElementById('theme-btn');
+      var dark = isCurrentlyDark();
+      if (container) {
+        container.innerHTML = dark ? sunIcon : moonIcon;
+      }
+      if (btn) {
+        var label = dark ? 'מעבר למצב בהיר' : 'מעבר למצב כהה';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', dark ? '#0b131d' : '#f4f8fc');
+      }
+    }
+
+    function toggleTheme() {
+      var willBeDark = !isCurrentlyDark();
+      if (willBeDark) {
+        document.documentElement.classList.add('dark-mode');
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.dataset.theme = 'dark';
+        safeSetTheme('dark');
+      } else {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.dataset.theme = 'light';
+        safeSetTheme('light');
+      }
+      updateThemeIcon();
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+        if (!safeGetTheme()) {
+          updateThemeIcon();
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateThemeIcon();
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-650BH6MCPS')</script>
+  <style>
+    :root, html.dark-mode {
+      --bg: #0b131d;
+      --panel: #111c2a;
+      --accent: #7dd3fc;
+      --gold: #ffb74d;
+      --line: rgba(125, 211, 252, 0.24);
+      --text: #e8f1fa;
+      --muted: #a8bdd2;
+      --card-bg: rgba(17, 28, 42, 0.86);
+      --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.30);
+      --icon-bg: linear-gradient(145deg, rgba(18, 64, 106, 0.85), rgba(11, 24, 38, 0.96));
+      --fab-bg: rgba(17, 28, 42, 0.92);
+      --fab-border: rgba(125, 211, 252, 0.32);
+      --card: #111c2a;
+      --btn-sec-bg: rgba(255, 255, 255, 0.04);
+      --btn-sec-border: rgba(125, 211, 252, 0.28);
+      --grid-line: rgba(125, 211, 252, 0.16);
+    }
+    html.light-mode {
+      --bg: #f4f8fc;
+      --panel: #ffffff;
+      --accent: #0e4d78;
+      --gold: #b5620a;
+      --line: rgba(14, 77, 120, 0.18);
+      --text: #101c26;
+      --muted: #44576a;
+      --card-bg: #ffffff;
+      --card-shadow: 0 14px 34px rgba(14, 45, 74, 0.08);
+      --icon-bg: linear-gradient(145deg, rgba(220, 238, 252, 0.96), rgba(196, 224, 244, 0.96));
+      --fab-bg: rgba(255, 255, 255, 0.92);
+      --fab-border: #d5e1ec;
+      --card: #ffffff;
+      --btn-sec-bg: #ffffff;
+      --btn-sec-border: rgba(14, 77, 120, 0.24);
+      --grid-line: rgba(14, 77, 120, 0.12);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 14% 8%, rgba(18, 64, 106, 0.55) 0, transparent 36%),
+                  radial-gradient(circle at 88% 84%, rgba(23, 93, 122, 0.42) 0, transparent 42%),
+                  var(--bg);
+      color: var(--text);
+      font-family: "Heebo", system-ui, -apple-system, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    html.light-mode body {
+      background: radial-gradient(circle at 14% 8%, rgba(190, 224, 248, 0.58) 0, transparent 36%),
+                  radial-gradient(circle at 88% 84%, rgba(196, 240, 243, 0.55) 0, transparent 42%),
+                  var(--bg);
+    }
+    .grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+    main {
+      width: min(94vw, 980px);
+      margin: 0 auto;
+      padding: 50px 20px 64px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 42px;
+      align-items: center;
+      min-height: 400px;
+      margin-bottom: 44px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .eyebrow:before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-left: 10px;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.06;
+      margin: 14px 0 18px;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .lead {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+    .status-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .button {
+      min-height: 50px;
+      border-radius: 14px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .primary {
+      background: var(--accent);
+      color: #0b131d;
+      box-shadow: 0 9px 24px rgba(125, 211, 252, 0.22);
+    }
+    html.light-mode .primary {
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(14, 77, 120, 0.24);
+    }
+    .secondary {
+      border: 1px solid var(--btn-sec-border);
+      color: var(--text);
+      background: var(--btn-sec-bg);
+    }
+    .icon-wrap {
+      justify-self: center;
+      width: min(100%, 260px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 40px;
+      background: var(--icon-bg);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.30), inset 0 1px rgba(255, 255, 255, 0.08);
+      transition: background 0.3s;
+    }
+    .icon-wrap img {
+      width: 74%;
+      border-radius: 24%;
+      display: block;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .feature {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      background: var(--card-bg);
+      box-shadow: var(--card-shadow);
+      transition: background 0.3s, border-color 0.3s, transform 0.18s ease;
+    }
+    .feature:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .feature strong {
+      display: block;
+      color: var(--accent);
+      font-size: 17px;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .feature span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .osm-banner {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 24px;
+      background: var(--card-bg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .osm-banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 620px;
+    }
+    .osm-banner strong {
+      color: var(--text);
+    }
+    footer {
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .back {
+      color: inherit;
+      text-decoration: none;
+    }
+    .back:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .theme-fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--fab-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      border: 1px solid var(--fab-border);
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-fab:hover,
+    .theme-fab.is-pen-hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+      background: var(--card);
+    }
+    .theme-fab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .theme-fab span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-fab svg {
+      width: 22px;
+      height: 22px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .theme-fab, .button, .feature, body {
+        transition: none;
+      }
+      .theme-fab:hover, .theme-fab.is-pen-hover, .button:hover, .feature:hover {
+        transform: none;
+      }
+    }
+    @media (max-width: 720px) {
+      main {
+        padding-top: 32px;
+        padding-bottom: 84px;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+        min-height: auto;
+        margin-bottom: 36px;
+      }
+      .icon-wrap {
+        grid-row: 1;
+        width: 170px;
+        border-radius: 30px;
+      }
+      .lead {
+        margin-inline: auto;
+        font-size: 16px;
+      }
+      .status-meta, .actions {
+        justify-content: center;
+      }
+      .features {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .eyebrow:before {
+        display: none;
+      }
+      .theme-fab {
+        bottom: 20px;
+        right: 20px;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid"></div>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">איזו עיר? - Which City?</div>
+        <h1>לזהות כל עיר,<br>לפי קו הגבול והרחובות.</h1>
+        <p class="lead">משחק אנדרואיד יומי ואינסופי לניחוש 105 ערים ויישובים בישראל לפי צללית גבולות השיפוט האמיתיים ורשת הרחובות הווקטורית - 100% אופליין על בסיס נתוני OpenStreetMap.</p>
+        <div class="status-meta">
+          <span class="status-pill">בקרוב ב-Google Play</span>
+          <span>אנדרואיד 6.0 ומעלה - עברית ואנגלית - 100% אופליין</span>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="/which-city/osm-data">נתוני מפה פתוחים (ODbL)</a>
+          <a class="button secondary" href="/which-city/privacy-policy">מדיניות פרטיות</a>
+          <a class="button secondary" href="/which-city/terms-of-service">תנאי שימוש</a>
+        </div>
+      </div>
+      <div class="icon-wrap"><img src="/which-city/app-icon.svg" alt="אייקון איזו עיר?"></div>
+    </section>
+
+    <section class="features" aria-label="יכולות עיקריות">
+      <div class="feature"><strong>הגבול היומי</strong><span>מדי יום ב-00:00 (שעון ישראל) נפתחת חידת עיר יומית זהה לכל השחקנים לפי צללית גבול השיפוט המוניציפלי.</span></div>
+      <div class="feature"><strong>מרוץ ערים (טיימר וסטופר)</strong><span>כתבו כמה שיותר ערים ויישובים בישראל מול ספירה לאחור של 3 דקות או סטופר פתוח, וראו את מפת ישראל נדלקת בזמן אמת.</span></div>
+      <div class="feature"><strong>מפה יחסית חכמה</strong><span>לאחר כל ניחוש מופיעה צללית העיר שנוחשה במיקום הגיאוגרפי היחסי שלה מול העיר הסודית, עם מרחק בק"מ וכיוון מצפני.</span></div>
+      <div class="feature"><strong>רמזים הדרגתיים</strong><span>חשיפת מחוז, שכבת כבישים ראשיים ואות ראשונה של העיר מתוך נתוני OpenStreetMap אמיתיים.</span></div>
+      <div class="feature"><strong>אימון חופשי ומפה מסובבת</strong><span>משחק אינסופי בדרגות קושי שונות (ערים מוכרות או כל הארץ) ואתגר מפה מסובבת ללא צפון.</span></div>
+      <div class="feature"><strong>סטטיסטיקה ושיתוף</strong><span>מעקב מקומי אחר רצף ימים, שיאי מרוץ והתפלגות ניחושים, עם שיתוף תוצאה נקי ותמיכה ב-Google Play Games.</span></div>
+    </section>
+
+    <section class="osm-banner" aria-label="ייחוס OpenStreetMap">
+      <p><strong>מקור הנתונים הגיאוגרפיים:</strong> צלליות הגבולות ורשתות הרחובות מופקות מנתוני © OpenStreetMap contributors תחת רישיון ODbL 1.0, ונשמרות אופליין בתוך האפליקציה.</p>
+      <a class="button secondary" href="/which-city/osm-data">פרטים והורדת קובץ הנתונים</a>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a class="back" href="/">חזרה לאתר avih6</a>
+        <a class="back" href="/which-city/privacy-policy">מדיניות פרטיות</a>
+        <a class="back" href="/which-city/terms-of-service">תנאי שימוש</a>
+        <a class="back" href="mailto:av6development@gmail.com">יצירת קשר</a>
+      </div>
+      <span>&copy; <span id="year">2026</span> avih6</span>
+    </footer>
+  </main>
+  <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="מעבר ערכת נושא">
+    <span id="theme-icon-container"></span>
+  </button>
+<script data-avih6-lang-sync>(function(){var p=new URLSearchParams(location.search);var u=(p.get('lang')||'').toLowerCase();var s='en';try{s=localStorage.getItem('site_lang')||document.documentElement.lang||'en';}catch(e){}var a=(u==='he'||u==='en'||u==='ru')?u:((s==='he'||s==='en'||s==='ru')?s:'en');try{localStorage.setItem('site_lang',a);}catch(e){}var t='/which-city/'+a;if(location.pathname!==t||location.search){history.replaceState(null,'',t+location.hash);}})();</script>
+</body>
+</html>

@@ -1,1 +1,461 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/my-list?lang=ru"><script>try{localStorage.setItem('site_lang','ru');}catch(e){}location.replace('/my-list?lang=ru');</script></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+      if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
+        window.history.replaceState(null, '', window.location.pathname.slice(0, -1) + window.location.search + window.location.hash);
+      }
+    </script>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://www.google-analytics.com">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://stats.g.doubleclick.net;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My List - Shopping, together</title>
+
+    <meta name="description" content="My List keeps personal shopping lists on the device and helps groups coordinate shared lists.">
+    <meta property="og:title" content="My List - Shopping, together">
+    <meta property="og:description" content="Create personal lists, share selected lists, and keep everyone up to date.">
+    <meta property="og:image" content="https://avih6.github.io/my-list-icon.png">
+    <link rel="canonical" href="https://avih6.github.io/my-list">
+    <link rel="icon" type="image/png" href="/my-list-icon.png">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);} 
+      gtag('js', new Date());
+      gtag('config', 'G-650BH6MCPS');
+
+      function trackClick(buttonName) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'click', {
+            'event_category': 'My_List_Site',
+            'event_label': buttonName
+          });
+        }
+      }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            touch-action: manipulation;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #202124;
+            --primary: #1a73e8;
+            --subtitle: #5f6368;
+            --border: #ebebeb;
+            --card: #ffffff;
+            --card-bg: #ffffff;
+            --toc-bg: #f8f9fa;
+            --toc-border: #eee;
+            --toc-link: #5f6368;
+            --warning-bg: #fef7e0;
+            --warning-border: #f9ab00;
+            --warning-text: #202124;
+            --btn-border: #1a73e8;
+            --fab-bg: rgba(255, 255, 255, 0.85);
+            --fab-border: #eee;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --text: #e8eaed;
+                --primary: #8ab4f8;
+                --subtitle: #9aa0a6;
+                --border: #333333;
+                --card: #1e1e1e;
+                --card-bg: #1e1e1e;
+                --toc-bg: #1e1e1e;
+                --toc-border: #333333;
+                --toc-link: #9aa0a6;
+                --warning-bg: #3c2f00;
+                --warning-border: #f9ab00;
+                --warning-text: #ffd54f;
+                --btn-border: #8ab4f8;
+                --fab-bg: rgba(30, 30, 30, 0.85);
+                --fab-border: #333333;
+            }
+        }
+
+        html.dark-mode {
+            --bg: #121212 !important;
+            --text: #e8eaed !important;
+            --primary: #8ab4f8 !important;
+            --subtitle: #9aa0a6 !important;
+            --border: #333333 !important;
+            --card: #1e1e1e !important;
+            --card-bg: #1e1e1e !important;
+            --toc-bg: #1e1e1e !important;
+            --toc-border: #333333 !important;
+            --toc-link: #9aa0a6 !important;
+            --warning-bg: #3c2f00 !important;
+            --warning-border: #f9ab00 !important;
+            --warning-text: #ffd54f !important;
+            --btn-border: #8ab4f8 !important;
+            --fab-bg: rgba(30, 30, 30, 0.85) !important;
+            --fab-border: #333333 !important;
+        }
+
+        html.light-mode {
+            --bg: #ffffff !important;
+            --text: #202124 !important;
+            --primary: #1a73e8 !important;
+            --subtitle: #5f6368 !important;
+            --border: #ebebeb !important;
+            --card: #ffffff !important;
+            --card-bg: #ffffff !important;
+            --toc-bg: #f8f9fa !important;
+            --toc-border: #eee !important;
+            --toc-link: #5f6368 !important;
+            --warning-bg: #fef7e0 !important;
+            --warning-border: #f9ab00 !important;
+            --warning-text: #202124 !important;
+            --btn-border: #1a73e8 !important;
+            --fab-bg: rgba(255, 255, 255, 0.85) !important;
+            --fab-border: #eee !important;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            padding: 40px 20px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 85vh; 
+            justify-content: center; 
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .app-icon { 
+            width: 120px; 
+            height: 120px; 
+            border-radius: 26px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+            margin-bottom: 20px; 
+            object-fit: cover;
+        }
+
+        h1 { 
+            margin: 0 0 10px 0; 
+            font-size: 2rem; 
+            text-align: center; 
+            color: var(--text);
+        }
+
+        p.tagline {
+            margin: 0 0 35px 0;
+            color: var(--subtitle);
+            text-align: center;
+            max-width: 380px;
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+
+        .btn-container { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            width: 90%; 
+            max-width: 320px; 
+        }
+
+        .btn { 
+            padding: 18px; 
+            border-radius: 16px; 
+            text-decoration: none; 
+            text-align: center; 
+            font-weight: bold; 
+            border: 2px solid var(--btn-border); 
+            color: var(--primary); 
+            transition: 0.3s; 
+            font-size: 1.1rem;
+        }
+        
+        .btn-main { 
+            background: var(--primary); 
+            color: var(--bg);
+            border-color: var(--primary);
+        }
+        
+        .btn:hover, .btn.is-pen-hover { 
+            opacity: 0.9; 
+            transform: translateY(-3px); 
+            box-shadow: 0 6px 15px rgba(26, 115, 232, 0.2);
+        }
+
+        .back-link { 
+            margin-top: 4rem;
+            color: #5f6368; 
+            text-decoration: none; 
+            font-size: 0.95rem; 
+            transition: color 0.3s;
+        }
+        
+        html.dark-mode .back-link {
+            color: #9aa0a6; 
+        }
+        
+        .back-link:hover, .back-link.is-pen-hover { text-decoration: underline; color: var(--primary); }
+
+        .theme-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--fab-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--text);
+            border: 1px solid var(--border);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-fab:hover, .theme-fab.is-pen-hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+            background: var(--card);
+        }
+
+        .theme-fab span { display: flex; align-items: center; justify-content: center; }
+        .theme-fab svg {
+            width: 22px;
+            height: 22px;
+        }
+    </style>
+    <style>
+      body { display:block; min-height:100vh; padding:0; justify-content:flex-start; }
+      .site-wrap { width:min(1080px,calc(100% - 40px)); margin:auto; }
+      .site-nav { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 0; }
+      .site-brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:750; color:var(--text); }
+      .site-brand img { width:42px; height:42px; border-radius:12px; box-shadow:0 3px 12px rgba(0,0,0,.14); }
+      .site-links { display:flex; gap:20px; color:var(--subtitle); font-size:.95rem; }
+      .site-links a,.site-footer a { color:inherit; text-decoration:none; }
+      .site-links a:hover,.site-footer a:hover { color:var(--primary); text-decoration:underline; text-underline-offset:4px; }
+      .hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; padding:66px 0 74px; }
+      .eyebrow { color:var(--primary); font-size:.82rem; font-weight:750; letter-spacing:.09em; text-transform:uppercase; }
+      .hero h1 { font-size:clamp(2.8rem,6vw,5rem); letter-spacing:-.06em; line-height:1.02; margin:14px 0; }
+      .hero-copy,.section-intro { color:var(--subtitle); font-size:1.08rem; max-width:580px; }
+      .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+      .hero-actions .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; width:auto; max-width:none; flex:1 1 210px; padding:14px 14px; font-size:.96rem; }
+      .button-label,.button-arrow { white-space:nowrap; }
+      .button-arrow { flex:none; }
+      .preview { width:min(330px,100%); margin:auto; padding:13px; border:1px solid var(--border); border-radius:23px; background:var(--card); box-shadow:0 22px 60px rgba(20,45,90,.15); transform:rotate(1deg); }
+      .preview-head { display:flex; align-items:center; gap:10px; padding:6px 5px 12px; font-weight:750; }
+      .preview-app-icon { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; background:var(--primary); color:#fff; font-size:1rem; }
+      .preview-title { flex:1; }.preview-title small { display:block; color:var(--subtitle); font-size:.75rem; font-weight:500; }
+      .preview-menu { color:var(--subtitle); letter-spacing:2px; font-weight:800; }
+      .preview-list { border:1px solid var(--border); border-radius:17px; padding:11px; background:var(--toc-bg); }
+      .preview-list-head { display:flex; align-items:center; justify-content:space-between; gap:9px; margin-bottom:10px; }
+      .preview-list h2 { font-size:1.02rem; margin:0; }
+      .preview-count { color:var(--subtitle); font-size:.76rem; font-weight:650; white-space:nowrap; }
+      .preview-progress { height:5px; overflow:hidden; border-radius:99px; background:var(--border); margin-bottom:8px; }
+      .preview-progress span { display:block; height:100%; width:25%; border-radius:inherit; background:#5478ed; transition:width .2s ease; }
+      .preview-row { width:100%; display:flex; align-items:center; gap:10px; min-height:42px; padding:7px 2px; border:0; border-top:1px solid var(--border); background:transparent; color:var(--text); text-align:left; font:inherit; cursor:pointer; border-radius:0; }
+      .preview-row:hover { background:color-mix(in srgb,var(--primary) 7%,transparent); }
+      .preview-check { display:grid; place-items:center; width:21px; height:21px; border:2px solid #9aa6ba; border-radius:7px; flex:none; color:transparent; transition:background .16s,border-color .16s,transform .16s; }
+      .preview-row[aria-checked="true"] { color:var(--subtitle); text-decoration:line-through; }
+      .preview-row[aria-checked="true"] .preview-check { background:#5478ed; border-color:#5478ed; color:white; transform:scale(.96); }
+      .preview-row[aria-checked="true"] .preview-check:after { content:'✓'; font-size:.9rem; font-weight:800; line-height:1; }
+      .preview-row:focus-visible { position:relative; z-index:1; outline:3px solid var(--primary); outline-offset:2px; border-radius:9px; }
+      .section { padding:55px 0; }
+      .section h2 { font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.04em; margin:0 0 10px; }
+      .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin-top:24px; }
+      .feature { border:1px solid var(--border); background:var(--card); border-radius:18px; padding:22px; text-align:left; }
+      .feature h3 { margin:0 0 7px; font-size:1.08rem; }
+      .feature p { color:var(--subtitle); margin:0; line-height:1.55; }
+      .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:24px; }
+      .step { border-top:1px solid var(--border); padding-top:16px; text-align:left; }
+      .step b { color:var(--primary); font-size:.85rem; letter-spacing:.08em; }
+      .step p { color:var(--subtitle); margin-bottom:0; }
+      .privacy-panel { display:grid; grid-template-columns:.8fr 1.2fr; gap:30px; align-items:start; border-radius:22px; padding:clamp(24px,5vw,44px); background:var(--toc-bg); text-align:left; }
+      .privacy-panel p { color:var(--subtitle); margin-top:0; }
+      .privacy-panel .btn { display:inline-block; width:auto; }
+      .site-footer { border-top:1px solid var(--border); margin-top:42px; padding:22px 0 32px; color:var(--subtitle); }
+      .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center; }
+      .footer-links { display:flex; gap:18px; }
+      a:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+      @media(max-width:760px) { .hero { grid-template-columns:1fr; gap:30px; padding:48px 0 38px; text-align:center; }.hero-copy { margin:auto; }.feature-grid { grid-template-columns:1fr; }.steps { grid-template-columns:1fr; }.privacy-panel { grid-template-columns:1fr; gap:16px; } }
+      @media(max-width:480px) { .site-wrap { width:calc(100% - 30px); }.site-links { gap:12px; font-size:.83rem; }.site-brand img { width:36px; height:36px; }.hero-actions .btn { flex-basis:100%; font-size:.9rem; }.section { padding:40px 0; } }
+      @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+    </style>
+
+<script>
+  const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+  const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+  (function() {
+    var savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.remove('light-mode');
+    } else if (savedTheme === 'light') {
+      document.documentElement.classList.add('light-mode');
+      document.documentElement.classList.remove('dark-mode');
+    }
+  })();
+
+  function isCurrentlyDark() {
+    if (document.documentElement.classList.contains('dark-mode')) return true;
+    if (document.documentElement.classList.contains('light-mode')) return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function updateThemeIcon() {
+    var container = document.getElementById('theme-icon-container');
+    if (container) {
+      container.innerHTML = isCurrentlyDark() ? sunIcon : moonIcon;
+    }
+    var button = document.getElementById('theme-btn');
+    if (button) {
+      var label = isCurrentlyDark() ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
+    }
+  }
+
+  function toggleTheme() {
+    var willBeDark = !isCurrentlyDark();
+    if (willBeDark) {
+      document.documentElement.classList.add('dark-mode');
+      document.documentElement.classList.remove('light-mode');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.add('light-mode');
+      document.documentElement.classList.remove('dark-mode');
+      localStorage.setItem('theme', 'light');
+    }
+    updateThemeIcon();
+  }
+
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+      if (!localStorage.getItem('theme')) {
+        updateThemeIcon();
+      }
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', updateThemeIcon);
+</script>
+</head>
+<body>
+
+    <header class="site-wrap site-nav">
+      <a class="site-brand" href="/my-list" aria-label="My List home"><img src="/my-list-icon.png" alt=""><span>My List</span></a>
+      <nav class="site-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="/my-list/terms-of-service">Terms</a><a href="/">avih6</a></nav>
+    </header>
+    <main>
+      <section class="site-wrap hero" aria-labelledby="hero-title">
+        <div><span class="eyebrow">A simpler way to shop together</span><h1 id="hero-title">One clear list.<br>Everyone in sync.</h1>
+          <p class="hero-copy">Keep everyday shopping organized, share a list when it helps, and let everyone see what still needs to be picked up.</p>
+          <div class="hero-actions"><a rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.avih6.mylist" class="btn btn-main" target="_blank" onclick="trackClick('Google Play')"><span class="button-label">Get My List on Google Play</span><span class="button-arrow" aria-hidden="true">↗</span></a><a href="#how-it-works" class="btn">See how it works</a></div>
+          <p class="hero-copy" style="font-size:.9rem;margin-top:14px">Android app · Personal lists and shared lists</p>
+        </div>
+        <div class="preview" aria-label="Interactive shopping-list preview">
+          <div class="preview-head"><span class="preview-app-icon" aria-hidden="true">✓</span><span class="preview-title">My List<small>Weekend shopping</small></span><span class="preview-menu" aria-hidden="true">•••</span></div>
+          <div class="preview-list">
+            <div class="preview-list-head"><h2>Shopping list</h2><span class="preview-count" id="preview-count" aria-live="polite">1 of 4 checked</span></div>
+            <div class="preview-progress" aria-hidden="true"><span id="preview-progress"></span></div>
+            <button class="preview-row" type="button" role="checkbox" aria-checked="false" data-preview-item="apples"><span class="preview-check" aria-hidden="true"></span><span>Apples</span></button>
+            <button class="preview-row" type="button" role="checkbox" aria-checked="true" data-preview-item="bread"><span class="preview-check" aria-hidden="true"></span><span>Bread</span></button>
+            <button class="preview-row" type="button" role="checkbox" aria-checked="false" data-preview-item="milk"><span class="preview-check" aria-hidden="true"></span><span>Milk</span></button>
+            <button class="preview-row" type="button" role="checkbox" aria-checked="false" data-preview-item="tomatoes"><span class="preview-check" aria-hidden="true"></span><span>Tomatoes</span></button>
+          </div>
+        </div>
+      </section>
+      <section class="site-wrap section" id="features" aria-labelledby="features-title"><h2 id="features-title">Lists that fit the way people shop</h2><p class="section-intro">Keep personal plans simple, then bring others into a list when coordination matters.</p>
+        <div class="feature-grid">
+          <article class="feature"><h3>Keep track as you go</h3><p>Add items, mark purchases, and see what remains without passing notes around.</p></article>
+          <article class="feature"><h3>Make more than one list</h3><p>Separate errands, weekly shopping, and other plans into lists that are easy to switch between.</p></article>
+          <article class="feature"><h3>Share when useful</h3><p>Invite other members to collaborate on a shared list and keep changes in sync.</p></article>
+          <article class="feature"><h3>Choose activity alerts</h3><p>For each shared list, choose alerts for items added and items marked as purchased.</p></article>
+          <article class="feature"><h3>See group members</h3><p>View who is in a shared list and review the roles that manage its settings.</p></article>
+          <article class="feature"><h3>Keep personal lists private</h3><p>Lists kept on the device remain local until they are explicitly shared.</p></article>
+        </div>
+      </section>
+      <section class="site-wrap section" id="how-it-works" aria-labelledby="how-title"><h2 id="how-title">From a quick note to a shared plan</h2><p class="section-intro">Start with a personal list and invite others only when needed.</p>
+        <div class="steps"><article class="step"><b>01</b><h3>Create a list</h3><p>Start with a personal list on the device and add the items to remember.</p></article><article class="step"><b>02</b><h3>Share when ready</h3><p>Invite people when several members need to keep one list up to date.</p></article><article class="step"><b>03</b><h3>Shop and check things off</h3><p>Members can mark purchases and choose which activity alerts to receive.</p></article></div>
+      </section>
+      <section class="site-wrap section" id="privacy" aria-labelledby="privacy-title"><div class="privacy-panel"><h2 id="privacy-title">Privacy starts with your choice to share</h2><div><p>Personal lists are stored on the device. Signing in does not by itself upload those lists. Sharing a list moves it to the shared service so invited members can access it.</p><p>Profile photos are optional per shared list. Notification preferences can be set separately for each shared list.</p><a href="/my-list/privacy-policy" class="btn">Read the Privacy Policy</a></div></div></section>
+      <section class="site-wrap section" style="text-align:center"><h2>Make the next shopping trip easier to coordinate.</h2><p class="section-intro" style="margin:10px auto 0">Download My List for Android and start with a list of your own.</p><div class="hero-actions" style="justify-content:center"><a rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.avih6.mylist" class="btn btn-main" target="_blank" onclick="trackClick('Google Play')"><span class="button-label">Open Google Play</span><span class="button-arrow" aria-hidden="true">↗</span></a><a href="/my-list/terms-of-service" class="btn">Terms of Service</a></div></section>
+    </main>
+    <footer class="site-footer"><div class="site-wrap footer-inner"><span>My List · Android</span><nav class="footer-links" aria-label="Legal links"><a href="/my-list/privacy-policy">Privacy Policy</a><a href="/my-list/terms-of-service">Terms of Service</a><a href="/">avih6 home</a></nav></div></footer>
+
+    <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span id="theme-icon-container"></span>
+    </button>
+
+<script>
+  (function() {
+    var rows = Array.from(document.querySelectorAll('[data-preview-item]'));
+    var count = document.getElementById('preview-count');
+    var progress = document.getElementById('preview-progress');
+    var storageKey = 'my-list-site-preview-checked';
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch (_) {}
+    if (Array.isArray(saved)) {
+      rows.forEach(function(row) {
+        row.setAttribute('aria-checked', String(saved.includes(row.dataset.previewItem)));
+      });
+    }
+    function updateSummary() {
+      var checked = rows.filter(function(row) { return row.getAttribute('aria-checked') === 'true'; }).length;
+      count.textContent = checked + ' of ' + rows.length + ' checked';
+      progress.style.width = (rows.length ? checked / rows.length * 100 : 0) + '%';
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(rows.filter(function(row) {
+          return row.getAttribute('aria-checked') === 'true';
+        }).map(function(row) { return row.dataset.previewItem; })));
+      } catch (_) {}
+    }
+    rows.forEach(function(row) {
+      row.addEventListener('click', function() {
+        row.setAttribute('aria-checked', String(row.getAttribute('aria-checked') !== 'true'));
+        updateSummary();
+      });
+    });
+    updateSummary();
+  })();
+
+  (function() {
+    if (!window.PointerEvent) return;
+    var currentHover = null;
+    document.addEventListener('pointerover', function(e) {
+      if (e.pointerType === 'pen') {
+        var el = e.target.closest('.card, .btn, .theme-fab, .back, .back-link, a');
+        if (el && el !== currentHover) {
+          if (currentHover) currentHover.classList.remove('is-pen-hover');
+          currentHover = el;
+          currentHover.classList.add('is-pen-hover');
+        }
+      }
+    }, { passive: true });
+    document.addEventListener('pointerout', function(e) {
+      if (e.pointerType === 'pen' && currentHover) {
+        currentHover.classList.remove('is-pen-hover');
+        currentHover = null;
+      }
+    }, { passive: true });
+  })();
+</script>
+<script data-avih6-lang-sync>(function(){var p=new URLSearchParams(location.search);var u=(p.get('lang')||'').toLowerCase();var s='en';try{s=localStorage.getItem('site_lang')||document.documentElement.lang||'en';}catch(e){}var a=(u==='he'||u==='en'||u==='ru')?u:((s==='he'||s==='en'||s==='ru')?s:'en');try{localStorage.setItem('site_lang',a);}catch(e){}var t='/my-list/'+a;if(location.pathname!==t||location.search){history.replaceState(null,'',t+location.hash);}})();</script>
+</body>
+</html>
