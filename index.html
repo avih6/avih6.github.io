@@ -364,7 +364,7 @@ body {
     var urlLang = (params.get('lang') || '').toLowerCase();
     var savedLang = 'en';
     try { savedLang = localStorage.getItem('site_lang') || 'en'; } catch (e) {}
-    var active = (urlLang === 'he' || urlLang === 'en' || urlLang === 'ru') ? urlLang : ((savedLang === 'he' || savedLang === 'en' || savedLang === 'ru') ? savedLang : 'en');
+    var active = urlLang ? (siteI18n[urlLang] ? urlLang : 'en') : (siteI18n[savedLang] ? savedLang : 'en');
     applySiteLang(active);
   });
 
