@@ -692,3 +692,15 @@ html[data-theme=dark] .studio-demo-page .static-editorial-art {
   .studio-demo-page .studio-screenshot-rail .shot a img{transition:transform .16s ease,box-shadow .16s ease}
   .studio-demo-page .studio-screenshot-rail .shot a:hover img{transform:translateY(-2px);box-shadow:0 5px 12px #0002}
 }
+
+/* Holiday editorial illustration: compact, undated, never a countdown or a control. */
+.studio-demo-page .editorial-holiday {
+  --holiday-cyan:#35a9cc;--holiday-blue:#1679b5;--holiday-paper:#f7fcff;
+  --holiday-outline:#9db9cc;--holiday-shadow:#6095b0;--holiday-ring:#235b7c;
+  --holiday-date:#6b99b3;--holiday-gold:#ffca53;--holiday-amber:#eaa739;--holiday-gold-ink:#72501b;
+}
+html[data-theme=dark] .studio-demo-page .editorial-holiday {
+  --holiday-cyan:#43b4dc;--holiday-blue:#256d9b;--holiday-paper:#24364a;
+  --holiday-outline:#57788f;--holiday-shadow:#253e56;--holiday-ring:#a7d7e9;
+  --holiday-date:#9cbccf;--holiday-gold:#ffd16b;--holiday-amber:#e5a741;--holiday-gold-ink:#604514;
+}
