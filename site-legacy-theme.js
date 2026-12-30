@@ -1,5 +1,14 @@
 (function () {
   'use strict';
+  if (/^\/company-check\/(?:privacy-policy|terms-of-service)\/$/.test(location.pathname)) {
+    try {
+      const url = new URL(location.href);
+      if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+        url.pathname = url.pathname.slice(0, -1);
+        history.replaceState(history.state, '', url.href);
+      }
+    } catch (_) {}
+  }
   var doc = document.documentElement;
   var media = matchMedia('(prefers-color-scheme: dark)');
   var button = document.getElementById('theme-btn');

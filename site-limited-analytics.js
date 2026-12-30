@@ -103,7 +103,8 @@
   function cleanRoute(raw) {
     const u = siteUrl(raw);
     if (!u || u.href.includes('?') || u.href.includes('#')) return null;
-    return Object.prototype.hasOwnProperty.call(ROUTES, u.pathname) ? ROUTES[u.pathname] : null;
+    const path = u.pathname.endsWith('/') ? u.pathname : u.pathname + '/';
+    return Object.prototype.hasOwnProperty.call(ROUTES, path) ? ROUTES[path] : null;
   }
   function privacySignal() {
     return navigator.globalPrivacyControl === true ||

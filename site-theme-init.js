@@ -1,5 +1,12 @@
 (function () {
   'use strict';
+  try {
+    const url = new URL(location.href);
+    if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+      url.pathname = url.pathname.slice(0, -1);
+      history.replaceState(history.state, '', url.href);
+    }
+  } catch (_) {}
   var theme = null;
   try { theme = localStorage.getItem('theme'); } catch (_) {}
   if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
