@@ -65,11 +65,27 @@
     if (!current || current.modal || frame) return;
     frame=requestAnimationFrame(()=>{frame=0;position()});
   };
+  // Keep the narrow physical transfer gap between the anchor and its popup
+  // hoverable, even for a slow pointer. Other departures still dismiss normally.
+  const inTransferGap=()=>{
+    if(!current||current.modal||current.pinned||!lastPointer)return false;
+    const a=current.card.getBoundingClientRect(),b=current.popup.getBoundingClientRect();
+    const {x,y}=lastPointer, pad=3;
+    const withinY=y>=Math.min(a.top,b.top)-pad&&y<=Math.max(a.bottom,b.bottom)+pad;
+    const withinX=x>=Math.min(a.left,b.left)-pad&&x<=Math.max(a.right,b.right)+pad;
+    if(b.left>=a.right)return withinY&&x>=a.right-pad&&x<=b.left+pad;
+    if(a.left>=b.right)return withinY&&x>=b.right-pad&&x<=a.left+pad;
+    if(b.top>=a.bottom)return withinX&&y>=a.bottom-pad&&y<=b.top+pad;
+    if(a.top>=b.bottom)return withinX&&y>=b.bottom-pad&&y<=a.top+pad;
+    return false;
+  };
   const armClose=()=>{
     cancelClose();
+    if(inTransferGap())return;
     closeTimer=setTimeout(()=>{
+      closeTimer=0;
       if (current && !current.pinned && !current.card.matches(':hover') &&
-        !current.popup.matches(':hover') && !current.popup.contains(document.activeElement)) close();
+        !current.popup.matches(':hover') && !current.popup.contains(document.activeElement)&&!inTransferGap()) close();
     },330);
   };
   const open=(card,pinned=false,forceModal=false)=>{
@@ -125,6 +141,10 @@
   document.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
     lastPointer={x:e.clientX,y:e.clientY};
+    if(current&&!current.modal&&!current.pinned&&!current.card.matches(':hover')&&!current.popup.matches(':hover')){
+      if(inTransferGap())cancelClose();
+      else if(!closeTimer)armClose();
+    }
     if(blockedPointer&&Math.hypot(lastPointer.x-blockedPointer.x,lastPointer.y-blockedPointer.y)>2){
       blockedPointer=null;
       const card=e.target.closest?.('.app-card');
