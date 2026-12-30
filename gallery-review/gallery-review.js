@@ -1,0 +1,1 @@
+document.querySelectorAll('.review-year').forEach(e=>e.textContent=String(new Date().getFullYear()));
