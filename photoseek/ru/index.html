@@ -3,7 +3,7 @@
 <head>
   <script>
     if (window.location.pathname === "/photoseek/") {
-      window.history.replaceState(null, "", "/photoseek" + window.location.search + window.location.hash);
+      window.history.replaceState(null, "", window.location.pathname.replace(/\/$/, "") + window.location.search + window.location.hash);
     }
   </script>
   <meta charset="utf-8">
@@ -236,7 +236,9 @@
       });
       document.querySelectorAll('[data-shot]').forEach(img => {
         const file = img.getAttribute('data-shot');
-        img.src = `/photoseek/screenshots/${t.shotDir}/${file}`;
+        const base = `/photoseek/screenshots/${t.shotDir}/${file.replace(/\.png$/, '')}`;
+        const src = base + '-720.webp';
+        if (img.getAttribute('src') !== src) { img.src = src; img.srcset = base + '-360.webp 360w, ' + base + '-720.webp 720w'; }
       });
       const sel = document.getElementById('lang-select');
       if (sel) sel.value = lang;
@@ -254,7 +256,7 @@
       var yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
       var params = new URLSearchParams(window.location.search);
-      var urlLang = (params.get('lang') || '').toLowerCase();
+      var urlLang = (params.get('lang') || (location.pathname.match(/\/(en|he|ru)\/?$/)||[])[1] || '').toLowerCase();
       var savedLang = 'he';
       try { savedLang = localStorage.getItem('site_lang') || 'he'; } catch (e) {}
       var activeLang = 'ru';
@@ -598,11 +600,11 @@
     <section class="gallery-section" aria-label="App Screenshots">
       <h2 class="section-title" data-i18n="galleryTitle">Экраны приложения</h2>
       <div class="shots-row">
-        <img loading="lazy" src="/photoseek/screenshots/en/01---Colors-Search.png" data-shot="01---Colors-Search.png" alt="Colors & RGB Search">
-        <img loading="lazy" src="/photoseek/screenshots/en/02---Flags-Detection.png" data-shot="02---Flags-Detection.png" alt="Flags Detection">
-        <img loading="lazy" src="/photoseek/screenshots/en/03---Visual-Sample.png" data-shot="03---Visual-Sample.png" alt="Visual Sample Search">
-        <img loading="lazy" src="/photoseek/screenshots/en/04---Offline-Text-OCR.png" data-shot="04---Offline-Text-OCR.png" alt="Offline Text OCR">
-        <img loading="lazy" src="/photoseek/screenshots/en/05---100-Offline-Privacy.png" data-shot="05---100-Offline-Privacy.png" alt="100% Offline Privacy Settings">
+        <img loading="lazy" src="/photoseek/screenshots/en/01---Colors-Search-720.webp" data-shot="01---Colors-Search.png" alt="Colors & RGB Search" srcset="/photoseek/screenshots/en/01---Colors-Search-360.webp 360w, /photoseek/screenshots/en/01---Colors-Search-720.webp 720w" sizes="(max-width: 760px) 45vw, 200px" width="720" height="1280" decoding="async">
+        <img loading="lazy" src="/photoseek/screenshots/en/02---Flags-Detection-720.webp" data-shot="02---Flags-Detection.png" alt="Flags Detection" srcset="/photoseek/screenshots/en/02---Flags-Detection-360.webp 360w, /photoseek/screenshots/en/02---Flags-Detection-720.webp 720w" sizes="(max-width: 760px) 45vw, 200px" width="720" height="1280" decoding="async">
+        <img loading="lazy" src="/photoseek/screenshots/en/03---Visual-Sample-720.webp" data-shot="03---Visual-Sample.png" alt="Visual Sample Search" srcset="/photoseek/screenshots/en/03---Visual-Sample-360.webp 360w, /photoseek/screenshots/en/03---Visual-Sample-720.webp 720w" sizes="(max-width: 760px) 45vw, 200px" width="720" height="1280" decoding="async">
+        <img loading="lazy" src="/photoseek/screenshots/en/04---Offline-Text-OCR-720.webp" data-shot="04---Offline-Text-OCR.png" alt="Offline Text OCR" srcset="/photoseek/screenshots/en/04---Offline-Text-OCR-360.webp 360w, /photoseek/screenshots/en/04---Offline-Text-OCR-720.webp 720w" sizes="(max-width: 760px) 45vw, 200px" width="720" height="1280" decoding="async">
+        <img loading="lazy" src="/photoseek/screenshots/en/05---100-Offline-Privacy-720.webp" data-shot="05---100-Offline-Privacy.png" alt="100% Offline Privacy Settings" srcset="/photoseek/screenshots/en/05---100-Offline-Privacy-360.webp 360w, /photoseek/screenshots/en/05---100-Offline-Privacy-720.webp 720w" sizes="(max-width: 760px) 45vw, 200px" width="720" height="1280" decoding="async">
       </div>
     </section>
 

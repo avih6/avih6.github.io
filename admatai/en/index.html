@@ -3,7 +3,7 @@
 <head>
   <script>
     if (window.location.pathname === "/admatai/") {
-      window.history.replaceState(null, "", "/admatai" + window.location.search + window.location.hash);
+      window.history.replaceState(null, "", window.location.pathname.replace(/\/$/, "") + window.location.search + window.location.hash);
     }
   </script>
   <meta charset="utf-8">
@@ -63,19 +63,20 @@
         document.documentElement.classList.add('dark-mode');
         document.documentElement.classList.remove('light-mode');
         document.documentElement.dataset.theme = 'dark';
-        localStorage.setItem('theme', 'dark');
+        try { localStorage.setItem('theme', 'dark'); } catch (e) {}
       } else {
         document.documentElement.classList.add('light-mode');
         document.documentElement.classList.remove('dark-mode');
         document.documentElement.dataset.theme = 'light';
-        localStorage.setItem('theme', 'light');
+        try { localStorage.setItem('theme', 'light'); } catch (e) {}
       }
       updateThemeIcon();
     }
 
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
-        if (!localStorage.getItem('theme')) {
+        var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) {
           updateThemeIcon();
         }
       });
@@ -543,6 +544,6 @@
   <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
     <span id="theme-icon-container"></span>
   </button>
-<script data-avih6-lang-sync>(function(){var p=new URLSearchParams(location.search);var u=(p.get('lang')||'').toLowerCase();var s='en';try{s=localStorage.getItem('site_lang')||document.documentElement.lang||'en';}catch(e){}var a=(u==='he'||u==='en'||u==='ru')?u:((s==='he'||s==='en'||s==='ru')?s:'en');try{localStorage.setItem('site_lang',a);}catch(e){}var t='/admatai/'+a;if(location.pathname!==t||location.search){history.replaceState(null,'',t+location.hash);}})();</script>
+<script data-avih6-lang-sync>(function(){var p=new URLSearchParams(location.search);var u=(p.get('lang')||'').toLowerCase();var route=(location.pathname.match(/\/(en|he|ru)\/?$/)||[])[1];if(!u&&route)u=route;var s='en';try{s=localStorage.getItem('site_lang')||document.documentElement.lang||'en';}catch(e){}var a=(u==='he'||u==='en'||u==='ru')?u:((s==='he'||s==='en'||s==='ru')?s:'en');try{localStorage.setItem('site_lang',a);}catch(e){}var t='/admatai/'+a;if(location.pathname!==t||location.search){history.replaceState(null,'',t+location.hash);}})();</script>
 </body>
 </html>

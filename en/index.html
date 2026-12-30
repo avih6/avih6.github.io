@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script>function gtag(){if(typeof window.avih6Track==="function")window.avih6Track.apply(null,arguments);}</script>
     <script>
   if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
     window.history.replaceState(null, '', window.location.pathname.slice(0, -1) + window.location.search + window.location.hash);
@@ -102,6 +103,7 @@
             --bg: #ffffff;
             --text: #202124;
             --primary: #1a73e8;
+            --on-primary: #ffffff;
             --subtitle: #5f6368;
             --border: #ebebeb;
             --card: #ffffff;
@@ -122,6 +124,7 @@
                 --bg: #121212;
                 --text: #e8eaed;
                 --primary: #8ab4f8;
+                --on-primary: #132238;
                 --subtitle: #9aa0a6;
                 --border: #333333;
                 --card: #1e1e1e;
@@ -142,6 +145,7 @@
             --bg: #121212 !important;
             --text: #e8eaed !important;
             --primary: #8ab4f8 !important;
+            --on-primary: #132238 !important;
             --subtitle: #9aa0a6 !important;
             --border: #333333 !important;
             --card: #1e1e1e !important;
@@ -161,6 +165,7 @@
             --bg: #ffffff !important;
             --text: #202124 !important;
             --primary: #1a73e8 !important;
+            --on-primary: #ffffff !important;
             --subtitle: #5f6368 !important;
             --border: #ebebeb !important;
             --card: #ffffff !important;
@@ -175,12 +180,12 @@
             --fab-bg: rgba(255, 255, 255, 0.85) !important;
             --fab-border: #eee !important;
         }
-}
 
         html.dark-mode {
             --bg: #121212 !important;
             --text: #e8eaed !important;
             --primary: #8ab4f8 !important;
+            --on-primary: #132238 !important;
             --subtitle: #9aa0a6 !important;
             --border: #333333 !important;
             --toc-bg: #1e1e1e !important;
@@ -199,6 +204,7 @@
             --bg: #ffffff !important;
             --text: #202124 !important;
             --primary: #1a73e8 !important;
+            --on-primary: #ffffff !important;
             --subtitle: #5f6368 !important;
             --border: #ebebeb !important;
             --toc-bg: #f8f9fa !important;
@@ -221,16 +227,20 @@ body {
             transition: background 0.3s, color 0.3s;
         }
         .skip-link {
-            position: absolute;
-            left: -999px;
-            top: auto;
+            position: fixed;
+            inset-inline-start: 0;
+            top: 0;
             width: 1px;
             height: 1px;
             overflow: hidden;
+            clip-path: inset(50%);
         }
         .skip-link:focus {
-            left: 1rem;
+            inset-inline-start: 1rem;
             top: 1rem;
+            clip-path: none;
+            max-width: calc(100% - 2rem);
+            box-sizing: border-box;
             width: auto;
             height: auto;
             background: var(--card);
@@ -330,25 +340,31 @@ body {
         }
         .btn-group { 
             display: flex; 
-            gap: 0.5rem; 
-            margin-top: 1rem; 
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 1rem;
             width: 100%; 
         }
         .btn { 
             flex: 1; 
-            min-height: 44px;
+            min-height: 48px;
+            box-sizing: border-box;
             padding: 0.65rem 0.75rem;
             border-radius: 8px; 
             text-decoration: none; 
             font-weight: 500; 
-            font-size: 0.9rem; 
-            transition: opacity 0.2s, transform 0.1s; 
+            font-size: 0.9rem;
+            line-height: 1.35;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            transition: box-shadow 0.2s, transform 0.1s;
             display: inline-block;
         }
         .btn:active { transform: scale(0.98); }
-        .btn-store { background: var(--primary); color: white; }
+        .btn-store { background: var(--primary); color: var(--on-primary); }
         .btn-site { border: 1px solid var(--primary); color: var(--primary); }
-        .btn:hover, .btn.is-pen-hover { opacity: 0.9; }
+        .btn:hover, .btn.is-pen-hover { box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after {
@@ -359,9 +375,9 @@ body {
         }
         footer { 
             margin-top: 3rem; 
-            padding: 2rem; 
-            font-size: 0.85rem; 
-            color: #5f6368; 
+            padding: 2rem 2rem 4.5rem;
+            font-size: 0.9rem;
+            color: var(--subtitle);
             border-top: 1px solid var(--border); 
             transition: border 0.3s;
         }
@@ -374,7 +390,7 @@ body {
   const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
   (function() {
-    var savedTheme = localStorage.getItem('theme');
+    var savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
     if (savedTheme === 'dark') {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
@@ -394,6 +410,11 @@ body {
     var container = document.getElementById('theme-icon-container');
     if (container) {
       container.innerHTML = isCurrentlyDark() ? sunIcon : moonIcon;
+      const button = document.getElementById('theme-btn');
+      const dark = isCurrentlyDark(); const lang = document.documentElement.lang;
+      const labels = lang === 'he' ? ['מעבר למצב כהה','מעבר למצב בהיר'] : lang === 'ru' ? ['Переключить на тёмную тему','Переключить на светлую тему'] : ['Switch to dark mode','Switch to light mode'];
+      if (button) { button.setAttribute('aria-label', labels[dark ? 1 : 0]); button.setAttribute('title', labels[dark ? 1 : 0]); }
+      container.setAttribute('aria-hidden','true');
     }
   }
 
@@ -402,18 +423,19 @@ body {
     if (willBeDark) {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
     } else {
       document.documentElement.classList.add('light-mode');
       document.documentElement.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
     }
     updateThemeIcon();
   }
 
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('theme')) {
+      var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) {
         updateThemeIcon();
       }
     });
@@ -422,7 +444,7 @@ body {
   window.addEventListener('DOMContentLoaded', function() {
     updateThemeIcon();
     var params = new URLSearchParams(window.location.search);
-    var urlLang = (params.get('lang') || '').toLowerCase();
+    var urlLang = (params.get('lang') || (location.pathname.match(/\/(en|he|ru)\/?$/)||[])[1] || '').toLowerCase();
     var savedLang = 'en';
     try { savedLang = localStorage.getItem('site_lang') || 'en'; } catch (e) {}
     var active = 'en';
@@ -430,9 +452,9 @@ body {
   });
 
   const siteI18n = {
-    en: { dir: 'ltr', sub: 'Practical Android apps and tools for everyday life', appSite: 'App Site', pp: 'Privacy Policy', tos: 'Terms of Service', contact: 'Contact' },
-    he: { dir: 'rtl', sub: 'אפליקציות וכלים שימושיים לאנדרואיד ליום-יום', appSite: 'אתר', pp: 'מדיניות פרטיות', tos: 'תנאי שימוש', contact: 'יצירת קשר' },
-    ru: { dir: 'ltr', sub: 'Практичные Android-приложения и инструменты на каждый день', appSite: 'Сайт', pp: 'Политика конфиденциальности', tos: 'Условия использования', contact: 'Связаться' }
+    en: { dir: 'ltr', sub: 'Practical Android apps and tools for everyday life', appSite: 'App Site', pp: 'Privacy Policy', tos: 'Terms of Service', contact: 'Contact', archive: 'Previous version', skip: 'Skip to main content', language: 'Language' },
+    he: { dir: 'rtl', sub: 'אפליקציות וכלים שימושיים לאנדרואיד ליום-יום', appSite: 'אתר', pp: 'מדיניות פרטיות', tos: 'תנאי שימוש', contact: 'יצירת קשר', archive: 'גרסה קודמת', skip: 'דילוג לתוכן הראשי', language: 'שפה' },
+    ru: { dir: 'ltr', sub: 'Практичные Android-приложения и инструменты на каждый день', appSite: 'Сайт', pp: 'Политика конфиденциальности', tos: 'Условия использования', contact: 'Связаться', archive: 'Предыдущая версия', skip: 'Перейти к основному содержимому', language: 'Язык' }
   };
 
   const appNamesI18n = {
@@ -470,14 +492,18 @@ body {
     if (ftos) ftos.textContent = t.tos;
     const fcon = document.getElementById('footer-contact');
     if (fcon) fcon.textContent = t.contact;
-    document.querySelectorAll('.btn-site').forEach(a => { a.textContent = t.appSite; });
+    const archive = document.getElementById('footer-archive'); if (archive) { archive.textContent=t.archive; archive.href='/archive/2026-12-30/?lang='+lang; }
+    document.querySelectorAll('.btn-site').forEach(a => { a.textContent = t.appSite; var slug=(a.getAttribute('href')||'').split('/')[1]; if (slug) a.href='/'+slug+'/'+lang; });
     document.querySelectorAll('.card h2').forEach(h2 => {
       if (!h2.dataset.enName) h2.dataset.enName = h2.textContent.trim();
       const base = h2.dataset.enName;
       h2.textContent = (lang !== 'en' && appNamesI18n[base] && appNamesI18n[base][lang]) ? appNamesI18n[base][lang] : base;
     });
+    document.querySelectorAll('.card').forEach(card => { const title=card.querySelector('h2'); if(title) card.querySelectorAll('.btn-site,.btn-store').forEach(a=>a.setAttribute('aria-label',title.textContent+' - '+a.textContent)); });
+    updateThemeIcon();
+    const skip = document.querySelector('.skip-link'); if(skip) skip.textContent=t.skip;
     const sel = document.getElementById('site-lang-select');
-    if (sel) sel.value = lang;
+    if (sel) {sel.value = lang; sel.setAttribute('aria-label',t.language);}
     const psLink = document.querySelector('a[href^="/photoseek"]');
     if (psLink) psLink.setAttribute('href', '/photoseek/' + lang);
     try { localStorage.setItem('site_lang', lang); } catch (e) {}
@@ -488,9 +514,11 @@ body {
   }
 </script>
 <style>
-  .site-lang-select { margin-top: 12px; padding: 7px 14px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.35); background: transparent; color: inherit; font: 600 0.9rem inherit; cursor: pointer; }
+  .site-lang-select { margin-top: 12px; padding: 7px 14px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.35); background: transparent; color: inherit; font-family: inherit; font-size: 0.9rem; font-weight: 600; min-height: 48px; cursor: pointer; }
   .site-lang-select option { color: #16201a; background: #ffffff; }
 </style>
+<link rel="stylesheet" href="/site-privacy.css">
+<script defer src="/site-privacy.js" data-measurement-id="G-650BH6MCPS"></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -501,7 +529,7 @@ body {
 
     <main id="main-content" class="container">
         <div class="card">
-            <img loading="lazy" src="/company-check/app-icon.svg" alt="Company &amp; NGO Check app icon" width="64" height="64" class="app-icon">
+            <img src="/company-check/app-icon.svg" alt="Company &amp; NGO Check app icon" width="64" height="64" class="app-icon">
             <h2>Company &amp; NGO Check</h2>
             <div class="btn-group">
                 <a rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.avih6.companycheck" class="btn btn-store" target="_blank" onclick="trackClick('Company Check', 'Store')">Google Play</a>
@@ -509,7 +537,7 @@ body {
             </div>
         </div>
         <div class="card">
-            <img loading="lazy" src="/icon-real-or-scam.png" alt="Real or Scam? app icon" width="64" height="64" class="app-icon">
+            <img src="/icon-real-or-scam.png" alt="Real or Scam? app icon" width="64" height="64" class="app-icon">
             <h2>Real or Scam?</h2>
             <div class="btn-group">
                 <a rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.avih6.realorscam" class="btn btn-store" target="_blank" onclick="trackClick('Real or Scam?', 'Store')">Google Play</a>
@@ -517,7 +545,7 @@ body {
             </div>
         </div>
         <div class="card">
-            <img loading="lazy" src="/icon-vehicle-check.png" alt="Vehicle Check Icon" width="64" height="64" class="app-icon">
+            <img src="/icon-vehicle-check.png" alt="Vehicle Check Icon" width="64" height="64" class="app-icon">
             <h2>Vehicle Check</h2>
             <div class="btn-group">
                 <a rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.avih6.vehiclecheck" class="btn btn-store" target="_blank" onclick="trackClick('Vehicle Check', 'Store')">Google Play</a>
@@ -638,7 +666,7 @@ body {
         </div>
     </main>
     <footer>
-        <div>&copy; <span id="copyright-year">2026</span> avih6 | <a id="footer-pp" href="/privacy-policy" style="color:inherit">Privacy Policy</a> | <a id="footer-tos" href="/terms-of-service" style="color:inherit">Terms of Service</a> | <a id="footer-contact" href="mailto:av6development@gmail.com" style="color:inherit">Contact</a></div>
+        <div>&copy; <span id="copyright-year">2026</span> avih6 | <a id="footer-pp" href="/privacy-policy" style="color:inherit">Privacy Policy</a> | <a id="footer-tos" href="/terms-of-service" style="color:inherit">Terms of Service</a> | <a id="footer-contact" href="mailto:av6development@gmail.com" style="color:inherit">Contact</a> | <a id="footer-archive" href="/archive/2026-12-30/" style="color:inherit">Previous version</a></div>
         <div>
             <select id="site-lang-select" class="site-lang-select" aria-label="Language" onchange="applySiteLang(this.value)">
                 <option value="en">English</option>
@@ -660,23 +688,7 @@ body {
           });
         }
       }
-      (function loadGA() {
-        var load = function() {
-          window.dataLayer = window.dataLayer || [];
-          window.gtag = function(){dataLayer.push(arguments);};
-          gtag('js', new Date());
-          gtag('config', 'G-650BH6MCPS');
-          var s = document.createElement('script');
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS';
-          s.async = true;
-          document.head.appendChild(s);
-        };
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(load, {timeout: 3000});
-        } else {
-          setTimeout(load, 2000);
-        }
-      })();
+
     </script>
 <script>
   (function() {

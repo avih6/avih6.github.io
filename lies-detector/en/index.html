@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>function gtag(){if(typeof window.avih6Track==="function")window.avih6Track.apply(null,arguments);}</script>
     <script>
   if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
     window.history.replaceState(null, '', window.location.pathname.slice(0, -1) + window.location.search + window.location.hash);
@@ -19,12 +20,9 @@
     <link rel="canonical" href="https://avih6.github.io/lies-detector">
     <link rel="icon" type="image/png" href="/icon-lies-detector.png">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
+
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);} 
-      gtag('js', new Date());
-      gtag('config', 'G-650BH6MCPS');
+
 
       function trackClick(buttonName) {
         gtag('event', 'click', {
@@ -283,7 +281,7 @@
   const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
   (function() {
-    var savedTheme = localStorage.getItem('theme');
+    var savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
     if (savedTheme === 'dark') {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
@@ -311,18 +309,19 @@
     if (willBeDark) {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
     } else {
       document.documentElement.classList.add('light-mode');
       document.documentElement.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
     }
     updateThemeIcon();
   }
 
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('theme')) {
+      var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) {
         updateThemeIcon();
       }
     });
@@ -394,10 +393,12 @@
   ]
 }
   </script>
+<link rel="stylesheet" href="/site-privacy.css">
+<script defer src="/site-privacy.js" data-measurement-id="G-650BH6MCPS"></script>
 </head>
 <body>
 
-    <img loading="lazy" src="/icon-lies-detector.png" alt="Lie Detector Icon" class="app-icon">
+    <img src="/icon-lies-detector.png" alt="Lie Detector Icon" class="app-icon" width="512" height="512">
 
     <h1>Lie Detector</h1>
     
@@ -444,6 +445,6 @@
     }, { passive: true });
   })();
 </script>
-<script data-avih6-lang-sync>(function(){var p=new URLSearchParams(location.search);var u=(p.get('lang')||'').toLowerCase();var s='en';try{s=localStorage.getItem('site_lang')||document.documentElement.lang||'en';}catch(e){}var a=(u==='he'||u==='en'||u==='ru')?u:((s==='he'||s==='en'||s==='ru')?s:'en');try{localStorage.setItem('site_lang',a);}catch(e){}var t='/lies-detector/'+a;if(location.pathname!==t||location.search){history.replaceState(null,'',t+location.hash);}})();</script>
+<script data-avih6-lang-sync>(function(){var p=new URLSearchParams(location.search);var u=(p.get('lang')||'').toLowerCase();var route=(location.pathname.match(/\/(en|he|ru)\/?$/)||[])[1];if(!u&&route)u=route;var s='en';try{s=localStorage.getItem('site_lang')||document.documentElement.lang||'en';}catch(e){}var a=(u==='he'||u==='en'||u==='ru')?u:((s==='he'||s==='en'||s==='ru')?s:'en');try{localStorage.setItem('site_lang',a);}catch(e){}var t='/lies-detector/'+a;if(location.pathname!==t||location.search){history.replaceState(null,'',t+location.hash);}})();</script>
 </body>
 </html>

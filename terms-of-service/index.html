@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script>function gtag(){if(typeof window.avih6Track==="function")window.avih6Track.apply(null,arguments);}</script>
   <meta name="robots" content="noindex, follow">
     <script>
       if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
@@ -14,13 +15,8 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="canonical" href="https://avih6.github.io/terms-of-service">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-650BH6MCPS');
-    </script>
+
+
     <style>
         html {
             scroll-behavior: smooth;
@@ -189,7 +185,7 @@
   const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
   (function() {
-    var savedTheme = localStorage.getItem('theme');
+    var savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
     if (savedTheme === 'dark') {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
@@ -217,18 +213,19 @@
     if (willBeDark) {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
     } else {
       document.documentElement.classList.add('light-mode');
       document.documentElement.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
     }
     updateThemeIcon();
   }
 
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('theme')) {
+      var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) {
         updateThemeIcon();
       }
     });
@@ -236,6 +233,8 @@
 
   window.addEventListener('DOMContentLoaded', updateThemeIcon);
 </script>
+<link rel="stylesheet" href="/site-privacy.css">
+<script defer src="/site-privacy.js" data-measurement-id="G-650BH6MCPS"></script>
 </head>
 <body>
     
@@ -256,17 +255,18 @@
             <li><a href="#third-party">Third-Party Services & Platform Links</a></li>
             <li><a href="#modifications">Modifications to the Service & Terms</a></li>
             <li><a href="#governing-law">Governing Law & Jurisdiction</a></li>
+            <li><a href="#historical-pages">Historical presentations</a></li>
             <li><a href="#contact">Contact Information</a></li>
         </ol>
     </div>
 
-    <p><strong>Last Updated:</strong> August 22, 2026</p>
+    <p><strong>Last Updated:</strong> December 30, 2026</p>
 
     <h2 id="acceptance">1. Acceptance of Terms</h2>
     <p>By accessing, browsing, or utilizing the <strong>avih6 Website</strong> (hosted at <a href="https://avih6.github.io">https://avih6.github.io</a>), the visitor agrees to be legally bound by these Terms of Service ("Terms"). If the visitor does not agree to these Terms, the visitor must refrain from using the website.</p>
 
     <h2 id="website-purpose">2. Website Purpose & Informational Content</h2>
-    <p>• <strong>Developer Showcase:</strong> This website serves exclusively as an informational platform presenting Android applications designed, developed, and maintained by avih6.</p>
+    <p>• <strong>App Catalog:</strong> This website serves exclusively as an informational platform presenting Android applications designed, developed, and maintained by avih6.</p>
     <p>• <strong>Informational Materials:</strong> All materials, project descriptions, screenshots, and graphic previews are provided for general informational and demonstration purposes.</p>
 
     <h2 id="external-terms">3. External Links & Application Terms</h2>
@@ -286,7 +286,7 @@
     <p>All right, title, and interest in and to this website (including software code, visual styles, text descriptions, logos, and website layouts) remain the exclusive property of avih6. The visitor is granted a limited, personal, non-exclusive, non-transferable, revocable license to view website content for personal, non-commercial purposes. Unauthorized scraping, automated harvesting, copying, or redistribution of website content without prior written permission is strictly prohibited.</p>
 
     <h2 id="third-party">7. Third-Party Services & Platform Links</h2>
-    <p>The website communicates with and integrates third-party services including GitHub Pages and Google Analytics. avih6 exercises no control over third-party infrastructure and assumes no liability for their availability, content, or policies.</p>
+    <p>The website is hosted on GitHub Pages. Optional Google Analytics runs only after explicit acceptance on applicable public pages, as described in the <a href="/privacy-policy/">website Privacy Policy</a>. avih6 exercises no control over third-party infrastructure and assumes no liability for their availability, content, or policies.</p>
 
     <h2 id="modifications">8. Modifications to the Service & Terms</h2>
     <p>avih6 reserves the right to modify, suspend, or discontinue the website or any portion thereof at any time without prior notice. These Terms may be revised periodically, with updates becoming effective upon publication on this page.</p>
@@ -294,10 +294,12 @@
     <h2 id="governing-law">9. Governing Law & Jurisdiction</h2>
     <p>These Terms shall be governed by and construed in accordance with the laws of the State of Israel. Any dispute arising under or in connection with these Terms shall be subject to the exclusive jurisdiction of the competent courts of Israel.</p>
 
-    <h2 id="contact">10. Contact Information</h2>
+    <h2 id="historical-pages">10. Historical presentations</h2>
+    <p>Historical website presentations are retained for comparison. They are not the current app listings or legal documents, and do not implement live account or invitation flows. Links to app stores, legal pages and public datasets may lead to current destinations.</p>
+    <h2 id="contact">11. Contact Information</h2>
     <p>For questions or inquiries regarding these Terms of Service, please contact:</p>
     <ul>
-        <li><strong>Developer:</strong> avih6</li>
+        <li><strong>Website:</strong> avih6</li>
         <li><strong>Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
     </ul>
 

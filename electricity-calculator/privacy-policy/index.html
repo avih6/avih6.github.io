@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script>function gtag(){if(typeof window.avih6Track==="function")window.avih6Track.apply(null,arguments);}</script>
   <meta name="robots" content="noindex, follow">
     <script>
       if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
@@ -13,13 +14,8 @@
     
     <link rel="icon" type="image/png" href="/icon-electricity-calculator.png">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-650BH6MCPS');
-    </script>
+
+
     <style>
         html {
             scroll-behavior: smooth;
@@ -188,7 +184,7 @@
   const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
   (function() {
-    var savedTheme = localStorage.getItem('theme');
+    var savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
     if (savedTheme === 'dark') {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
@@ -216,18 +212,19 @@
     if (willBeDark) {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
     } else {
       document.documentElement.classList.add('light-mode');
       document.documentElement.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
     }
     updateThemeIcon();
   }
 
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('theme')) {
+      var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) {
         updateThemeIcon();
       }
     });
@@ -235,6 +232,8 @@
 
   window.addEventListener('DOMContentLoaded', updateThemeIcon);
 </script>
+<link rel="stylesheet" href="/site-privacy.css">
+<script defer src="/site-privacy.js" data-measurement-id="G-650BH6MCPS"></script>
 </head>
 <body>
     
@@ -273,14 +272,15 @@
 
     <p><strong>Last Updated:</strong> August 22, 2026</p>
 
-    <h2 id="overview">1. Overview & Privacy-First Principle</h2>
+    <p data-site-scope-note="true">This public web page is separate from the Android app. Optional website analytics runs only after acceptance and can be rejected or changed from the Analytics preferences control. Browser and hosting data handling is described in the <a href="/privacy-policy/">website Privacy Policy</a>.</p>
+<h2 id="overview">1. Overview & Privacy-First Principle</h2>
     <p>The "Electricity Calculator" (מחשבון חשמל) application (the "App") is developed and maintained by avih6 as a free, ad-supported utility application. This SERVICE is provided at no cost and is intended for use "AS IS".</p>
     <p>The App operates on a strict <strong>privacy-first approach</strong>: it does not require user registration, does not create cloud user accounts, and does not transmit personal electricity meter readings, consumption figures, or calculated financial estimates to external servers.</p>
 
     <h2 id="utility-disclaimer">2. Important Legal & Utility Estimation Disclaimer</h2>
     <div class="warning-box">
         <p><strong>Independent Calculation Tool:</strong> Electricity Calculator is an independent utility tool developed solely by avih6.</p>
-        <p>• <strong>No Utility Affiliation:</strong> The App is <strong>NOT affiliated with, endorsed by, authorized by, or operated on behalf of the Israel Electric Corporation (<a href="https://www.iec.co.il/" target="_blank" rel="noopener">חברת החשמל לישראל בע"מ - חח"י</a>), the Electricity Authority (רשות החשמל), or any official energy supplier.</strong></p>
+        <p>• <strong>No Utility Affiliation:</strong> The App is <strong>NOT affiliated with, endorsed by, authorized by, or operated on behalf of the Israel Electric Corporation (<a href="https://www.iec.co.il/" target="_blank" rel="noopener noreferrer">חברת החשמל לישראל בע"מ - חח"י</a>), the Electricity Authority (רשות החשמל), or any official energy supplier.</strong></p>
         <p>• <strong>Informational Estimation Only:</strong> Calculated electricity costs, consumption estimates, and tariff breakdowns are provided for personal informational and organizational convenience only. They do NOT constitute an official billing invoice or legal financial demand.</p>
         <p>• <strong>Precedence of Official Invoices:</strong> Official periodic invoices issued directly by the licensed electricity supplier always take precedence over application calculations.</p>
     </div>
@@ -296,7 +296,7 @@
     </ul>
 
     <h3 id="tariff-updates">3.2 Public Tariff Updates</h3>
-    <p>Standard household and business electricity rates are queried periodically over secure HTTPS from public reference endpoints (<a href="https://www.iec.co.il/" target="_blank" rel="noopener">iec.co.il</a>). No user data, device identifiers, or meter readings are transmitted during tariff updates.</p>
+    <p>Standard household and business electricity rates are queried periodically over secure HTTPS from public reference endpoints (<a href="https://www.iec.co.il/" target="_blank" rel="noopener noreferrer">iec.co.il</a>). No user data, device identifiers, or meter readings are transmitted during tariff updates.</p>
 
     <h2 id="third-party-services">4. Third-Party Services & Technical Data Collection</h2>
 
@@ -317,13 +317,13 @@
     <h3 id="third-party-policies">4.3 Third-Party Privacy Policy References</h3>
     <p>For more information on how Google processes and protects technical and advertising data, review Google's official documentation:</p>
     <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy & Terms</a></li>
-        <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob Policies</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy & Terms</a></li>
+        <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">Google AdMob Policies</a></li>
     </ul>
 
     <h2 id="distribution-channel">5. Official Distribution Channel</h2>
     <p><strong>The only authorized and official distribution platform for Electricity Calculator is the Google Play Store:</strong></p>
-    <p><a href="https://play.google.com/store/apps/details?id=com.avih6.electricitycalculator" target="_blank" rel="noopener">Google Play Store - Electricity Calculator</a></p>
+    <p><a href="https://play.google.com/store/apps/details?id=com.avih6.electricitycalculator" target="_blank" rel="noopener noreferrer">Google Play Store - Electricity Calculator</a></p>
     <p>Any download or distribution through third-party websites, APK mirror portals, or unofficial app stores is unauthorized and unmaintained. avih6 assumes no responsibility for modified, corrupted, or potentially harmful APK files obtained outside the official Google Play Store.</p>
 
         <h2 id="user-rights">6. User Rights & Local Data Management</h2>

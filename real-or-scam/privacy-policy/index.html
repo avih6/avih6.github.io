@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script>function gtag(){if(typeof window.avih6Track==="function")window.avih6Track.apply(null,arguments);}</script>
   <meta name="robots" content="noindex, follow">
     <script>
       if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
@@ -14,13 +15,8 @@
     <link rel="icon" type="image/x-icon" href="/real-or-scam/favicon.ico">
     <link rel="icon" type="image/png" href="/icon-real-or-scam.png">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-650BH6MCPS');
-    </script>
+
+
     <style>
         html {
             scroll-behavior: smooth;
@@ -196,7 +192,7 @@
   const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
   (function() {
-    var savedTheme = localStorage.getItem('theme');
+    var savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
     if (savedTheme === 'dark') {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
@@ -224,18 +220,19 @@
     if (willBeDark) {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
     } else {
       document.documentElement.classList.add('light-mode');
       document.documentElement.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
     }
     updateThemeIcon();
   }
 
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('theme')) {
+      var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) {
         updateThemeIcon();
       }
     });
@@ -244,6 +241,8 @@
   window.addEventListener('DOMContentLoaded', updateThemeIcon);
 </script>
     <link rel="canonical" href="https://avih6.github.io/real-or-scam/privacy-policy">
+<link rel="stylesheet" href="/site-privacy.css">
+<script defer src="/site-privacy.js" data-measurement-id="G-650BH6MCPS"></script>
 </head>
 <body>
     
@@ -271,7 +270,8 @@
 
     <p><strong>Last Updated:</strong> November 28, 2026</p>
 
-    <h2 id="overview">1. Overview & Privacy-First Principle</h2>
+    <p data-site-scope-note="true">This public web page is separate from the Android app. Optional website analytics runs only after acceptance and can be rejected or changed from the Analytics preferences control. Browser and hosting data handling is described in the <a href="/privacy-policy/">website Privacy Policy</a>.</p>
+<h2 id="overview">1. Overview & Privacy-First Principle</h2>
     <p>Real or Scam? (the "App") is an avih6 fraud-awareness and advisory screening utility, available at no cost. No app account or cloud scan-history profile is required.</p>
     <p>Message screening runs on the device. Separately, advertisements, technical diagnostics, public configuration updates and public calendar lookups use network services described below. Those services can process installation identifiers and connection metadata; local message analysis does not mean that every feature is offline or that no technical data is collected.</p>
 
@@ -308,13 +308,13 @@
     <h2 id="third-party-services">5. Third-Party Services & Technical Identifiers</h2>
     <p>The following app services operate separately from local message screening:</p>
     <ul>
-        <li><strong>Google Mobile Ads (AdMob):</strong> Displays a banner on the main screen. Ad requests are marked for nonpersonalized treatment. The SDK can still process advertising or installation identifiers, IP addresses, device and app information, diagnostics and ad-interaction data. Nonpersonalized advertising does not mean that no data is processed. See <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google advertising information</a>.</li>
+        <li><strong>Google Mobile Ads (AdMob):</strong> Displays a banner on the main screen. Ad requests are marked for nonpersonalized treatment. The SDK can still process advertising or installation identifiers, IP addresses, device and app information, diagnostics and ad-interaction data. Nonpersonalized advertising does not mean that no data is processed. See <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google advertising information</a>.</li>
         <li><strong>Firebase Remote Config:</strong> Retrieves public domain rules, organization contact details and schedules, legal links and feature settings. Firebase can process installation identifiers and technical app, device and connection information. Scan contents and favorite selections are not added to these requests.</li>
-        <li><strong>Firebase Crashlytics and Performance Monitoring:</strong> Provide crash and performance diagnostics, such as stack traces, app and OS versions, device characteristics, installation identifiers and network-request measurements. The App does not add scan text or favorite selections as custom diagnostic fields. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy information</a>.</li>
-        <li><strong>Hebcal:</strong> Public holiday and holiday-eve dates for Israel are fetched over HTTPS for the current and following calendar year. Requests contain public date-range and calendar options. Hebcal can receive the requesting IP address and ordinary request headers. See the <a href="https://www.hebcal.com/home/privacy-policy" target="_blank" rel="noopener">Hebcal Privacy Policy</a>.</li>
-        <li><strong>Wikidata:</strong> A public query retrieves Israeli election dates for calendar warnings. It does not include scan contents, favorite contacts, GPS coordinates or a user account identifier. Wikimedia can receive the IP address, query and request headers. See the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener">Wikimedia Privacy Policy</a>.</li>
+        <li><strong>Firebase Crashlytics and Performance Monitoring:</strong> Provide crash and performance diagnostics, such as stack traces, app and OS versions, device characteristics, installation identifiers and network-request measurements. The App does not add scan text or favorite selections as custom diagnostic fields. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase privacy information</a>.</li>
+        <li><strong>Hebcal:</strong> Public holiday and holiday-eve dates for Israel are fetched over HTTPS for the current and following calendar year. Requests contain public date-range and calendar options. Hebcal can receive the requesting IP address and ordinary request headers. See the <a href="https://www.hebcal.com/home/privacy-policy" target="_blank" rel="noopener noreferrer">Hebcal Privacy Policy</a>.</li>
+        <li><strong>Wikidata:</strong> A public query retrieves Israeli election dates for calendar warnings. It does not include scan contents, favorite contacts, GPS coordinates or a user account identifier. Wikimedia can receive the IP address, query and request headers. See the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener noreferrer">Wikimedia Privacy Policy</a>.</li>
     </ul>
-    <p><strong>App and Website Analytics:</strong> The Android App does not integrate Google Analytics for Firebase. This website, including its legal pages, uses Google Analytics 4 for website statistics and is hosted on GitHub Pages. Website visits can involve cookies or similar identifiers and browser, device, page-view and connection information processed by those providers. Website analytics are separate from local app scans. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's Privacy Statement</a>.</p>
+    <p><strong>App and Website Analytics:</strong> The Android App does not integrate Google Analytics for Firebase. This website, including its legal pages, uses Google Analytics 4 for website statistics and is hosted on GitHub Pages. Website visits can involve cookies or similar identifiers and browser, device, page-view and connection information processed by those providers. Website analytics are separate from local app scans. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's Privacy Statement</a>.</p>
     <p>Third-party processing, storage locations and retention are governed by the relevant provider's terms, settings and privacy information. Clearing local App data does not delete provider-held records.</p>
 
 
@@ -328,7 +328,7 @@
 
     <h2 id="distribution-channel">7. Official Distribution Channel</h2>
     <p><strong>The only authorized and official distribution platform for Real or Scam? is the Google Play Store:</strong></p>
-    <p><a href="https://play.google.com/store/apps/details?id=com.avih6.realorscam" target="_blank" rel="noopener">Google Play Store - Real or Scam?</a></p>
+    <p><a href="https://play.google.com/store/apps/details?id=com.avih6.realorscam" target="_blank" rel="noopener noreferrer">Google Play Store - Real or Scam?</a></p>
     <p>Any download or distribution through third-party websites, APK mirror portals, or unofficial app repositories is unauthorized. avih6 assumes no responsibility for modified, corrupted, or potentially harmful APK files obtained outside the official Google Play Store.</p>
 
     <h2 id="user-rights">8. User Rights & Local Data Management</h2>

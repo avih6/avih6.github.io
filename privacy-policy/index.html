@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script>function gtag(){if(typeof window.avih6Track==="function")window.avih6Track.apply(null,arguments);}</script>
   <meta name="robots" content="noindex, follow">
     <script>
       if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
@@ -14,13 +15,8 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="canonical" href="https://avih6.github.io/privacy-policy">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-650BH6MCPS');
-    </script>
+
+
     <style>
         html {
             scroll-behavior: smooth;
@@ -189,7 +185,7 @@
   const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
   (function() {
-    var savedTheme = localStorage.getItem('theme');
+    var savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
     if (savedTheme === 'dark') {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
@@ -217,18 +213,19 @@
     if (willBeDark) {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
     } else {
       document.documentElement.classList.add('light-mode');
       document.documentElement.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
     }
     updateThemeIcon();
   }
 
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('theme')) {
+      var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) {
         updateThemeIcon();
       }
     });
@@ -236,6 +233,8 @@
 
   window.addEventListener('DOMContentLoaded', updateThemeIcon);
 </script>
+<link rel="stylesheet" href="/site-privacy.css">
+<script defer src="/site-privacy.js" data-measurement-id="G-650BH6MCPS"></script>
 </head>
 <body>
     
@@ -256,7 +255,7 @@
             </li>
             <li><a href="#third-party-analytics">Third-Party Telemetry & Web Analytics</a>
                 <ul>
-                    <li><a href="#google-analytics">Google Analytics (GA4) & Anonymized Metrics</a></li>
+                    <li><a href="#google-analytics">Google Analytics (GA4) and Optional Measurement</a></li>
                     <li><a href="#third-party-policies">Third-Party Privacy Policy References</a></li>
                 </ul>
             </li>
@@ -266,70 +265,73 @@
             <li><a href="#childrens-privacy">Children’s Privacy</a></li>
             <li><a href="#international-regulations">International Privacy Regulations & Scope</a></li>
             <li><a href="#policy-changes">Policy Changes & Transfer of Ownership</a></li>
+            <li><a href="#website-scope">Website and app scope</a></li>
             <li><a href="#contact">Contact Information</a></li>
         </ol>
     </div>
 
-    <p><strong>Last Updated:</strong> August 22, 2026</p>
+    <p><strong>Last Updated:</strong> December 30, 2026</p>
 
     <h2 id="overview">1. Overview & Privacy-First Principle</h2>
     <p>This Privacy Policy informs visitors regarding the privacy principles and data practices of the <strong>avih6 Website</strong> (hosted at <a href="https://avih6.github.io">https://avih6.github.io</a>), developed and maintained by avih6 as a free informational platform to showcase mobile applications. This SERVICE is provided at no cost and is intended for use "AS IS".</p>
-    <p>The website operates on a strict <strong>privacy-first approach</strong>: it does not require user account registration, does not maintain user tracking databases, and does not collect personally identifiable information (PII) such as personal names, email addresses, phone numbers, or private user credentials.</p>
+    <p>The website operates on a strict <strong>privacy-first approach</strong>: it does not require registration or provide an account database. The website may process technical information through hosting and optional website analytics as described below. Information sent voluntarily by email is processed to respond to the inquiry.</p>
 
     <h2 id="website-operations">2. Website Operations & Local Data Handling</h2>
     
     <h3 id="browser-rendering">2.1 Client-Side Browser Execution</h3>
-    <p>The website consists of static client-side web technologies (HTML5, CSS3, and modern JavaScript) executed entirely in the visitor's local web browser. No server-side forms or data harvesting scripts are deployed on this website.</p>
+    <p>The website consists of static client-side web technologies (HTML5, CSS3, and modern JavaScript) executed entirely in the visitor's local web browser. No website-hosted registration, upload or payment form is provided. Public invitation pages pass the invitation to the relevant app and do not initialize website analytics.</p>
 
     <h3 id="local-preferences">2.2 Local Storage & Theme Preferences</h3>
-    <p>The visitor's display preference (dark mode or light mode) is stored strictly locally in the web browser's <code>localStorage</code>. This data remains on the physical device and is never transmitted to external servers.</p>
+    <p>Display, language and optional analytics choices may be stored in the browser to remember preferences. These preferences are not sent as personal identifiers. If analytics is rejected or no choice has been given, the website does not initialize its analytics tag.</p>
 
     <h2 id="third-party-analytics">3. Third-Party Telemetry & Web Analytics</h2>
 
-    <h3 id="google-analytics">3.1 Google Analytics (GA4) & Anonymized Metrics</h3>
-    <p>To monitor website availability and evaluate aggregated usage trends, the website integrates Google Analytics (GA4):</p>
+    <h3 id="google-analytics">3.1 Google Analytics (GA4) and Optional Measurement</h3>
+    <p>To assess use of public pages, Google Analytics 4 (GA4) may run only when optional website analytics is explicitly accepted. Rejection does not affect access to content. The analytics choice can be changed using the Analytics preferences control on applicable pages.</p>
     <ul>
-        <li><strong>Aggregated Statistics:</strong> Google Analytics processes pseudonymous technical indicators (such as page views, visitor country/city region, referring URLs, and browser types) to maintain and optimize website performance.</li>
-        <li><strong>No Personal Linkage:</strong> Analytics telemetry is pseudonymous and is not linked to personal user identities. Google automatically anonymizes log data by removing portions of IP addresses after 9 months and cookie data after 18 months.</li>
+        <li><strong>Data and purposes:</strong> Google Analytics may process browser and device information, approximate region, page views and interactions, and cookies or pseudonymous browser identifiers for audience measurement. Invitation links, private pages and potentially sensitive query parameters are excluded from website analytics.</li>
+        <li><strong>Third-party processing and retention:</strong> Google processes technical information under its own terms. Analytics retention depends on the applicable property settings and provider practices; no particular retention period is guaranteed here. The website does not request names, credentials or private documents through its analytics tag.</li>
     </ul>
 
     <h3 id="third-party-policies">3.2 Third-Party Privacy Policy References</h3>
     <p>For more information on the data processing practices of Google platform services, review the official policy:</p>
     <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy & Terms</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy & Terms</a></li>
     </ul>
 
     <h2 id="external-applications">4. Official Hosting & External Application Links</h2>
-    <p>The website is hosted on secure, distributed infrastructure provided by GitHub Pages (<a href="https://avih6.github.io">https://avih6.github.io</a>) and provides links to official Google Play Store listings.</p>
-    <p><strong>Dedicated Mobile Application Policies:</strong> Every mobile application featured on this website maintains its own dedicated, specialized Privacy Policy tailored to its specific hardware permissions, local database architecture, and integrated SDKs. Visitors are encouraged to review the respective policy on each application's dedicated sub-page.</p>
+    <p>The website is hosted on distributed infrastructure provided by GitHub Pages (<a href="https://avih6.github.io">https://avih6.github.io</a>) and provides links to Google Play listings. GitHub may process connection information and traffic data under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>. Some public pages use Google Fonts, which may involve connection and browser information. Visiting external links is subject to the destination policies.</p>
+    <p><strong>Dedicated Mobile Application Policies:</strong> Dedicated app policies are linked from the corresponding presentation pages. Website analytics choices apply to website pages; the app policies describe the Android apps separately.</p>
 
     <h2 id="user-rights">5. User Rights & Local Data Management</h2>
-    <p>Because the website operates without user accounts and stores no personal data on external servers, data control is managed directly on the local browser:</p>
+    <p>Because the website does not maintain a website account system, some data controls are exercised through the browser and the relevant provider:</p>
     <ul>
-        <li><strong>Local Data Removal:</strong> Clearing browser cache, cookies, and local site data via web browser settings immediately erases stored theme preferences.</li>
-        <li><strong>No Server-Side Records:</strong> The website does not collect, transmit, or maintain any personal data or usage logs on external servers; therefore, no server-side records exist to access, modify, or delete.</li>
+        <li><strong>Local Data Removal:</strong> Clearing browser site data removes locally stored preferences and cookies. Rejecting analytics stops the website tag from collecting further events on applicable pages. Previously processed provider data is not erased solely by clearing browser storage.</li>
+        <li><strong>Provider and support records:</strong> Hosting, optional analytics and email correspondence may involve records retained by the relevant service. Privacy, access, correction or deletion inquiries may be sent to the contact address below. The response may require identifying the relevant data and service.</li>
         <li><strong>Privacy Inquiries:</strong> Visitors may direct any privacy inquiries or questions regarding website applications to <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</li>
     </ul>
 
     <h2 id="data-security">6. Data Security</h2>
-    <p>Security of user information is prioritized, and commercially reasonable technical and organizational safeguards are employed. However, no method of electronic storage or internet transmission is 100% immune to vulnerabilities, and absolute security cannot be guaranteed. The website is served exclusively over encrypted HTTPS connections via GitHub Pages infrastructure.</p>
+    <p>The public website is served over HTTPS through GitHub Pages. Optional analytics is restricted as described in this policy. No method of storage or internet transmission guarantees absolute security.</p>
 
     <h2 id="childrens-privacy">7. Children’s Privacy</h2>
-    <p>The Service is designed for a general audience. There is no intentional collection or solicitation of personal information from children under the age of 13. If it is discovered that a child under 13 has provided personal data without parental consent, please send a notification immediately to the contact email so that the information can be promptly removed.</p>
+    <p>The Service is designed for a general audience. There is no intentional collection or solicitation of personal information from children under the age of 13. If a child has sent personal information by email without appropriate permission, contact the address below to request review and appropriate removal.</p>
 
     <h2 id="international-regulations">8. International Privacy Regulations & Scope</h2>
     <ul>
-        <li><strong>European & UK GDPR Compliance:</strong> The website respects the rights of visitors located in the European Economic Area (EEA), the UK, and Switzerland under the General Data Protection Regulation (GDPR) through strict data minimization and zero persistent personal data tracking.</li>
-        <li><strong>California Consumer Privacy Act (CCPA):</strong> The website does not sell or share personal consumer information. Visitors retain full rights to query data handling policies under applicable US state privacy frameworks.</li>
+        <li><strong>European & UK GDPR Compliance:</strong> Visitors may have data protection rights under applicable EEA, UK, Swiss and other privacy frameworks. The scope of rights depends on the applicable law and data processing.</li>
+        <li><strong>California Consumer Privacy Act (CCPA):</strong> Applicable US state privacy rights may be exercised through the contact channel. Website analytics is optional and is not initialized on invitation routes.</li>
     </ul>
 
     <h2 id="policy-changes">9. Policy Changes & Transfer of Ownership</h2>
-    <p>This Privacy Policy may be updated periodically by posting the revised version on this page with an updated "Last Updated" date. In the event of a merger, acquisition, or transfer of the application or its service, stored data will remain subject to the provisions of this Privacy Policy.</p>
+    <p>This Privacy Policy may be updated periodically by posting the revised version on this page with an updated "Last Updated" date. Changes to processing or hosting should be reflected in this policy.</p>
 
-    <h2 id="contact">10. Contact Information</h2>
+    <h2 id="website-scope">10. Website and app scope</h2>
+    <p>The website does not sell subscriptions, accept payment or provide a user-upload service. App functionality and data processing are governed by each app policy. Historical website presentations are read-only and do not implement website analytics.</p>
+    <h2 id="contact">11. Contact Information</h2>
     <p>For any questions, suggestions, or requests regarding this Privacy Policy, please contact:</p>
     <ul>
-        <li><strong>Developer:</strong> avih6</li>
+        <li><strong>Website:</strong> avih6</li>
         <li><strong>Support Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
     </ul>
 

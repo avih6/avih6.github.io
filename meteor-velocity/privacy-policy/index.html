@@ -12,14 +12,14 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Meteor Velocity: dodge meteors, battle enemy drones, and chase your best score. An Android arcade game by avih6.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy — Meteor Velocity</title>
+    <title>Privacy Policy - Meteor Velocity</title>
 
     
     
     
     
     <link rel="canonical" href="https://avih6.github.io/meteor-velocity/privacy-policy">
-    <link rel="icon" type="image/png" href="/meteor-velocity/icon.webp">
+    <link rel="icon" type="image/webp" href="/meteor-velocity/icon.webp">
 
     
 
@@ -269,7 +269,7 @@
   const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
   (function() {
-    var savedTheme = localStorage.getItem('theme');
+    var savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
     if (savedTheme === 'dark') {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
@@ -303,18 +303,19 @@
     if (willBeDark) {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
     } else {
       document.documentElement.classList.add('light-mode');
       document.documentElement.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
     }
     updateThemeIcon();
   }
 
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('theme')) {
+      var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) {
         updateThemeIcon();
       }
     });
@@ -333,4 +334,4 @@
 .legal-copy {max-width:780px;margin:auto;line-height:1.8}.legal-copy h2{margin-top:35px;font-size:1.5rem}.legal-copy a{color:var(--primary)}
 @media(max-width:480px){.site-links{flex-wrap:wrap;justify-content:flex-end}.site-brand{min-width:0}.orbit{height:350px}.footer-links{flex-wrap:wrap}}
 </style></head>
-<body><header class="site-wrap site-nav"><a class="site-brand" href="/meteor-velocity"><img src="/meteor-velocity/icon.webp" alt=""><span>Meteor Velocity</span></a><nav class="site-links" aria-label="Main navigation"><a href="/meteor-velocity/#features">Features</a><a href="/meteor-velocity/privacy-policy">Privacy</a><a href="/meteor-velocity/terms-of-service">Terms</a></nav></header><main class="site-wrap section legal-copy"><h1>Privacy Policy</h1><p>Last updated: 6 November 2026</p><p>This policy describes the current Android version of Meteor Velocity by avih6.</p><h2>Game data</h2><p>The app stores your high score and music and vibration preferences on your device. The current app does not require an account and does not include advertising, analytics, or crash-reporting SDKs. It does not request access to your location, contacts, camera, or microphone.</p><h2>Backup and deletion</h2><p>Android backup and device transfer are enabled, so game data may be included in backup or transfer according to your device and Google account settings. Clear the app’s storage or uninstall it to remove local data. Manage backups separately in your device or account settings.</p><h2>Sharing and contact</h2><p>Sharing a score opens the Android share interface. The app you choose receives the score text. If you email the developer, your email address and message are used to respond to your request. Avoid including sensitive information.</p><h2>This website and external services</h2><p>This page is hosted on GitHub Pages. The hosting provider may process connection information such as IP addresses and request logs. This page does not load Google Analytics. The theme choice is stored in your browser. External applications and services apply their own privacy policies.</p><h2>Changes and questions</h2><p>This policy may be updated as the game changes. Questions: <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p></main><footer class="site-footer"><div class="site-wrap footer-inner"><span>Meteor Velocity · avih6</span><nav class="footer-links" aria-label="Footer"><a href="/meteor-velocity/privacy-policy">Privacy Policy</a><a href="/meteor-velocity/terms-of-service">Terms of Service</a><a href="mailto:av6development@gmail.com">Contact</a><a href="/">avih6 home</a></nav></div></footer><button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Switch theme"><span id="theme-icon-container"></span></button></body></html>
+<body><header class="site-wrap site-nav"><a class="site-brand" href="/meteor-velocity"><img src="/meteor-velocity/icon.webp" alt=""><span>Meteor Velocity</span></a><nav class="site-links" aria-label="Main navigation"><a href="/meteor-velocity/#features">Features</a><a href="/meteor-velocity/privacy-policy">Privacy Policy</a><a href="/meteor-velocity/terms-of-service">Terms of Service</a></nav></header><main class="site-wrap section legal-copy"><h1>Privacy Policy</h1><p>Last updated: 6 November 2026</p><p>This policy describes the current Android version of Meteor Velocity by avih6.</p><h2>Game data</h2><p>The app stores your high score and music and vibration preferences on your device. The current app does not require an account and does not include advertising, analytics, or crash-reporting SDKs. It does not request access to your location, contacts, camera, or microphone.</p><h2>Backup and deletion</h2><p>Android backup and device transfer are enabled, so game data may be included in backup or transfer according to your device and Google account settings. Clear the app’s storage or uninstall it to remove local data. Manage backups separately in your device or account settings.</p><h2>Sharing and contact</h2><p>Sharing a score opens the Android share interface. The app you choose receives the score text. If you email the developer, your email address and message are used to respond to your request. Avoid including sensitive information.</p><h2>This website and external services</h2><p>This page is hosted on GitHub Pages. The hosting provider may process connection information such as IP addresses and request logs. This page does not load Google Analytics. The theme choice is stored in your browser. External applications and services apply their own privacy policies.</p><h2>Changes and questions</h2><p>This policy may be updated as the game changes. Questions: <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p></main><footer class="site-footer"><div class="site-wrap footer-inner"><span>Meteor Velocity · avih6</span><nav class="footer-links" aria-label="Footer"><a href="/meteor-velocity/privacy-policy">Privacy Policy</a><a href="/meteor-velocity/terms-of-service">Terms of Service</a><a href="mailto:av6development@gmail.com">Contact</a><a href="/">avih6 home</a></nav></div></footer><button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Switch theme"><span id="theme-icon-container"></span></button></body></html>

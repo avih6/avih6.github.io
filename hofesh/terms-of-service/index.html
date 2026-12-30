@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script>function gtag(){if(typeof window.avih6Track==="function")window.avih6Track.apply(null,arguments);}</script>
   <meta name="robots" content="noindex, follow">
     <script>
       if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
@@ -13,13 +14,8 @@
     
     <link rel="icon" type="image/png" href="/icon-hofesh.png">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-650BH6MCPS"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-650BH6MCPS');
-    </script>
+
+
     <style>
         html {
             scroll-behavior: smooth;
@@ -188,7 +184,7 @@
   const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
   (function() {
-    var savedTheme = localStorage.getItem('theme');
+    var savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
     if (savedTheme === 'dark') {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
@@ -216,18 +212,19 @@
     if (willBeDark) {
       document.documentElement.classList.add('dark-mode');
       document.documentElement.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
     } else {
       document.documentElement.classList.add('light-mode');
       document.documentElement.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
     }
     updateThemeIcon();
   }
 
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('theme')) {
+      var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) {
         updateThemeIcon();
       }
     });
@@ -235,6 +232,8 @@
 
   window.addEventListener('DOMContentLoaded', updateThemeIcon);
 </script>
+<link rel="stylesheet" href="/site-privacy.css">
+<script defer src="/site-privacy.js" data-measurement-id="G-650BH6MCPS"></script>
 </head>
 <body>
     
@@ -291,7 +290,7 @@
     <p>All right, title, and interest in and to the App (including underlying code, algorithms, visual design, user interfaces, branding, and assets) remain the exclusive property of avih6. The user is granted a limited, personal, non-exclusive, non-transferable, revocable license to use the App for personal, non-commercial purposes. Reverse engineering, decompiling, extracting source code, copying, or distributing modified versions of the App is strictly prohibited.</p>
 
     <h2 id="third-party">7. Third-Party Services & External APIs (Hebcal)</h2>
-    <p>The App integrates third-party developer libraries (such as Google Play Services and Firebase) and connects to the public <a href="https://www.hebcal.com/" target="_blank" rel="noopener">Hebcal</a> API for Jewish calendar data. avih6 exercises no control over external platforms and assumes no liability for their availability, content, or policies.</p>
+    <p>The App integrates third-party developer libraries (such as Google Play Services and Firebase) and connects to the public <a href="https://www.hebcal.com/" target="_blank" rel="noopener noreferrer">Hebcal</a> API for Jewish calendar data. avih6 exercises no control over external platforms and assumes no liability for their availability, content, or policies.</p>
 
     <h2 id="modifications">8. Modifications to the Service & Terms</h2>
     <p>avih6 reserves the right to modify, suspend, or discontinue the App or any portion thereof at any time without prior notice. These Terms may be revised periodically, with updates becoming effective upon publication on this page.</p>
