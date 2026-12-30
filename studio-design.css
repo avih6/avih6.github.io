@@ -704,3 +704,26 @@ html[data-theme=dark] .studio-demo-page .editorial-holiday {
   --holiday-outline:#57788f;--holiday-shadow:#253e56;--holiday-ring:#a7d7e9;
   --holiday-date:#9cbccf;--holiday-gold:#ffd16b;--holiday-amber:#e5a741;--holiday-gold-ink:#604514;
 }
+
+
+/* One-time, product-specific entrance motion. Exact public product-page scope; the catalog, legal pages and private pages are excluded. */
+@keyframes studio-hero-art-in {from {opacity:.78;transform:translateY(9px)}}
+@keyframes studio-hero-detail-in {from {opacity:.48}}
+@keyframes studio-hero-mark-in {from {opacity:.55;transform:scale(.92)}}
+@keyframes studio-hero-light-in {from {opacity:.25}}
+@media (prefers-reduced-motion:no-preference) {
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.studio-function-demo:not(.demo-shopping),.static-editorial-art){animation:studio-hero-art-in 360ms cubic-bezier(.22,.78,.25,1) backwards}
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.demo-company,.demo-vehicle) .demo-row-mark,
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-shopping .demo-mark,
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-photo .demo-swatch {animation:studio-hero-mark-in 300ms ease-out 85ms backwards}
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-scam .demo-insights,
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.demo-permit,.demo-driver,.demo-ip) .demo-result-neutral,
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.demo-calc,.demo-electric) .demo-calc-result,
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-service .demo-meter>span,
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-photo .demo-photo-grid>span,
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-city .demo-map circle:last-child,
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .editorial-qr .editorial-qr-text,
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.editorial-radio,.editorial-lie) svg>g {animation:studio-hero-detail-in 310ms ease-out 90ms backwards}
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .editorial-holiday svg circle[fill="url(#holiday-sun)"],
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .editorial-flash svg path[fill="url(#f-beam)"] {animation:studio-hero-light-in 340ms ease-out 90ms backwards}
+}

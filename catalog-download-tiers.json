@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "source": "Public official Google Play listing header Downloads badge, English locale Israel and mobile Android UA",
-  "scope": "16 published catalogue links plus WhichCity unpublished",
-  "count": 17,
+  "scope": "16 published catalogue links plus WhichCity and GalleryReview unpublished",
+  "count": 18,
   "verified_count": 16,
   "note": "Rounded public thresholds, not exact installs or private Console values. Unknown/unpublished last; ties stable using prior catalogue order.",
   "results": [
@@ -272,6 +272,17 @@
       "html_sha256": "535208c1466e8b937a489314513e236e5af0440046b400eb28d2cef1639f30ec",
       "observed_at_utc": "2026-12-30T19:21:45.122827+00:00",
       "original_order": 16
+    },
+    {
+      "slug": "gallery-review",
+      "package": "com.avih6.galleryreview",
+      "source_url": null,
+      "catalog_name": "GalleryReview",
+      "status": "unpublished",
+      "badge": null,
+      "tier_lower_bound": null,
+      "observed_at_utc": "2026-12-30T22:28:36+00:00",
+      "original_order": 17
     }
   ],
   "download_sort_order": [
@@ -291,6 +302,7 @@
     "flashlight",
     "real-or-scam",
     "company-check",
-    "which-city"
+    "which-city",
+    "gallery-review"
   ]
 }
