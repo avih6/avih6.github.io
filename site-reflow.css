@@ -1,0 +1,10 @@
+@media (max-width: 680px) {
+  body, main, section, p, li, a, code, th, td { overflow-wrap: anywhere; word-break: normal; }
+  code, pre { white-space: pre-wrap; }
+  table { table-layout: fixed; width: 100%; }
+  th, td { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  body, .theme-fab { transition: none !important; }
+}

@@ -6,10 +6,11 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   icon.innerHTML = theme === "dark" ? sunIcon : moonIcon;
 }
-applyTheme(localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+let savedTheme = null; try { savedTheme = localStorage.getItem("theme"); } catch (_) {}
+applyTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 button.addEventListener("click", () => {
   const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", theme);
+  try { localStorage.setItem("theme", theme); } catch (_) {}
   applyTheme(theme);
 });
 document.getElementById("year").textContent = new Date().getFullYear();

@@ -129,7 +129,7 @@
             border: 1px solid var(--toc-border);
             transition: background-color 0.3s, border 0.3s;
         }
-        .toc h3 { margin-top: 0; color: var(--primary); font-size: 1.2em; }
+        .toc h2 { border:0; padding:0; margin-top: 0; color: var(--primary); font-size: 1.2em; }
         .toc a { color: var(--toc-link); font-weight: 500; }
         .toc a:hover, a.is-pen-hover { color: var(--primary); }
         .toc ol { margin-bottom: 0; }
@@ -234,8 +234,8 @@
 </script>
 <link rel="stylesheet" href="/site-privacy.css">
 <script defer src="/site-privacy.js"></script>
-</head>
-<body>
+<link rel="stylesheet" href="/site-reflow.css"><link rel="stylesheet" href="/site-legacy-theme.css"><script defer src="/site-legacy-theme.js"></script></head>
+<body><main aria-label="Document">
     
     <a href="/qr-generator" class="back">← Back to App Site</a>
     
@@ -243,7 +243,7 @@
     <p class="subtitle">QR Generator & Scanner</p>
 
     <div class="toc">
-        <h3>Table of Contents</h3>
+        <h2>Table of Contents</h2>
         <ol>
             <li><a href="#acceptance">Acceptance of Terms</a></li>
             <li><a href="#nature-of-service">Nature of Service & Feature Overview</a></li>
@@ -330,5 +330,5 @@
     }, { passive: true });
   })();
 </script>
-</body>
+</main></body>
 </html>

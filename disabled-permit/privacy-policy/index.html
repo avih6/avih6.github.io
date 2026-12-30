@@ -129,7 +129,7 @@
             border: 1px solid var(--toc-border);
             transition: background-color 0.3s, border 0.3s;
         }
-        .toc h3 { margin-top: 0; color: var(--primary); font-size: 1.2em; }
+        .toc h2 { border:0; padding:0; margin-top: 0; color: var(--primary); font-size: 1.2em; }
         .toc a { color: var(--toc-link); font-weight: 500; }
         .toc a:hover, a.is-pen-hover { color: var(--primary); }
         .toc ol { margin-bottom: 0; }
@@ -178,7 +178,10 @@
             width: 22px;
             height: 22px;
         }
-    </style>
+    
+    main p a, main li a { text-decoration: underline; text-underline-offset: .15em; }
+    main .warning-box a { color: inherit; text-decoration: underline; }
+</style>
     <script>
   const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
   const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
@@ -234,8 +237,8 @@
 </script>
 <link rel="stylesheet" href="/site-privacy.css">
 <script defer src="/site-privacy.js"></script>
-</head>
-<body>
+<link rel="stylesheet" href="/site-reflow.css"><link rel="stylesheet" href="/site-legacy-theme.css"><script defer src="/site-legacy-theme.js"></script></head>
+<body><main aria-label="Document">
     
     <a href="/disabled-permit" class="back">← Back to App Site</a>
     
@@ -243,7 +246,7 @@
     <p class="subtitle">Disabled Permit Check (בדיקת תו נכה)</p>
 
     <div class="toc">
-        <h3>Table of Contents</h3>
+        <h2>Table of Contents</h2>
         <ol>
             <li><a href="#overview">Overview & Privacy-First Principle</a></li>
             <li><a href="#government-disclaimer">Important Government & Data Source Disclaimer</a></li>
@@ -389,5 +392,5 @@
     }, { passive: true });
   })();
 </script>
-</body>
+</main></body>
 </html>

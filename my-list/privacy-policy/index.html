@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" href="/brand-20261230/my-list-icon.png">
 
 
-    <style>
+    <script src="/site-theme-init.js"></script><style>
         :root { --background: #ffffff; --text: #202124; --primary: #1a73e8; --subtitle: #5f6368; --border: #ebebeb; --toc-bg: #f8f9fa; --toc-border: #eeeeee; --toc-link: #5f6368; }
         [data-theme="dark"] { --background: #121212; --text: #e8eaed; --primary: #8ab4f8; --subtitle: #9aa0a6; --border: #3c4043; --toc-bg: #1e1e1e; --toc-border: #3c4043; --toc-link: #bdc1c6; }
         html { scroll-behavior: smooth; }
@@ -36,17 +36,20 @@
         .back-link { text-decoration: none; color: var(--primary); font-weight: bold; display: inline-block; margin-bottom: 20px; }
         .back-link:hover { text-decoration: underline; }
         .toc { background-color: var(--toc-bg); padding: 20px 25px; border-radius: 12px; margin-bottom: 2.5em; border: 1px solid var(--toc-border); }
-        .toc h3 { margin-top: 0; color: var(--primary); font-size: 1.2em; }
+        .toc h2 { border:0; padding:0; margin-top: 0; color: var(--primary); font-size: 1.2em; }
         .toc a { color: var(--toc-link); font-weight: 500; }
         .toc a:hover { color: var(--primary); }
         .toc ol { margin-bottom: 0; }
         .theme-fab { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; border: 0; border-radius: 50%; color: var(--text); background: var(--toc-bg); box-shadow: 0 2px 8px rgba(0,0,0,.18); cursor: pointer; font-size: 20px; }
         @media (max-width: 600px) { body { padding: 28px 18px; } .toc { padding: 18px; } }
+
+    main p a, main li a { text-decoration: underline; text-underline-offset: .15em; }
+    main .warning-box a { color: inherit; text-decoration: underline; }
 </style>
 <link rel="stylesheet" href="/site-privacy.css">
 <script defer src="/site-privacy.js"></script>
-</head>
-<body>
+<link rel="stylesheet" href="/site-reflow.css"><link rel="stylesheet" href="/site-legacy-theme.css"><script defer src="/site-legacy-theme.js"></script></head>
+<body><main aria-label="Document">
     <div class="container">
         <a href="/my-list" class="back-link">&larr; Back to My List</a>
         <header>
@@ -55,7 +58,7 @@
             <div class="last-updated">Last updated: December 30, 2026</div>
         </header>
         <div class="toc">
-            <h3>Table of Contents</h3>
+            <h2>Table of Contents</h2>
             <ol>
                 <li><a href="#overview">Overview &amp; Privacy-First Principle</a></li>
                 <li><a href="#data-handling">Data Handling, Storage &amp; Synchronization</a>
@@ -161,7 +164,7 @@
     </button>
     <script>
         function getPreferredTheme() {
-            const saved = localStorage.getItem('theme');
+            let saved = null; try { saved = localStorage.getItem('theme'); } catch (_) {}
             if (saved) return saved;
             return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
@@ -175,12 +178,12 @@
         function toggleTheme() {
             const current = document.documentElement.getAttribute('data-theme') || 'light';
             const next = current === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('theme', next);
+            try { localStorage.setItem('theme', next); } catch (_) {}
             applyTheme(next);
         }
         applyTheme(getPreferredTheme());
         const yr = new Date().getFullYear();
         document.getElementById('year').textContent = yr > 2026 ? '2026-' + yr : '2026';
     </script>
-</body>
+</main></body>
 </html>

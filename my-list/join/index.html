@@ -18,7 +18,7 @@
 
     <style>
         :root {
-            --primary: #1a73e8;
+            --primary: #0b57d0;
             --primary-hover: #1557b0;
             --primary-bg: #e8f0fe;
             --bg: #f8f9fa;
@@ -79,7 +79,7 @@
         .language-select {
             appearance: none;
             -webkit-appearance: none;
-            min-height: 44px;
+            min-height: 48px;
             min-width: 124px;
             padding: 8px 38px 8px 14px;
             border: 1px solid var(--border);
@@ -193,6 +193,7 @@
         }
 
         .btn-copy {
+            min-height: 48px;
             background: transparent;
             border: 1px solid var(--primary);
             color: var(--primary);
@@ -204,7 +205,8 @@
             transition: all 0.2s ease;
         }
 
-        .btn-copy:hover {
+        .btn-copy:disabled { opacity: .6; cursor: default; }
+        .btn-copy:not(:disabled):hover {
             background: var(--primary);
             color: #ffffff;
         }
@@ -304,7 +306,7 @@
         .copied-toast {
             position: fixed;
             bottom: 30px;
-            background: var(--success);
+            background: #166534;
             color: #ffffff;
             padding: 10px 24px;
             border-radius: 30px;
@@ -319,14 +321,17 @@
         }
 
         .copied-toast.show {
+            pointer-events: auto;
             opacity: 1;
             transform: translateY(0);
         }
+    
+        @media (prefers-reduced-motion: reduce) { .copied-toast { transition: none; transform: none; } }
     </style>
 </head>
 <body>
 
-    <div class="container">
+    <main class="container" aria-labelledby="title">
         <img src="/my-list-icon.png" alt="My List App Icon" class="app-icon" onerror="this.style.display='none'" width="512" height="512">
         <h1 id="title">Join Shopping List</h1>
         <p class="subtitle" id="subtitle">You have been invited to collaborate on a shared shopping list in My List.</p>
@@ -377,23 +382,23 @@
                 <li>Enter or paste the code above to connect and start sharing.</li>
             </ol>
         </div>
-    </div>
+    </main>
 
-    <div class="lang-switch">
+    <nav class="lang-switch" aria-label="Language">
         <select id="languageSelect" class="language-select" aria-label="Language" onchange="setLanguage(this.value)">
             <option value="he">עברית</option>
             <option value="en">English</option>
             <option value="ru">Русский</option>
         </select>
-    </div>
+    </nav>
 
-    <div class="footer">
+    <footer class="footer">
         <a href="/my-list" id="homeLink">My List Overview</a> &bull; 
         <a href="/my-list/privacy-policy" id="privacyLink">Privacy Policy</a> &bull; 
         <a href="/my-list/terms-of-service" id="termsLink">Terms</a>
-    </div>
+    </footer>
 
-    <div class="copied-toast" id="toast">Code copied!</div>
+    <div class="copied-toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script>
         const translations = {
@@ -403,6 +408,9 @@
                 subtitle: 'You have been invited to collaborate on a shared shopping list in My List.',
                 codeLabel: 'Invitation Code',
                 copyBtn: 'Copy Code',
+                copying: 'Copying...',
+                copyFailed: 'Could not copy. Try again or copy manually.',
+                missingCode: 'No invitation code was provided. Open the original invitation link.',
                 copied: 'Code copied to clipboard!',
                 linkCopied: 'Share link copied to clipboard! Send it to your Android device.',
                 openApp: 'Open in My List',
@@ -427,6 +435,9 @@
                 subtitle: 'קיבלת הזמנה להצטרף ולערוך יחד רשימת קניות באפליקציית "רשימה שלי".',
                 codeLabel: 'קוד הצטרפות',
                 copyBtn: 'העתק קוד',
+                copying: 'מעתיק...',
+                copyFailed: 'לא ניתן להעתיק. אפשר לנסות שוב או להעתיק ידנית.',
+                missingCode: 'לא צורף קוד הזמנה. יש לפתוח את קישור ההזמנה המקורי.',
                 copied: 'הקוד הועתק ללוח!',
                 linkCopied: 'הקישור הועתק ללוח! שלח אותו למכשיר האנדרואיד שלך.',
                 openApp: 'פתח באפליקציה',
@@ -451,6 +462,9 @@
                 subtitle: 'Вас пригласили для совместного ведения списка покупок в приложении «Мой Список».',
                 codeLabel: 'Код приглашения',
                 copyBtn: 'Скопировать код',
+                copying: 'Копирование...',
+                copyFailed: 'Не удалось скопировать. Повторите попытку или скопируйте вручную.',
+                missingCode: 'Код приглашения отсутствует. Откройте исходную ссылку-приглашение.',
                 copied: 'Код скопирован в буфер!',
                 linkCopied: 'Ссылка скопирована! Отправьте её на Android-устройство.',
                 openApp: 'Открыть в приложении',
@@ -490,7 +504,7 @@
             // Invitation links carry the sender's app language.
             // Otherwise use this browser's saved choice, then its language.
             const queryLang = (urlParams.get('lang') || '').toLowerCase().split('-')[0];
-            const savedLang = localStorage.getItem('mylist_join_lang');
+            const savedLang = (() => { try { return localStorage.getItem('mylist_join_lang'); } catch (_) { return null; } })();
             const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
 
             if (queryLang === 'he' || queryLang === 'iw') {
@@ -523,7 +537,7 @@
             if (!translations[lang]) lang = 'en';
             currentLang = lang;
             if (save) {
-                localStorage.setItem('mylist_join_lang', lang);
+                try { localStorage.setItem('mylist_join_lang', lang); } catch (_) {}
             }
 
             const t = translations[lang];
@@ -538,6 +552,8 @@
             document.getElementById('subtitle').textContent = t.subtitle;
             document.getElementById('codeLabel').textContent = t.codeLabel;
             document.getElementById('copyBtn').textContent = t.copyBtn;
+            document.getElementById('copyBtn').disabled = !inviteCode || copying;
+            document.querySelector('.lang-switch').setAttribute('aria-label', t.languageLabel);
             document.getElementById('playStoreText').textContent = t.playStore;
             document.getElementById('stepsTitle').textContent = t.stepsTitle;
 
@@ -592,41 +608,74 @@
             });
         }
 
+        let toastTimer = null;
+        let toastRemaining = 3500;
+        let toastStarted = 0;
+        let toastHover = false;
+        let copying = false;
+
+        function pauseToast() {
+            if (toastTimer !== null) {
+                clearTimeout(toastTimer);
+                toastTimer = null;
+                toastRemaining = Math.max(0, toastRemaining - (performance.now() - toastStarted));
+            }
+        }
+        function resumeToast() {
+            const toast = document.getElementById('toast');
+            if (!toast.classList.contains('show') || toastHover || document.hidden || toastTimer !== null) return;
+            toastStarted = performance.now();
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+                toastTimer = null;
+                toast.textContent = '';
+            }, toastRemaining);
+        }
         function showToast(message) {
             const toast = document.getElementById('toast');
+            pauseToast();
+            toastRemaining = 3500;
             toast.textContent = message;
             toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2600);
+            resumeToast();
         }
+        const toastElement = document.getElementById('toast');
+        toastElement.addEventListener('pointerenter', () => { toastHover = true; pauseToast(); });
+        toastElement.addEventListener('pointerleave', () => { toastHover = false; resumeToast(); });
+        document.addEventListener('visibilitychange', () => { if (document.hidden) pauseToast(); else resumeToast(); });
 
+        async function copyText(text, messageKey, source) {
+            if (copying || !text) return;
+            copying = true;
+            const copy = document.getElementById('copyBtn');
+            const primary = document.getElementById('openAppBtn');
+            copy.disabled = true;
+            primary.setAttribute('aria-disabled', 'true');
+            const label = source === 'code' ? copy : document.getElementById('openAppText');
+            label.textContent = translations[currentLang].copying;
+            try {
+                if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('clipboard unavailable');
+                await navigator.clipboard.writeText(text);
+                showToast(translations[currentLang][messageKey]);
+            } catch (_) {
+                showToast(translations[currentLang].copyFailed);
+            } finally {
+                copying = false;
+                primary.removeAttribute('aria-disabled');
+                setLanguage(currentLang, false);
+            }
+        }
         function copyCode() {
-            if (!inviteCode) return;
-            navigator.clipboard.writeText(inviteCode).then(() => {
-                showToast(translations[currentLang].copied);
-            }).catch(() => {
-                alert(inviteCode);
-            });
+            if (inviteCode) copyText(inviteCode, 'copied', 'code');
         }
-
         function handlePrimaryAction(e) {
             e.preventDefault();
+            if (copying) return;
             if (isNonAndroid) {
-                // On desktop or iOS, copy the full share URL so user can send it to their phone
-                const shareUrl = window.location.href;
-                navigator.clipboard.writeText(shareUrl).then(() => {
-                    showToast(translations[currentLang].linkCopied);
-                }).catch(() => {
-                    alert(shareUrl);
-                });
+                if (!inviteCode) { showToast(translations[currentLang].missingCode); return; }
+                copyText(window.location.href, 'linkCopied', 'link');
             } else {
-                // On Android, launch the app deep link
-                if (inviteCode) {
-                    window.location.href = `mylist://join?code=${encodeURIComponent(inviteCode)}`;
-                } else {
-                    window.location.href = `mylist://join`;
-                }
+                window.location.href = inviteCode ? `mylist://join?code=${encodeURIComponent(inviteCode)}` : 'mylist://join';
             }
         }
 

@@ -235,3 +235,6 @@ footer {
     transition: none !important;
   }
 }
+
+/* Make inline legal links identifiable without relying on color. */
+main p a, main li a { text-decoration: underline; text-underline-offset: .15em; }

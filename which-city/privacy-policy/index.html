@@ -21,6 +21,7 @@
 
     (function() {
       var saved = safeGetTheme();
+      if (saved !== 'light' && saved !== 'dark') saved = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       if (saved === 'light') {
         document.documentElement.classList.add('light-mode');
         document.documentElement.classList.remove('dark-mode');
@@ -82,13 +83,13 @@
 
 <link rel="stylesheet" href="/site-privacy.css">
 <script defer src="/site-privacy.js"></script>
-</head>
+<link rel="stylesheet" href="/site-reflow.css"><link rel="stylesheet" href="/site-legacy-theme.css"><script defer src="/site-legacy-theme.js"></script></head>
 <body>
 <main class="wrap">
   <a class="back" href="/which-city">&larr; Back to Which City?</a>
   <header class="hero">
     <div class="brand-row">
-      <img src="/which-city/app-icon.svg" alt="Which City? icon">
+      <img src="/which-city/app-icon.svg" alt="Which City? icon" width="108" height="108">
       <div class="brand">Which City? (איזו עיר?) - avih6</div>
     </div>
     <h1>Privacy Policy</h1>
