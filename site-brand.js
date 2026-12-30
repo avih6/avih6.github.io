@@ -11,7 +11,9 @@
     if (!current) return;
     const {card, button, panel, slot, popup, modal} = current;
     if(dismiss&&lastPointer)blockedPointer={...lastPointer};
+    const carousel=current.carousel;
     current = null;
+    carousel?.dispose();
     if (modal && popup.open) popup.close();
     panel.hidden = true;
     slot.append(panel);
@@ -88,10 +90,49 @@
         !current.popup.matches(':hover') && !current.popup.contains(document.activeElement)&&!inTransferGap()) close();
     },330);
   };
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const setupCarousel=state=>{
+    const {panel,popup}=state,link=panel.querySelector('.preview-image-link[data-carousel]'),img=link?.querySelector('img');
+    if(!img)return null;
+    let shots;try{shots=JSON.parse(link.dataset.carousel)}catch{return null}
+    if(shots.length<2)return null;
+    const names={en:['Screenshots','Previous screenshot','Next screenshot'],he:['צילומי מסך','צילום מסך קודם','צילום מסך הבא'],ru:['Скриншоты','Предыдущий скриншот','Следующий скриншот']}[doc.lang]||['Screenshots','Previous screenshot','Next screenshot'];
+    const controller=new AbortController(),signal=controller.signal;
+    const stage=document.createElement('span');stage.className='preview-stage';link.insertBefore(stage,img);stage.append(img);
+    const controls=document.createElement('div');controls.className='preview-controls';controls.setAttribute('role','group');controls.setAttribute('aria-label',names[0]);
+    const prev=document.createElement('button'),next=document.createElement('button'),counter=document.createElement('span');
+    for(const [btn,label,sign] of [[prev,names[1],'‹'],[next,names[2],'›']]){btn.type='button';btn.className='preview-step';btn.setAttribute('aria-label',label);btn.textContent=sign;}
+    counter.className='preview-counter';counter.setAttribute('aria-hidden','true');controls.append(prev,counter,next);link.after(controls);
+    const status=document.createElement('span');status.className='preview-announcement';status.setAttribute('role','status');controls.append(status);
+    let index=0,timer=0,generation=0,disposed=false,overlay=null;
+    const updateCounter=()=>{counter.textContent=new Intl.NumberFormat(doc.lang).format(index+1)+' / '+new Intl.NumberFormat(doc.lang).format(shots.length)};
+    const stop=()=>{clearTimeout(timer);timer=0;generation++};
+    const canRun=()=>!disposed&&current===state&&!state.pinned&&!state.modal&&!reducedMotion.matches&&!document.hidden&&!popup.matches(':hover')&&!popup.contains(document.activeElement);
+    const schedule=()=>{clearTimeout(timer);if(canRun())timer=setTimeout(()=>show(index+1,false),3500)};
+    const clearOverlay=()=>{overlay?.remove();overlay=null};
+    const show=async(nextIndex,manual)=>{
+      stop();const token=generation, target=(nextIndex+shots.length)%shots.length,shot=shots[target];
+      const loaded=new Image();loaded.src=shot.src;try{await loaded.decode()}catch{schedule();return}
+      if(disposed||current!==state||token!==generation||(!manual&&!canRun()))return;
+      clearOverlay();
+      if(!reducedMotion.matches){overlay=img.cloneNode();overlay.alt='';overlay.setAttribute('aria-hidden','true');overlay.classList.add('preview-outgoing');stage.append(overlay);const old=overlay;old.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'}).finished.then(()=>{old.remove();if(overlay===old)overlay=null}).catch(()=>{});}
+      img.src=shot.src;img.alt=shot.alt;link.href=shot.src;index=target;updateCounter();
+      if(manual)status.textContent=shot.alt+' ('+counter.textContent+')';
+      schedule();
+    };
+    prev.addEventListener('click',()=>show(index-1,true),{signal});next.addEventListener('click',()=>show(index+1,true),{signal});
+    popup.addEventListener('pointerenter',stop,{signal});popup.addEventListener('pointerleave',schedule,{signal});
+    popup.addEventListener('focusin',stop,{signal});popup.addEventListener('focusout',()=>queueMicrotask(schedule),{signal});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else schedule()},{signal});
+    reducedMotion.addEventListener('change',()=>{stop();if(reducedMotion.matches)clearOverlay();schedule()},{signal});
+    // Reset every open; do not leave timers, listeners, or offscreen copies.
+    img.src=shots[0].src;img.alt=shots[0].alt;link.href=shots[0].src;updateCounter();schedule();
+    return {pause:stop,dispose:()=>{disposed=true;stop();controller.abort();clearOverlay();stage.before(img);stage.remove();controls.remove();img.src=shots[0].src;img.alt=shots[0].alt;link.href=shots[0].src;}};
+  };
   const open=(card,pinned=false,forceModal=false)=>{
     cancelClose(); cancelOpen();
     if (current?.card===card) {
-      if(pinned) { current.pinned=true; current.popup.dataset.pinned='true'; position(); }
+      if(pinned) { current.pinned=true; current.carousel?.pause(); current.popup.dataset.pinned='true'; position(); }
       return;
     }
     close();
@@ -114,6 +155,7 @@
     document.body.append(popup);
     const img=panel.querySelector('img[data-src]');
     if(img){img.src=img.dataset.src;img.removeAttribute('data-src')}
+    current.carousel=setupCarousel(current);
     if(modal) {
       popup.addEventListener('cancel',e=>{e.preventDefault();close({focus:true})});
       popup.addEventListener('click',e=>{if(e.target===popup) {

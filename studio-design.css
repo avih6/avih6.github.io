@@ -402,3 +402,27 @@ html[dir=rtl] .studio-product .brand-hero {background:linear-gradient(248deg,var
 /* Catalog has its own prominent wordmark. Keep its navigation at the
    logical end without repeating the brand in the header. */
 .studio-catalog .brand-bar .brand-nav {margin-inline-start:auto}
+
+/* Screenshot carousel stays inside the existing compact floating preview.
+   Fixed media dimensions prevent repositioning or grid reflow between frames. */
+.studio-catalog ~ .catalog-popover .preview-stage,
+.catalog-popover .preview-stage {position:relative;display:block;width:100%;height:min(290px,40vh);overflow:hidden}
+.catalog-popover .preview-stage img {position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border:0;border-radius:8px}
+.catalog-popover .preview-stage .preview-outgoing {pointer-events:none}
+.catalog-popover:not(.catalog-popover-modal)[data-pinned=false] .preview-stage {height:min(258px,36vh)}
+.catalog-popover-modal .preview-stage {height:min(310px,42vh)}
+.catalog-popover .preview-controls {display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:48px}
+.catalog-popover .preview-step {border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;min-width:48px;min-height:48px;font:700 1.4rem/1 system-ui;cursor:pointer}
+.catalog-popover .preview-step:hover {background:var(--soft)}
+.catalog-popover .preview-step:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+html[dir=rtl] .catalog-popover .preview-step {transform:scaleX(-1)}
+.catalog-popover .preview-counter {font-size:.83rem;font-variant-numeric:tabular-nums;direction:ltr}
+.catalog-popover .preview-announcement {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.catalog-popover:not(.catalog-popover-modal)[data-pinned=false] .preview-stage img {height:100%;max-height:100%}
+
+/* Public Google Play rounded downloads only; never private console metrics. */
+.studio-page .public-download-badge {display:inline-flex;align-items:center;gap:4px;max-width:100%;width:fit-content;min-height:48px;color:var(--subtle);font-size:.82rem;font-weight:650;line-height:1.3;text-decoration:none}
+.studio-page .public-download-badge bdi {font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.studio-page .public-download-badge:hover {color:var(--blue);text-decoration:underline}
+.studio-page .public-download-badge:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+.studio-page .public-product-metrics {margin-block:0 -6px}
