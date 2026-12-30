@@ -1,65 +1,165 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://avih6.github.io/</loc>
-    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://avih6.github.io/company-check</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/he/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/real-or-scam</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/ru/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/vehicle-check</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/company-check/en/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/new-driver</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/company-check/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/disabled-permit</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/company-check/ru/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/hofesh</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/real-or-scam/en/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/percentage-calculator</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/real-or-scam/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/qr-generator</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/real-or-scam/ru/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/flashlight</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/vehicle-check/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/electricity-calculator</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/vehicle-check/he/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/wavetune-radio</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/vehicle-check/ru/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/lies-detector</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/disabled-permit/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/ips-lookup</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/disabled-permit/he/</loc>
   </url>
   <url>
-    <loc>https://avih6.github.io/my-list</loc>
-    <priority>0.8</priority>
+    <loc>https://avih6.github.io/disabled-permit/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/photoseek/en/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/photoseek/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/photoseek/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/which-city/en/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/which-city/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/which-city/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/my-list/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/my-list/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/my-list/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/admatai/en/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/admatai/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/admatai/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/new-driver/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/new-driver/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/new-driver/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/qr-generator/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/qr-generator/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/qr-generator/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/electricity-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/electricity-calculator/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/electricity-calculator/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/hofesh/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/hofesh/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/hofesh/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/wavetune-radio/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/wavetune-radio/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/wavetune-radio/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/flashlight/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/flashlight/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/flashlight/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/percentage-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/percentage-calculator/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/percentage-calculator/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/lies-detector/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/lies-detector/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/lies-detector/ru/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/ips-lookup/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/ips-lookup/he/</loc>
+  </url>
+  <url>
+    <loc>https://avih6.github.io/ips-lookup/ru/</loc>
   </url>
 </urlset>
