@@ -749,3 +749,32 @@ html[data-theme=dark] .studio-demo-page .demo-service{--pazam-surface:#232725;--
 @media(min-width:1050px){.studio-catalog .brand-home-hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,480px)}}
 @media(min-width:831px) and (max-width:1049px){.studio-catalog .brand-home-hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,318px)}}
 .studio-catalog .brand-home-hero h1,.studio-catalog .brand-home-hero h1 bdi{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+
+/* Compact functional discount preview, inspired by the real CalculatorScreens.kt
+   Material outlined inputs, percentage presets and result card. No mock controls. */
+.studio-demo-page .demo-discount{--calc-accent:#005daa;--calc-result-bg:#e8ddff;--calc-result-text:#29204c;--calc-field:#61676e;--calc-bg:#fff;--calc-text:#202124;--calc-selected:#e1edff;--demo-accent:var(--calc-accent);--demo-soft:var(--calc-result-bg);--demo-on:var(--calc-result-text);background:var(--calc-bg);color:var(--calc-text);gap:11px}
+html[data-theme=dark] .studio-demo-page .demo-discount{--calc-accent:#9ccaff;--calc-result-bg:#48327b;--calc-result-text:#fff;--calc-field:#9aa0a6;--calc-bg:#1e1e1e;--calc-text:#e8eaed;--calc-selected:#344c6b}
+.calc-tab-heading{display:flex;justify-content:center;border-bottom:1px solid var(--line);color:var(--calc-accent);font-weight:750;font-size:.85rem}
+.calc-tab-heading span{padding:5px 12px 8px;border-bottom:3px solid var(--calc-accent)}
+.calc-demo-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.calc-demo-fields label{display:flex;flex-direction:column;min-width:0;gap:4px;font-size:.78rem;font-weight:650;color:var(--calc-text)}
+.calc-demo-fields input{min-height:48px;min-width:0;width:100%;border-radius:10px;border:1px solid var(--calc-field);padding:8px 10px;background:var(--calc-bg);color:var(--calc-text);font:inherit;font-size:1.35rem;font-weight:700;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+.calc-demo-fields input:focus{outline:2px solid var(--calc-accent);outline-offset:1px}
+.calc-demo-fields input[aria-invalid=true]{border-color:#b3261e}
+html[data-theme=dark] .calc-demo-fields input[aria-invalid=true]{border-color:#ffb4a9}
+.studio-demo-page .demo-discount .calc-preset-label{font-size:.76rem;font-weight:750;margin:0;color:var(--calc-accent)}
+.calc-chip-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:5px}
+.calc-chip{border:1px solid var(--line);background:transparent;color:var(--calc-text);min-height:48px;min-width:48px;border-radius:10px;font-size:.78rem;font-weight:700;padding:5px;font-variant-numeric:tabular-nums}
+.calc-chip[aria-pressed=true]{background:var(--calc-selected);border-color:var(--calc-accent);color:var(--calc-text)}
+.studio-demo-page .demo-discount .calc-demo-error{font-size:.82rem;font-weight:650;color:#b3261e;margin:0}
+html[data-theme=dark] .studio-demo-page .demo-discount .calc-demo-error{color:#ffb4a9}
+.calc-demo-progress{height:10px;border-radius:9px;background:color-mix(in srgb,var(--calc-accent) 14%,transparent);overflow:hidden}
+.calc-demo-progress span{display:block;height:100%;border-radius:9px;background:var(--calc-accent);width:var(--calc-progress,85%);transition:width .2s ease-out}
+.demo-discount .demo-calc-result{align-items:center;gap:7px;text-align:center}
+.studio-demo-page .demo-discount .demo-calc-result>bdi{align-self:center}
+.studio-demo-page .demo-discount .calc-breakdown{border-top:1px solid color-mix(in srgb,var(--calc-result-text) 20%,transparent);display:grid;width:100%;padding-top:8px;gap:5px}
+.calc-breakdown>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;text-align:start;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.calc-demo-progress span{transition:none}}
+.studio-demo-page .demo-discount .demo-calc-result{background:var(--calc-result-bg);color:var(--calc-result-text)}
+.calculator-preview-page .brand-nav .theme-fab{position:static;inset:auto;width:48px;height:48px;min-width:48px;box-shadow:none;flex:none}
+@media(prefers-reduced-motion:no-preference){.calculator-preview-page .brand-hero .demo-discount{animation:studio-hero-art-in 360ms cubic-bezier(.22,.78,.25,1) backwards}.calculator-preview-page .brand-hero .demo-calc-result{animation:studio-hero-detail-in 310ms ease-out 90ms backwards}}
