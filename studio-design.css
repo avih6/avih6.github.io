@@ -334,3 +334,67 @@ html[dir=rtl] .studio-product .brand-hero {background:linear-gradient(248deg,var
 .studio-page .brand-bar .wrap {flex-wrap:wrap;row-gap:6px}
 .studio-page .brand-nav {min-width:0;max-width:100%;flex-wrap:wrap}
 .studio-page .language {width:auto;max-width:100%;min-width:0;height:auto;min-height:48px}
+
+/* Preserve the approved gradient wordmark without clipping its final glyph.
+   A padded inline-block gives background-clip:text the actual glyph overhang. */
+.studio-catalog .brand-home-hero h1 {
+  line-height:1.13;letter-spacing:-.035em;overflow:visible;max-width:100%;
+}
+.studio-catalog .brand-home-hero h1 bdi {
+  display:inline-block;line-height:1.08;padding:.035em .095em .065em;
+  letter-spacing:inherit;overflow:visible;max-width:100%;
+}
+/* The opening app mosaic is a real localized navigation list. Each icon retains
+   its original art and entry animation inside an independent 48px target. */
+.studio-catalog .icon-mosaic {
+  display:grid;grid-template-columns:repeat(18,21px);gap:6px;
+  width:max-content;max-width:100%;padding:0;justify-self:end;justify-content:center;
+}
+.studio-catalog .icon-mosaic .mosaic-app-link {
+  grid-column:span 2;display:grid;place-items:center;
+  width:48px;min-width:48px;height:48px;min-height:48px;
+  border-radius:12px;color:inherit;text-decoration:none;cursor:pointer;
+  background:transparent;transition:background-color .15s ease;
+}
+.studio-catalog .icon-mosaic .mosaic-app-link:nth-child(10) {grid-column:2/span 2}
+.studio-catalog .icon-mosaic .mosaic-app-link img {
+  width:42px;height:42px;max-width:42px;object-fit:contain;
+  grid-column:auto;border-radius:11px;pointer-events:none;
+}
+.studio-catalog .icon-mosaic .mosaic-app-link:hover {
+  background:color-mix(in srgb,var(--blue) 12%,transparent);
+}
+.studio-catalog .icon-mosaic .mosaic-app-link:focus-visible {
+  outline:3px solid var(--focus);outline-offset:1px;
+  background:color-mix(in srgb,var(--blue) 10%,transparent);
+}
+@media(min-width:831px) and (max-width:1049px){
+  .studio-catalog .icon-mosaic {grid-template-columns:repeat(12,21px)}
+  .studio-catalog .icon-mosaic .mosaic-app-link:nth-child(10){grid-column:span 2}
+  .studio-catalog .icon-mosaic .mosaic-app-link:nth-child(13){grid-column:2/span 2}
+}
+@media(max-width:830px){
+  .studio-catalog .icon-mosaic {justify-self:center}
+}
+@media(max-width:680px){
+  .studio-catalog .brand-home-hero h1 {font-size:min(3.3rem,25vw)}
+  .studio-catalog .icon-mosaic .mosaic-app-link img {width:39px;height:39px;max-width:39px;border-radius:10px}
+}
+@media(min-width:404px) and (max-width:519px){
+  .studio-catalog .icon-mosaic {grid-template-columns:repeat(14,21px)}
+  .studio-catalog .icon-mosaic .mosaic-app-link:nth-child(10){grid-column:span 2}
+  .studio-catalog .icon-mosaic .mosaic-app-link:nth-child(15){grid-column:5/span 2}
+}
+@media(min-width:350px) and (max-width:403px){
+  .studio-catalog .icon-mosaic {grid-template-columns:repeat(12,21px)}
+  .studio-catalog .icon-mosaic .mosaic-app-link:nth-child(10){grid-column:span 2}
+  .studio-catalog .icon-mosaic .mosaic-app-link:nth-child(13){grid-column:2/span 2}
+}
+@media(max-width:349px){
+  .studio-catalog .icon-mosaic {grid-template-columns:repeat(10,21px)}
+  .studio-catalog .icon-mosaic .mosaic-app-link:nth-child(10){grid-column:span 2}
+  .studio-catalog .icon-mosaic .mosaic-app-link:nth-child(16){grid-column:4/span 2}
+}
+@media(prefers-reduced-motion:reduce){
+  .studio-catalog .icon-mosaic .mosaic-app-link{transition:none}
+}
