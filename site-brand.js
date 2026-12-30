@@ -9,11 +9,13 @@
   const close = ({focus=false,dismiss=false}={}) => {
     cancelClose(); cancelOpen();
     if (!current) return;
-    const {card, button, panel, slot, popup, modal} = current;
+    const {card, button, panel, slot, popup, modal,heading,caption,originalCaption,originalLabel,originalTitle} = current;
     if(dismiss&&lastPointer)blockedPointer={...lastPointer};
     const carousel=current.carousel;
     current = null;
     carousel?.dispose();
+    if(heading)panel.querySelector('.preview-copy')?.prepend(heading);
+    if(caption){caption.textContent=originalCaption;const link=caption.closest('a');link?.setAttribute('aria-label',originalLabel);if(originalTitle===null)link?.removeAttribute('title');else link?.setAttribute('title',originalTitle);}
     if (modal && popup.open) popup.close();
     panel.hidden = true;
     slot.append(panel);
@@ -102,10 +104,14 @@
     const controls=document.createElement('div');controls.className='preview-controls';controls.setAttribute('role','group');controls.setAttribute('aria-label',names[0]);
     const prev=document.createElement('button'),next=document.createElement('button'),counter=document.createElement('span');
     for(const [btn,label,sign] of [[prev,names[1],'‹'],[next,names[2],'›']]){btn.type='button';btn.className='preview-step';btn.setAttribute('aria-label',label);btn.textContent=sign;}
-    counter.className='preview-counter';counter.setAttribute('aria-hidden','true');controls.append(prev,counter,next);link.after(controls);
+    counter.className='preview-counter';counter.setAttribute('aria-hidden','true');controls.append(prev,counter,next);const shell=document.createElement('div');shell.className='preview-carousel-shell';link.before(shell);shell.append(link,controls);
     const status=document.createElement('span');status.className='preview-announcement';status.setAttribute('role','status');controls.append(status);
     let index=0,timer=0,generation=0,disposed=false,overlay=null;
-    const updateCounter=()=>{counter.textContent=new Intl.NumberFormat(doc.lang).format(index+1)+' / '+new Intl.NumberFormat(doc.lang).format(shots.length)};
+    const updateCounter=()=>{
+      const position=new Intl.NumberFormat(doc.lang).format(index+1)+' / '+new Intl.NumberFormat(doc.lang).format(shots.length);
+      counter.dataset.position=position;counter.title=position;
+      counter.replaceChildren(...shots.map((_,i)=>{const dot=document.createElement('span');dot.className='preview-dot';dot.dataset.active=String(i===index);return dot}));
+    };
     const stop=()=>{clearTimeout(timer);timer=0;generation++};
     const canRun=()=>!disposed&&current===state&&!state.pinned&&!state.modal&&!reducedMotion.matches&&!document.hidden&&!popup.matches(':hover')&&!popup.contains(document.activeElement);
     const schedule=()=>{clearTimeout(timer);if(canRun())timer=setTimeout(()=>show(index+1,false),3500)};
@@ -116,8 +122,8 @@
       if(disposed||current!==state||token!==generation||(!manual&&!canRun()))return;
       clearOverlay();
       if(!reducedMotion.matches){overlay=img.cloneNode();overlay.alt='';overlay.setAttribute('aria-hidden','true');overlay.classList.add('preview-outgoing');stage.append(overlay);const old=overlay;old.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'}).finished.then(()=>{old.remove();if(overlay===old)overlay=null}).catch(()=>{});}
-      img.src=shot.src;img.alt=shot.alt;link.href=shot.src;index=target;updateCounter();
-      if(manual)status.textContent=shot.alt+' ('+counter.textContent+')';
+      img.src=shot.src;img.alt=shot.alt;link.href=shot.src;index=target;updateCounter();setPreviewCaption(state,shot.alt);
+      if(manual)status.textContent=shot.alt+' ('+counter.dataset.position+')';
       schedule();
     };
     prev.addEventListener('click',()=>show(index-1,true),{signal});next.addEventListener('click',()=>show(index+1,true),{signal});
@@ -126,8 +132,15 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else schedule()},{signal});
     reducedMotion.addEventListener('change',()=>{stop();if(reducedMotion.matches)clearOverlay();schedule()},{signal});
     // Reset every open; do not leave timers, listeners, or offscreen copies.
-    img.src=shots[0].src;img.alt=shots[0].alt;link.href=shots[0].src;updateCounter();schedule();
-    return {pause:stop,dispose:()=>{disposed=true;stop();controller.abort();clearOverlay();stage.before(img);stage.remove();controls.remove();img.src=shots[0].src;img.alt=shots[0].alt;link.href=shots[0].src;}};
+    img.src=shots[0].src;img.alt=shots[0].alt;link.href=shots[0].src;updateCounter();setPreviewCaption(state,shots[0].alt);schedule();
+    return {pause:stop,dispose:()=>{disposed=true;stop();controller.abort();clearOverlay();stage.before(img);stage.remove();shell.before(link);shell.remove();img.src=shots[0].src;img.alt=shots[0].alt;link.href=shots[0].src;}};
+  };
+  const setPreviewCaption=(state,alt)=>{
+    if(!state.caption||!alt)return;
+    state.caption.textContent=alt;
+    const link=state.caption.closest('a');
+    link?.setAttribute('aria-label',state.originalLabel+' - '+alt);
+    link?.setAttribute('title',state.originalCaption+' - '+alt);
   };
   const open=(card,pinned=false,forceModal=false)=>{
     cancelClose(); cancelOpen();
@@ -147,7 +160,9 @@
     popup.dataset.hasImage=panel.querySelector('img')?'true':'false';
     popup.dataset.pinned=pinned?'true':'false';
     if(!modal) popup.style.visibility='hidden';
-    current={card,button,panel,slot,popup,modal,pinned};
+    const heading=panel.querySelector('.preview-heading'),caption=panel.querySelector('.preview-enlarge'),link=caption?.closest('a');
+    current={card,button,panel,slot,popup,modal,pinned,heading,caption,originalCaption:caption?.textContent,originalLabel:link?.getAttribute('aria-label'),originalTitle:link?.getAttribute('title')};
+    if(heading)panel.prepend(heading);
     card.dataset.previewActive='true';
     button.setAttribute('aria-expanded','true');
     panel.hidden=false;
@@ -155,6 +170,7 @@
     document.body.append(popup);
     const img=panel.querySelector('img[data-src]');
     if(img){img.src=img.dataset.src;img.removeAttribute('data-src')}
+    const activeImg=panel.querySelector('.preview-image-link img');if(activeImg)setPreviewCaption(current,activeImg.alt);
     current.carousel=setupCarousel(current);
     if(modal) {
       popup.addEventListener('cancel',e=>{e.preventDefault();close({focus:true})});
