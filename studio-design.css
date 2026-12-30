@@ -671,3 +671,24 @@ html[data-theme=dark] .studio-demo-page .static-editorial-art {
   .studio-demo-page .editorial-qr-code {width:94px;height:94px}
   .studio-demo-page .editorial-qr-code img {width:82px;height:82px}
 }
+
+/* Catalog categories: accessible controls progressively enhanced by local JS. */
+.studio-catalog .catalog-filters {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-block:0 15px}
+.studio-catalog .catalog-filters[hidden]{display:flex!important;visibility:hidden}
+.studio-catalog .app-card[hidden]{display:none!important}
+.studio-catalog .app-grid.has-filtered>.app-card{animation:none!important}
+.studio-catalog .category-filter {appearance:none;min-height:48px;padding:8px 15px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--subtle);font:inherit;font-size:.89rem;font-weight:650;line-height:1.2;cursor:pointer;max-width:100%;text-align:center}
+.studio-catalog .category-filter[aria-pressed="true"] {background:color-mix(in srgb,var(--blue) 14%,var(--paper));color:var(--blue);border-color:var(--blue);font-weight:750}
+.studio-catalog .category-filter:hover {background:var(--soft)}
+.studio-catalog .category-filter[aria-pressed="true"]:hover {background:color-mix(in srgb,var(--blue) 20%,var(--paper))}
+@media(min-width:1050px){.studio-catalog .app-grid.is-filtered>.app-card{grid-column:span 2}}
+@media(max-width:680px){.studio-catalog .catalog-filters{gap:5px;margin-block:0 10px}.studio-catalog .category-filter{min-height:48px;padding-inline:10px;font-size:.84rem}}
+
+/* Motion reinforces a selection without animating the grid's geometry. */
+@media(prefers-reduced-motion:no-preference){
+  .studio-catalog .category-filter{transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .studio-demo-page .studio-screenshot-rail .shot a img{transition:transform .16s ease,box-shadow .16s ease}
+  .studio-demo-page .studio-screenshot-rail .shot a:hover img{transform:translateY(-2px);box-shadow:0 5px 12px #0002}
+}

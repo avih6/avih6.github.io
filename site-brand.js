@@ -237,6 +237,34 @@
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&current){e.preventDefault();close({focus:current.pinned||current.popup.contains(document.activeElement),dismiss:true})}
   });
+  const filters = document.querySelector('.catalog-filters');
+  if (filters) {
+    const options = [...filters.querySelectorAll('button[data-category]')];
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let filterAnimations = [];
+    filters.hidden = false;
+    filters.addEventListener('click', e => {
+      const option = e.target.closest('button[data-category]');
+      if (!option || !options.includes(option) || option.getAttribute('aria-pressed') === 'true') return;
+      cancelOpen();
+      close({dismiss:true});
+      const chosen = option.dataset.category;
+      options.forEach(b => b.setAttribute('aria-pressed', String(b === option)));
+      grid.classList.add('has-filtered');
+      let visible = 0;
+      cards.forEach(card => {card.hidden = chosen !== 'all' && card.dataset.category !== chosen;if (!card.hidden) visible++;});
+      grid.classList.toggle('is-filtered', chosen !== 'all');
+      filterAnimations.forEach(animation => animation.cancel());
+      filterAnimations = [];
+      if (!reduceMotion.matches && typeof Element.prototype.animate === 'function') {
+        filterAnimations = cards.filter(card => !card.hidden).map(card =>
+          card.animate([{opacity:.82},{opacity:1}], {duration:180,easing:'ease-out'}));
+      }
+      const counter = document.getElementById('catalog-count');
+      if (counter) counter.textContent = filters.dataset.countTemplate.replace('{n}', new Intl.NumberFormat(document.documentElement.lang).format(visible));
+    });
+    reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) {filterAnimations.forEach(animation => animation.cancel());filterAnimations = [];} });
+  }
   window.addEventListener('scroll',schedulePosition,{passive:true});
   window.addEventListener('resize',schedulePosition,{passive:true});
   compact.addEventListener('change',()=>{close({focus:current?.pinned===true})});
