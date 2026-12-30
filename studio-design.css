@@ -398,3 +398,7 @@ html[dir=rtl] .studio-product .brand-hero {background:linear-gradient(248deg,var
 @media(prefers-reduced-motion:reduce){
   .studio-catalog .icon-mosaic .mosaic-app-link{transition:none}
 }
+
+/* Catalog has its own prominent wordmark. Keep its navigation at the
+   logical end without repeating the brand in the header. */
+.studio-catalog .brand-bar .brand-nav {margin-inline-start:auto}
