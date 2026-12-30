@@ -638,3 +638,36 @@ html[data-theme=dark] .studio-demo-page .demo-radio {--demo-accent:#8ed5d6;--dem
   .studio-demo-page .product-legal-footer .wrap {padding-right:58px;padding-bottom:0}
 }
 @media(min-width:681px) {.studio-demo-page .product-legal-footer .wrap {padding-right:58px}}
+
+/* Compact editorial artwork: illustration rather than a fake interaction.
+   Four specific products use this shallow visual without any device operation. */
+.studio-demo-page .static-editorial-art {
+  --ink-art:#294d80;--ink-art-light:#6083ba;--art-line:#dce8ff;--lamp:#efbd55;
+  --radio-accent:#197e86;--finger-accent:#4b74b8;
+  margin:0;min-width:0;width:min(100%,420px);position:relative;justify-self:center;
+  display:flex;align-items:center;justify-content:center;isolation:isolate;
+}
+html[data-theme=dark] .studio-demo-page .static-editorial-art {
+  --ink-art:#385b90;--ink-art-light:#81a5d9;--art-line:#dbe8ff;--lamp:#ffdc91;
+  --radio-accent:#82d5d9;--finger-accent:#a1c3fa;
+}
+.studio-demo-page .static-editorial-art svg {display:block;width:100%;height:auto;max-height:172px;overflow:hidden}
+.studio-demo-page .editorial-qr {gap:22px;padding:4px 0}
+.studio-demo-page .editorial-qr-code {display:grid;place-items:center;flex:none;background:#fff;width:122px;height:122px;border-radius:12px;border:1px solid #dce4ef}
+.studio-demo-page .editorial-qr-code img {width:108px;height:108px;object-fit:contain}
+.studio-demo-page .editorial-qr-text {display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.studio-demo-page .editorial-qr-text small {font-size:.85rem;color:var(--subtle)}
+.studio-demo-page .editorial-qr-text bdi {font-size:1.1rem;font-weight:750;color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:830px){
+  .studio-demo-page .brand-hero:has(.static-editorial-art) .wrap {gap:14px}
+  .studio-demo-page .static-editorial-art {justify-self:center;width:min(100%,360px)}
+  .studio-demo-page .static-editorial-art svg {max-height:128px}
+}
+@media(max-width:430px){
+  .studio-demo-page .brand-hero:has(.static-editorial-art) {padding-bottom:20px}
+  .studio-demo-page .brand-hero:has(.static-editorial-art) .wrap {gap:12px}
+  .studio-demo-page .static-editorial-art svg {max-height:104px}
+  .studio-demo-page .editorial-qr {gap:14px;padding:0}
+  .studio-demo-page .editorial-qr-code {width:94px;height:94px}
+  .studio-demo-page .editorial-qr-code img {width:82px;height:82px}
+}
