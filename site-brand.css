@@ -43,3 +43,64 @@ h1,h2,h3,figcaption,.footer-links a,.brand-nav a{overflow-wrap:anywhere}.brand-h
 @media(max-width:680px){.app-card .card-top{min-height:54px}}
 .preview-copy .preview-close{margin-top:12px;min-height:48px;max-width:100%;font-size:.9rem}.app-card .preview-copy .preview-close{margin-top:8px}.catalog-preview-row .preview-copy p{margin:0}.app-card .preview-copy p{margin:0}
 @media(max-width:680px){.app-card .preview-image-link{width:min(100%,calc(100vw - 150px),250px);max-width:100%;margin-inline:auto}.brand-section .gallery .shot{flex-basis:min(82%,calc(100vw - 90px),284px);max-width:min(82%,calc(100vw - 90px),284px)}.brand-section .gallery[data-count="1"] .shot{width:min(100%,calc(100vw - 150px),284px);max-width:100%}}
+
+/* Floating catalog preview: never participates in the app grid's layout. */
+.app-card[data-preview-active=true] { border-color:var(--blue); box-shadow:var(--shadow); }
+.catalog-popover {
+  position:fixed; z-index:20; width:min(286px,calc(100vw - 24px)); min-width:0;
+  margin:0; padding:12px; background:var(--surface); color:var(--ink);
+  border:1px solid var(--line); border-radius:16px;
+  box-shadow:0 14px 42px #0c234b40; overflow:auto; overscroll-behavior:contain;
+  animation:popover-in .16s ease-out;
+}
+@keyframes popover-in {from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.catalog-popover .card-preview {
+  display:flex; flex-direction:column; align-items:stretch;
+  position:static; width:100%; min-width:0; height:auto; max-height:none;
+  gap:10px; padding:0; overflow:visible; background:transparent; border:0;
+  border-radius:0; animation:none;
+}
+.catalog-popover .card-preview[hidden] {display:none}
+.catalog-popover .preview-image-link {
+  display:flex; flex-direction:column; align-items:center;
+  width:100%; padding:0; gap:4px; margin:0; background:none; border:0;
+  min-height:48px; text-decoration:none; color:var(--blue);
+}
+.catalog-popover .preview-image-link img {
+  display:block; width:auto; height:min(290px,40vh); max-width:100%;
+  object-fit:contain; border-radius:10px; border:0; background:none; box-shadow:none;
+}
+.catalog-popover .preview-enlarge {font-size:.84rem; font-weight:650; padding:5px; text-align:center; line-height:1.35}
+.catalog-popover .preview-image-link:hover .preview-enlarge {text-decoration:underline}
+.catalog-popover .preview-copy {display:flex; flex-direction:column; gap:7px; min-width:0}
+.catalog-popover .preview-heading {display:none}
+.catalog-popover .preview-copy p {
+  font-size:.9rem; line-height:1.42; color:var(--ink); overflow:visible;
+  max-height:none; margin:0; overflow-wrap:break-word;
+}
+.catalog-popover .preview-close {
+  align-self:stretch; min-height:48px; margin:0; padding:8px 12px; font-size:.88rem;
+}
+.catalog-popover-modal {
+  inset:0; margin:auto; max-height:min(86vh,700px);
+  width:min(320px,calc(100vw - 32px)); border-radius:18px; padding:16px;
+}
+.catalog-popover-modal::backdrop {background:#08122280}
+.catalog-popover-modal .preview-heading {display:block;font-size:1rem;font-weight:750;line-height:1.35;order:-1}
+.catalog-popover-modal .preview-image-link img {height:min(310px,42vh)}
+.catalog-popover[data-has-image=false] {width:min(286px,calc(100vw - 24px))}
+@media(prefers-reduced-motion:reduce) {.catalog-popover{animation:none!important}}
+@media(forced-colors:active) {.catalog-popover{border:1px solid CanvasText}}
+
+/* Hover keeps the actual screenshot prominent, not a second long product page. */
+.catalog-popover:not(.catalog-popover-modal)[data-pinned=false] {
+  width:min(250px,calc(100vw - 24px)); padding:10px; border-radius:14px;
+}
+.catalog-popover:not(.catalog-popover-modal)[data-pinned=false] .preview-close {display:none}
+.catalog-popover:not(.catalog-popover-modal)[data-pinned=false][data-has-image=true] .preview-copy {display:none}
+.catalog-popover:not(.catalog-popover-modal)[data-pinned=false] .preview-image-link img {
+  height:min(300px,42vh); max-height:calc(100vh - 84px)
+}
+.catalog-popover:not(.catalog-popover-modal)[data-pinned=false] .preview-enlarge {
+  padding:4px 5px 1px;
+}
