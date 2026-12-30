@@ -1,1 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 245" role="img" aria-label="Illustration"><g fill="none" stroke="#8ad6af" stroke-width="2.5"><rect x="51" y="45" width="141" height="111" rx="15" fill="#145c3e" transform="rotate(-7 121 100)"/><rect x="188" y="46" width="141" height="111" rx="15" fill="#145c3e" transform="rotate(7 259 100)"/><rect x="115" y="77" width="150" height="119" rx="17" fill="#174f3d"/></g><g stroke="#a6f2ca" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M134 179l41-46 32 27 16-20 24 28"/><circle cx="227" cy="111" r="9" fill="#a6f2ca" stroke="none"/></g><circle cx="267" cy="183" r="25" fill="#a6f2ca" stroke="#0d3d29" stroke-width="3"/><path d="M255 183l8 8 15-17" stroke="#0d3d29" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 245" role="img" aria-label="Illustration">
+  <style>
+    .photo{transform-box:fill-box;transform-origin:center;animation:photo-appear 580ms cubic-bezier(.22,.82,.26,1) both}
+    .second{animation-delay:75ms}.front{animation-delay:150ms}
+    .check{transform-box:fill-box;transform-origin:center;animation:check-appear 340ms cubic-bezier(.22,.82,.26,1) 560ms both}
+    @keyframes photo-appear{0%{opacity:0;transform:translateY(15px) scale(.95)}70%{opacity:1;transform:translateY(-2px) scale(1.008)}100%{opacity:1;transform:none}}
+    @keyframes check-appear{0%{opacity:0;transform:scale(.84)}100%{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.photo,.check{animation:none}}
+  </style>
+  <g class="photo">
+    <g transform="rotate(-7 121 100)">
+      <rect x="51" y="45" width="141" height="111" rx="15" fill="#145c3e" stroke="#8ad6af" stroke-width="2.5"/>
+      <g stroke="#a6f2ca" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="83" cy="68" r="7" fill="#a6f2ca" stroke="none"/>
+        <path d="M62 137l39-44 26 28 22-24 32 36"/>
+      </g>
+    </g>
+  </g>
+  <g class="photo second">
+    <g transform="rotate(7 259 100)">
+      <rect x="188" y="46" width="141" height="111" rx="15" fill="#145c3e" stroke="#8ad6af" stroke-width="2.5"/>
+      <g stroke="#a6f2ca" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="299" cy="72" r="8" fill="#a6f2ca" stroke="none"/>
+        <path d="M199 135l27-32 24 19 27-35 41 46"/>
+      </g>
+    </g>
+  </g>
+  <g class="photo front">
+    <rect x="115" y="77" width="150" height="119" rx="17" fill="#174f3d" stroke="#8ad6af" stroke-width="2.5"/>
+    <g stroke="#a6f2ca" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M134 179l41-46 32 27 16-20 24 28"/>
+      <circle cx="227" cy="111" r="9" fill="#a6f2ca" stroke="none"/>
+    </g>
+  </g>
+  <g class="check">
+    <circle cx="267" cy="183" r="25" fill="#a6f2ca" stroke="#0d3d29" stroke-width="3"/>
+    <path d="M255 183l8 8 15-17" stroke="#0d3d29" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
