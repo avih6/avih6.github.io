@@ -1,0 +1,20 @@
+/* AdMatai product pages only: keep existing theme control in the header flow. */
+.admatai-product-page .brand-bar .wrap{align-items:center;flex-wrap:wrap;gap:8px}
+.admatai-product-page .brand-nav{margin-inline-start:auto;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
+.admatai-product-page .brand-nav a{min-width:0;min-height:48px;overflow-wrap:anywhere}
+.admatai-product-page .brand-nav .language{min-height:48px;max-width:100%}
+.admatai-product-page .theme-fab{position:static;inset:auto;flex:0 0 50px;inline-size:50px;block-size:50px;box-shadow:none;z-index:auto}
+.admatai-product-page .theme-fab:hover{transform:none}
+.admatai-product-page .theme-fab:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:420px){.admatai-product-page .brand-bar .wrap{row-gap:6px;padding-block:8px}.admatai-product-page .brand-nav{gap:7px}.admatai-product-page .brand-nav a{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.admatai-product-page .theme-fab{transition:none}}
+
+/* At large text sizes, keep the countdown values outside the decorative gauge
+   rather than shrinking type or letting text overlap its progress arc. */
+.admatai-product-page .demo-service{container-type:inline-size}
+@container (max-width:12rem){
+  .admatai-product-page .demo-pazam-ring{aspect-ratio:auto;grid-template-rows:auto auto;gap:10px}
+  .admatai-product-page .demo-pazam-ring>svg{position:static;inset:auto;width:min(100%,180px);height:auto;grid-row:1}
+  .admatai-product-page .pazam-center{grid-row:2;width:100%;max-width:100%;overflow-wrap:anywhere}
+  .admatai-product-page .pazam-number{font-size:2rem}
+}
