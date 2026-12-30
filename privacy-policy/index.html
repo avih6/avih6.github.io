@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script>function gtag(){if(typeof window.avih6Track==="function")window.avih6Track.apply(null,arguments);}</script>
+<meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, follow">
     <script>
       if (window.location.pathname.endsWith('/') && window.location.pathname !== '/') {
@@ -179,6 +179,12 @@
             width: 22px;
             height: 22px;
         }
+            .limited-measurement-controls { border: 1px solid currentColor; border-radius: 12px; padding: 16px; margin: 20px 0; }
+        .limited-measurement-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+        .limited-measurement-buttons button { min-height: 44px; padding: 10px 14px; border: 1px solid currentColor; border-radius: 8px; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+        .limited-measurement-buttons button:disabled { opacity: .6; cursor: default; }
+        .limited-measurement-buttons button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+        .limited-measurement-note { margin-top: 12px; }
     </style>
     <script>
   const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
@@ -234,7 +240,8 @@
   window.addEventListener('DOMContentLoaded', updateThemeIcon);
 </script>
 <link rel="stylesheet" href="/site-privacy.css">
-<script defer src="/site-privacy.js" data-measurement-id="G-650BH6MCPS"></script>
+<script defer src="/site-privacy.js"></script>
+<script defer src="/site-limited-analytics.js"></script>
 </head>
 <body>
     
@@ -255,7 +262,7 @@
             </li>
             <li><a href="#third-party-analytics">Website Analytics and Third-Party Services</a>
                 <ul>
-                    <li><a href="#google-analytics">Website analytics disabled</a></li>
+                    <li><a href="#google-analytics">Optional website measurement</a></li>
                     <li><a href="#third-party-policies">Third-Party Privacy Policy References</a></li>
                 </ul>
             </li>
@@ -279,18 +286,29 @@
     <h2 id="website-operations">2. Website Operations & Local Data Handling</h2>
     
     <h3 id="browser-rendering">2.1 Client-Side Browser Execution</h3>
-    <p>The website consists of static client-side web technologies (HTML5, CSS3, and modern JavaScript) executed entirely in the visitor's local web browser. No website-hosted registration, upload or payment form is provided. Public invitation pages pass the invitation to the relevant app and do not initialize analytics. The rest of the website does not initialize analytics either.</p>
+    <p>The website consists of static client-side web technologies (HTML5, CSS3, and modern JavaScript) executed entirely in the visitor's local web browser. No website-hosted registration, upload or payment form is provided. Public invitation pages pass the invitation to the relevant app without website measurement. Optional measurement is limited to the public homepage and public product presentation pages described in section 3; other pages, including this legal page, do not initialize measurement.</p>
 
     <h3 id="local-preferences">2.2 Local Storage & Theme Preferences</h3>
-    <p>Display and language settings may be stored in the browser to remember preferences. No analytics preference is needed because website analytics is disabled. Old website analytics preferences and first-party Google Analytics cookies may be removed when the website is opened.</p>
+    <p>Display and language settings may be stored in the browser to remember preferences. Only if you choose a measurement setting below, a simple on/off preference is saved in your browser local storage. This setting is not a visitor identifier, account or tracking cookie. Older analytics settings are not reused and older first-party Analytics cookies may be removed by the website.</p>
 
     <h2 id="third-party-analytics">3. Website Analytics and Third-Party Services</h2>
 
-    <h3 id="google-analytics">3.1 Website analytics disabled</h3>
-    <p>The website no longer initializes Google Analytics 4 or sends website analytics events. Access to the website does not require any analytics choice. This applies also to previously saved analytics preferences.</p>
+    <h3 id="google-analytics">3.1 Optional website measurement</h3>
+    <p>Website measurement is off by default, and access to the website never requires an analytics choice or account. Nothing is sent to the website Analytics property before you deliberately enable the optional setting below. This policy page does not load the Google tag, even after enabling measurement. You can disable it at any time using the same control.</p>
+    <p><strong>Purpose and scope:</strong> With your permission, Google Analytics 4 is used solely for limited estimates of page views on the public homepage and the 17 public product presentation pages, including their existing language versions. The site does not measure legal, archival, invitation, unlisted or private pages, pages with search parameters or fragments, or visits with any document referrer. The initial measurement may include the exact approved public page and language path and its public title. Reports can group these known paths by product. The site does not supply account identifiers, app data, raw query parameters or referrer information. It relies on the initial consent-denied measurement signal without queuing a duplicate manual page view; Google may generate additional standard measurement or consent-related signals.</p>
+    <p><strong>Google processing:</strong> Analytics and advertising storage permissions stay denied, and advertising personalization and Google Signals are disabled in the site's tag configuration. The dedicated property also has enhanced measurement, Google Signals, user-provided data collection, granular location and device reporting, and advertising personalization disabled, with no advertising-account link. Google describes this type of measurement as cookieless: its tag is configured not to read or write first-party analytics cookies. Google still receives ordinary network/device information, which may include your IP address, browser/user-agent, language, screen resolution and other technical or consent signals. The Google tag may generate temporary client and session parameters even without analytics cookies; these are not account identifiers provided by avih6, and the tag is configured not to persist them in browser analytics storage. Google may process the resulting measurements according to its services and settings; this is not a promise that the measurement is anonymous, exact, or a count of all visitors. The tag is a third-party service and is loaded only on an eligible page after your choice.</p>
+    <p>See <a href="https://support.google.com/analytics/answer/13802165" target="_blank" rel="noopener noreferrer">Google's consent mode reference</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy & Terms</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.</p>
+    <div class="limited-measurement-controls" aria-labelledby="google-analytics">
+        <p id="limited-measurement-status" role="status" aria-live="polite">Optional website measurement is off unless deliberately enabled.</p>
+        <div class="limited-measurement-buttons">
+            <button type="button" id="limited-measurement-enable" disabled>Enable limited measurement</button>
+            <button type="button" id="limited-measurement-disable" disabled>Keep measurement off / Disable</button>
+        </div>
+        <p class="limited-measurement-note">Changing your choice here does not send a measurement. If enabled, it applies on the next eligible page you visit. Disabling stops new tag initialization; close or reload previously opened measurement-enabled tabs to ensure they stop. It does not undo information already sent.</p>
+    </div>
     <ul>
-        <li><strong>Previous analytics:</strong> Prior website versions may have provided Google Analytics measurement of browser, device and page-use information. The current website does not send those events.</li>
-        <li><strong>Previous provider records:</strong> Data processed by a third-party provider before this change may be retained under the provider practices and applicable settings. Disabling website analytics does not by itself delete previously processed records.</li>
+        <li><strong>Retention:</strong> The dedicated website Analytics property is configured for two months of event-level and user-level retention, without resetting user-level retention on new activity. Standard aggregate reports and other provider records may follow different retention periods. Changing or clearing your local preference does not erase provider records already processed. You may contact the website support address below with data protection inquiries.</li>
+        <li><strong>Limitations:</strong> Visitors who do not choose measurement, who block it, or whose visit does not meet the eligibility checks are not included. Measurements are incomplete estimates, not exact unique people or sessions.</li>
     </ul>
 
     <h3 id="third-party-policies">3.2 Third-Party Privacy Policy References</h3>
@@ -301,18 +319,18 @@
 
     <h2 id="external-applications">4. Official Hosting & External Application Links</h2>
     <p>The website is hosted on distributed infrastructure provided by GitHub Pages (<a href="https://avih6.github.io">https://avih6.github.io</a>) and provides links to Google Play listings. GitHub may process connection information and traffic data under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>. Some public pages use Google Fonts, which may involve connection and browser information. Visiting external links is subject to the destination policies.</p>
-    <p><strong>Dedicated Mobile Application Policies:</strong> Dedicated app policies are linked from the corresponding presentation pages. Website analytics is disabled; the app policies describe Android application data processing separately.</p>
+    <p><strong>Dedicated Mobile Application Policies:</strong> Dedicated app policies are linked from the corresponding presentation pages. Optional website measurement is separate from Android application data processing and is described in section 3.</p>
 
     <h2 id="user-rights">5. User Rights & Local Data Management</h2>
     <p>Because the website does not maintain a website account system, some data controls are exercised through the browser and the relevant provider:</p>
     <ul>
-        <li><strong>Local Data Removal:</strong> Clearing browser site data removes locally stored preferences and cookies. The website no longer initializes analytics. Previously processed provider data is not erased solely by clearing browser storage.</li>
-        <li><strong>Provider and support records:</strong> Hosting, previous website analytics and email correspondence may involve records retained by the relevant service. Privacy, access, correction or deletion inquiries may be sent to the contact address below. The response may require identifying the relevant data and service.</li>
+        <li><strong>Local Data Removal:</strong> Clearing browser site data removes locally stored preferences and cookies, returning optional measurement to its off-by-default state. Previously processed provider data is not erased solely by clearing browser storage.</li>
+        <li><strong>Provider and support records:</strong> Hosting, optional or previous website analytics and email correspondence may involve records retained by the relevant service. Privacy, access, correction or deletion inquiries may be sent to the contact address below. The response may require identifying the relevant data and service.</li>
         <li><strong>Privacy Inquiries:</strong> Visitors may direct any privacy inquiries or questions regarding website applications to <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</li>
     </ul>
 
     <h2 id="data-security">6. Data Security</h2>
-    <p>The public website is served over HTTPS through GitHub Pages. Website analytics is disabled as described in this policy. No method of storage or internet transmission guarantees absolute security.</p>
+    <p>The public website is served over HTTPS through GitHub Pages. Optional website measurement, when separately enabled, is limited as described in this policy. No method of storage or internet transmission guarantees absolute security.</p>
 
     <h2 id="childrens-privacy">7. Children’s Privacy</h2>
     <p>The Service is designed for a general audience. There is no intentional collection or solicitation of personal information from children under the age of 13. If a child has sent personal information by email without appropriate permission, contact the address below to request review and appropriate removal.</p>
@@ -320,7 +338,7 @@
     <h2 id="international-regulations">8. International Privacy Regulations & Scope</h2>
     <ul>
         <li><strong>European & UK GDPR Compliance:</strong> Visitors may have data protection rights under applicable EEA, UK, Swiss and other privacy frameworks. The scope of rights depends on the applicable law and data processing.</li>
-        <li><strong>California Consumer Privacy Act (CCPA):</strong> Applicable US state privacy rights may be exercised through the contact channel. Website analytics is disabled on all website routes.</li>
+        <li><strong>California Consumer Privacy Act (CCPA):</strong> Applicable US state privacy rights may be exercised through the contact channel. Optional limited website measurement is addressed in section 3; it is off by default.</li>
     </ul>
 
     <h2 id="policy-changes">9. Policy Changes & Transfer of Ownership</h2>
