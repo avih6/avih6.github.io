@@ -83,7 +83,88 @@
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const img of shots)if(visible.has(img))reveal(img)});
     motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();for(const animation of active.values())animation.cancel()}});
   }
-  // Brand footer only: annual year follows the developer's Israel calendar, never policy dates.
+  // Product screenshot viewer: normal tap/click opens a native dialog; original links remain the fallback.
+  if(document.body.matches('.studio-page.studio-product') && typeof HTMLDialogElement!=='undefined' && typeof HTMLDialogElement.prototype.showModal==='function'){
+    const labels={
+      en:{title:'Screenshots',close:'Close',previous:'Previous screenshot',next:'Next screenshot',scroll:'Scrollable image',enlarge:'Enlarge screenshot',error:'This screenshot could not be loaded.',original:'Open original image'},
+      he:{title:'צילומי מסך',close:'סגירה',previous:'צילום מסך קודם',next:'צילום מסך הבא',scroll:'תמונה ניתנת לגלילה',enlarge:'הגדלת צילום מסך',error:'לא ניתן לטעון את צילום המסך.',original:'פתיחת התמונה המקורית'},
+      ru:{title:'Скриншоты',close:'Закрыть',previous:'Предыдущий скриншот',next:'Следующий скриншот',scroll:'Прокручиваемое изображение',enlarge:'Увеличить скриншот',error:'Не удалось загрузить скриншот.',original:'Открыть оригинал'}
+    }[doc.lang]||{title:'Screenshots',close:'Close',previous:'Previous screenshot',next:'Next screenshot',scroll:'Scrollable image',enlarge:'Enlarge screenshot',error:'This screenshot could not be loaded.',original:'Open original image'};
+    const rtl=doc.dir==='rtl',nf=new Intl.NumberFormat(doc.lang),svgNS='http://www.w3.org/2000/svg';
+    const galleries=[...document.querySelectorAll('.studio-screenshot-rail')];
+    let viewer=null;
+    function control(name,kind){
+      const btn=document.createElement('button');btn.type='button';btn.className='avih6-lightbox-control';btn.dataset.kind=kind;btn.setAttribute('aria-label',name);btn.title=name;
+      const svg=document.createElementNS(svgNS,'svg'),path=document.createElementNS(svgNS,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','24');svg.setAttribute('height','24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','2.3');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');
+      path.setAttribute('d',kind==='close'?'M6 6 18 18M18 6 6 18':kind==='previous'?'m15 5-7 7 7 7':'m9 5 7 7-7 7');svg.append(path);btn.append(svg);return btn;
+    }
+    function galleryItems(rail){
+      return [...rail.querySelectorAll('.shot a[href]')].flatMap(link=>{
+        const img=link.querySelector('img');if(!img)return [];
+        try{const url=new URL(link.getAttribute('href'),location.href);if(url.origin!==location.origin||!/(?:\.png|\.webp|\.jpe?g|\.avif)$/i.test(url.pathname))return [];return [{link,src:url.href,alt:img.alt||link.closest('.shot')?.querySelector('figcaption')?.textContent?.trim()||labels.title}]}catch{return []}
+      });
+    }
+    function openGallery(items,start,opener){
+      if(viewer?.open)return false;
+      const dialog=document.createElement('dialog');dialog.className='avih6-lightbox';dialog.setAttribute('aria-labelledby','avih6-lightbox-title');
+      const header=document.createElement('header');header.className='avih6-lightbox-header';const title=document.createElement('h2');title.id='avih6-lightbox-title';title.textContent=labels.title;
+      const closeBtn=control(labels.close,'close');header.append(title,closeBtn);
+      const scroller=document.createElement('div');scroller.className='avih6-lightbox-scroll';scroller.tabIndex=0;scroller.setAttribute('role','region');scroller.setAttribute('aria-label',labels.scroll);
+      const image=document.createElement('img');image.className='avih6-lightbox-image';image.decoding='async';
+      const error=document.createElement('div');error.className='avih6-lightbox-error';error.hidden=true;const errorText=document.createElement('p');errorText.textContent=labels.error;const original=document.createElement('a');original.textContent=labels.original;original.target='_blank';original.rel='noopener noreferrer';error.append(errorText,original);
+      scroller.append(image,error);
+      const footer=document.createElement('footer');footer.className='avih6-lightbox-footer';const prev=control(labels.previous,'previous'),next=control(labels.next,'next');const caption=document.createElement('div');caption.className='avih6-lightbox-caption';caption.setAttribute('aria-live','polite');caption.setAttribute('aria-atomic','true');const name=document.createElement('span'),position=document.createElement('bdi');position.className='avih6-lightbox-position';caption.append(name,position);footer.append(prev,caption,next);dialog.append(header,scroller,footer);
+      let index=start,gesture=null;const contacts=new Set();
+      function render(i){
+        if(i<0||i>=items.length)return;
+        index=i;const item=items[index];image.hidden=false;error.hidden=true;image.alt=item.alt;original.href=item.src;name.textContent=item.alt;position.textContent=nf.format(index+1)+' / '+nf.format(items.length);image.src=item.src;
+        prev.setAttribute('aria-disabled',String(index===0));next.setAttribute('aria-disabled',String(index===items.length-1));
+        scroller.scrollTop=0;scroller.scrollLeft=0;
+      }
+      const step=(delta)=>{if(index+delta>=0&&index+delta<items.length)render(index+delta)};
+      function cleanup(){if(viewer===dialog)viewer=null;doc.classList.remove('avih6-lightbox-open');dialog.remove();if(opener.isConnected)opener.focus({preventScroll:true})}
+      closeBtn.addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('close',cleanup,{once:true});
+      dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close()});
+      dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+      image.addEventListener('error',()=>{image.hidden=true;error.hidden=false});
+      image.addEventListener('load',()=>{image.hidden=false;error.hidden=true});
+      prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+      dialog.addEventListener('keydown',e=>{
+        if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+        if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step((e.key==='ArrowRight')!==rtl?1:-1)}
+      });
+      const zoomed=()=>window.visualViewport&&window.visualViewport.scale>1.05;
+      scroller.addEventListener('pointerdown',e=>{
+        if(e.pointerType!=='touch')return;
+        contacts.add(e.pointerId);
+        if(contacts.size!==1||zoomed()||!e.isPrimary){gesture=null;return}
+        gesture={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:scroller.scrollTop,vertical:false}
+      },{passive:true});
+      scroller.addEventListener('pointermove',e=>{
+        if(!gesture||gesture.id!==e.pointerId)return;
+        const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+        if(Math.abs(dy)>13&&Math.abs(dy)>Math.abs(dx)*1.05)gesture.vertical=true;
+      },{passive:true});
+      function cancelGesture(e){contacts.delete(e.pointerId);if(gesture?.id===e.pointerId)gesture=null}
+      scroller.addEventListener('pointercancel',cancelGesture,{passive:true});
+      scroller.addEventListener('pointerup',e=>{
+        contacts.delete(e.pointerId);if(!gesture||gesture.id!==e.pointerId){gesture=null;return}
+        const g=gesture;gesture=null;const dx=e.clientX-g.x,dy=e.clientY-g.y;
+        if(g.vertical||contacts.size||zoomed()||Math.abs(scroller.scrollTop-g.scroll)>8||Math.abs(dx)<54||Math.abs(dx)<Math.abs(dy)*1.5)return;
+        step((dx<0)!==rtl?1:-1)
+      },{passive:true});
+      document.body.append(dialog);
+      try{dialog.showModal()}catch{dialog.remove();return false}
+      viewer=dialog;doc.classList.add('avih6-lightbox-open');if(items.length<2){prev.hidden=true;next.hidden=true}
+      render(start);closeBtn.focus({preventScroll:true});return true;
+    }
+    for(const rail of galleries){const items=galleryItems(rail);items.forEach((item,index)=>{
+      item.link.setAttribute('aria-haspopup','dialog');item.link.setAttribute('aria-label',labels.enlarge+': '+item.alt);
+      item.link.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;if(openGallery(items,index,item.link))e.preventDefault()});
+    })}
+  }
+    // Brand footer only: annual year follows the developer's Israel calendar, never policy dates.
   const updateCopyrightYear=()=>{
     let year;
     try{year=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',year:'numeric'}).format(new Date())}catch{year=String(new Date().getFullYear())}

@@ -944,3 +944,32 @@ main#main-content[tabindex='-1']:focus{outline:none}
 @media(hover:hover) and (pointer:fine){.studio-page .app-card .card-product-link:hover .card-title{text-decoration:underline;text-underline-offset:3px}}
 .studio-page .app-card .details-toggle[hidden]{display:none!important}
 @media(max-width:680px),(hover:none),(pointer:coarse){.studio-page .app-card .details-toggle{display:none!important}.studio-page .catalog-popover{display:none!important}}
+
+/* Shared, accessible phone screenshot viewer. Static original links remain the no-JS fallback. */
+html.avih6-lightbox-open{overflow:hidden;scrollbar-gutter:stable}
+.avih6-lightbox{
+ width:min(760px,calc(100vw - 24px));max-width:calc(100vw - 24px);height:min(90vh,860px);height:min(90svh,860px);max-height:calc(100% - 20px);
+ margin:auto;padding:0;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--surface);
+ box-shadow:0 18px 66px #0005;overflow:hidden;font-family:inherit;
+}
+.avih6-lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.avih6-lightbox::backdrop{background:#000a}
+.avih6-lightbox-header,.avih6-lightbox-footer{display:grid;align-items:center;gap:12px;padding:10px 16px;background:var(--surface)}
+.avih6-lightbox-header{grid-template-columns:minmax(0,1fr) auto;border-block-end:1px solid var(--line)}
+.avih6-lightbox-header h2{font-size:1.15rem;font-weight:700;line-height:1.35;margin:0;overflow-wrap:anywhere;letter-spacing:normal}
+.avih6-lightbox-scroll{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;background:var(--bg);display:block;padding:10px 13px;scrollbar-gutter:stable}
+.avih6-lightbox-scroll:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.avih6-lightbox-image{display:block;margin-inline:auto;width:auto;max-width:min(100%,620px);height:auto;max-height:none;object-fit:contain;border-radius:8px}
+.avih6-lightbox-image[hidden],.avih6-lightbox-error[hidden],.avih6-lightbox-control[hidden]{display:none!important}
+.avih6-lightbox-error{display:grid;place-items:center;gap:10px;min-height:120px;text-align:center;padding:16px;color:var(--subtle)}
+.avih6-lightbox-error a{color:var(--blue);min-height:48px;display:flex;align-items:center}
+.avih6-lightbox-footer{grid-template-columns:48px minmax(0,1fr) 48px;border-block-start:1px solid var(--line)}
+.avih6-lightbox-control{width:48px;height:48px;min-width:48px;min-height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--ink);background:var(--bg);padding:0;cursor:pointer;justify-self:center}
+.avih6-lightbox-control svg{display:block;width:24px;height:24px}
+html[dir=rtl] .avih6-lightbox-control:is([data-kind=previous],[data-kind=next]) svg{transform:scaleX(-1)}
+.avih6-lightbox-control[aria-disabled=true]{opacity:.38;cursor:default}
+.avih6-lightbox-control:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.avih6-lightbox-control:not([aria-disabled=true]):hover{background:var(--soft)}}
+.avih6-lightbox-caption{display:grid;gap:3px;min-width:0;text-align:center;color:var(--ink);font-size:.94rem;line-height:1.4;overflow-wrap:anywhere;font-weight:600}
+.avih6-lightbox-position{font-size:.82rem;color:var(--subtle);font-weight:400}
+@media(max-width:480px){.avih6-lightbox{border-radius:15px;width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:min(94vh,860px);height:min(94svh,860px)}.avih6-lightbox-header,.avih6-lightbox-footer{padding:8px 10px;gap:8px}.avih6-lightbox-scroll{padding:8px 7px;scrollbar-gutter:auto}}
