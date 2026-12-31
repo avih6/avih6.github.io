@@ -334,6 +334,7 @@
     if(!canPreview()||blockedPointer||current?.pinned||document.hidden)return;
     cancelClose();cancelOpen();
     if(current?.card===card)return;
+    if(current){if(inTransferGap())return;close()}
     pendingCard=card;
     openTimer=setTimeout(()=>{
       openTimer=0;pendingCard=null;

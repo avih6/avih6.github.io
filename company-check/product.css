@@ -83,3 +83,7 @@ html[data-theme="dark"] .company-product{--cc-accent:#7dd3fc;--cc-secondary:#5ee
 .company-product .cc-funds-art>div{display:grid;gap:6px;padding:11px;background:var(--cc-tint);border-radius:10px;font-size:.82rem;color:var(--cc-accent)}
 .company-product .cc-funds-art svg{width:32px;height:32px;color:var(--cc-secondary)}
 @media(max-width:740px){.company-product .cc-search-feature{grid-template-columns:1fr}.company-product .cc-number-art{grid-row:auto;grid-column:1;width:100%}.company-product .cc-risk-feature{grid-row:auto}}
+
+/* Keep the internal dossier composition balanced; avoid an artificially tall empty panel. */
+@media(min-width:961px){.company-product .cc-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.company-product .cc-risk-feature{grid-row:auto}.company-product .cc-registry-list,.company-product .cc-ngo-labels,.company-product .cc-funds-art{margin-block-start:auto}}
+@media(min-width:741px) and (max-width:960px){.company-product .cc-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.company-product .cc-risk-feature{grid-row:auto;grid-column:1/-1}}
