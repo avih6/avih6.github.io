@@ -273,12 +273,12 @@
         </ol>
     </div>
 
-    <p><strong>Last Updated:</strong> December 30, 2026</p>
+    <p><strong>Last Updated:</strong> December 31, 2026</p>
 
     <p data-site-scope-note="true">This legal web page is separate from the Android app and does not initialize website measurement. Optional, off-by-default website measurement on eligible public presentation pages, browser and hosting data handling are described in the <a href="/privacy-policy/">website Privacy Policy</a>.</p>
 <h2 id="overview">1. Overview & Privacy-First Principle</h2>
     <p>The "Electricity Calculator" (מחשבון חשמל) application (the "App") is developed and maintained by avih6 as a free, ad-supported utility application. This SERVICE is provided at no cost and is intended for use "AS IS".</p>
-    <p>The App operates on a strict <strong>privacy-first approach</strong>: it does not require user registration, does not create cloud user accounts, and does not transmit personal electricity meter readings, consumption figures, or calculated financial estimates to external servers.</p>
+    <p>The App operates on a strict <strong>privacy-first approach</strong>: it does not require user registration, does not create cloud user accounts, and does not synchronize personal electricity meter readings, consumption figures, or calculated financial estimates to an app-managed cloud account. Android system backup and device transfer are described below.</p>
 
     <h2 id="utility-disclaimer">2. Important Legal & Utility Estimation Disclaimer</h2>
     <div class="warning-box">
@@ -293,9 +293,9 @@
     <h3 id="local-data">3.1 Local Meter Readings & Calculation Records</h3>
     <p>When calculating electricity costs, user-provided inputs are processed strictly on the physical device:</p>
     <ul>
-        <li><strong>Meter Inputs:</strong> Previous and current meter readings, kilowatt-hour (kWh) values, billing period dates, and custom tariff numbers.</li>
-        <li><strong>Local Storage:</strong> Calculation history records are stored exclusively in the device's private local database (Room SQLite & DataStore).</li>
-        <li><strong>No Cloud Transmission:</strong> Personal meter readings and calculation history are never uploaded to or stored on external servers.</li>
+        <li><strong>Meter Inputs:</strong> Previous and current meter readings, kilowatt-hour (kWh) values, billing period selections, and custom tariff numbers.</li>
+        <li><strong>Local Storage:</strong> Calculation history and preferences are saved locally on the device (Room SQLite &amp; DataStore).</li>
+        <li><strong>System Backup &amp; Device Transfer:</strong> The App does not offer cloud-account synchronization or include meter readings or calculation history in tariff requests. Android system backup or device-transfer features may include local calculation history and preferences when enabled on the device.</li>
     </ul>
 
     <h3 id="tariff-updates">3.2 Public Tariff Updates</h3>
@@ -330,9 +330,9 @@
     <p>Any download or distribution through third-party websites, APK mirror portals, or unofficial app stores is unauthorized and unmaintained. avih6 assumes no responsibility for modified, corrupted, or potentially harmful APK files obtained outside the official Google Play Store.</p>
 
         <h2 id="user-rights">6. User Rights & Local Data Management</h2>
-    <p>Because the App operates without user accounts and stores no personal data on external servers, data control is managed directly on the local device:</p>
+    <p>Because the App operates without user accounts, calculation records and preferences are managed locally on the device:</p>
     <ul>
-        <li><strong>Local Data Removal:</strong> Clearing application storage via Android OS Settings or uninstalling the App immediately and permanently erases all locally stored records, history, and preferences from the physical device.</li>
+        <li><strong>Local Data Removal:</strong> Clearing application storage via Android OS Settings or uninstalling the App removes local records, history, and preferences from that device. If Android previously backed them up, a system backup may retain copies according to the system's settings and retention policies.</li>
         <li><strong>Anonymous Diagnostics:</strong> Technical telemetry and crash reports processed by Firebase are pseudonymous, aggregated, and automatically expired according to Google's retention schedules; they cannot be linked to individual user identities or email addresses.</li>
         <li><strong>Privacy Inquiries:</strong> Users may direct any privacy inquiries to <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</li>
     </ul>
