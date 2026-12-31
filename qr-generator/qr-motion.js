@@ -1,0 +1,1 @@
+(()=>{"use strict";const stage=document.querySelector("[data-qr-stage]");if(!stage||!window.IntersectionObserver||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){stage.classList.add("qr-enter");observer.disconnect()}},{threshold:.4});observer.observe(stage)})();
