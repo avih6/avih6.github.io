@@ -140,10 +140,12 @@
   if (!grid) return;
   const cards = [...grid.querySelectorAll('.app-card')];
   const compact = matchMedia('(max-width:680px), (hover:none), (pointer:coarse)');
+  const desktopHover=matchMedia('(hover:hover) and (pointer:fine)');
+  const canPreview=()=>desktopHover.matches&&!compact.matches;
   let current = null, closeTimer = 0, openTimer = 0, frame = 0;
-  let blockedPointer=null, lastPointer=null;
+  let blockedPointer=null, lastPointer=null, pendingCard=null;
   const cancelClose = () => { clearTimeout(closeTimer); closeTimer = 0; };
-  const cancelOpen = () => { clearTimeout(openTimer); openTimer = 0; };
+  const cancelOpen = () => { clearTimeout(openTimer); openTimer = 0; pendingCard=null; };
   const close = ({focus=false,dismiss=false}={}) => {
     cancelClose(); cancelOpen();
     if (!current) return;
@@ -282,6 +284,7 @@
   };
   const open=(card,pinned=false,forceModal=false)=>{
     cancelClose(); cancelOpen();
+    if(!canPreview())return;
     if (current?.card===card) {
       if(pinned) { current.pinned=true; current.carousel?.pause(); current.popup.dataset.pinned='true'; position(); }
       return;
@@ -290,7 +293,7 @@
     const button=card.querySelector('.details-toggle'), panel=card.querySelector('.card-preview'),
       slot=card.querySelector('.preview-slot');
     if(!button || !panel || !slot) return;
-    const modal=forceModal || compact.matches;
+    const modal=forceModal && canPreview();
     if(modal&&!pinned)return;
     const popup=document.createElement(modal?'dialog':'div');
     popup.className='catalog-popover'+(modal?' catalog-popover-modal':'');
@@ -328,9 +331,15 @@
     }
   };
   const queueHover=card=>{
-    if(compact.matches||blockedPointer||current?.pinned)return;
+    if(!canPreview()||blockedPointer||current?.pinned||document.hidden)return;
     cancelClose();cancelOpen();
-    openTimer=setTimeout(()=>{if(!blockedPointer&&card.matches(':hover'))open(card)},120);
+    if(current?.card===card)return;
+    pendingCard=card;
+    openTimer=setTimeout(()=>{
+      openTimer=0;pendingCard=null;
+      const r=card.getBoundingClientRect(),p=lastPointer;
+      if(canPreview()&&!document.hidden&&!blockedPointer&&!card.hidden&&card.matches(':hover')&&p&&p.x>=r.left&&p.x<=r.right&&p.y>=r.top&&p.y<=r.bottom)open(card);
+    },2000);
   };
   // Escape/click dismissal must not reopen a different card revealed below the
   // pointer. Only actual mouse movement can re-arm automatic hovering.
@@ -351,13 +360,14 @@
     const button=card.querySelector('.details-toggle');
     if(!button)continue;
     card.addEventListener('pointerenter',e=>{
-      if(e.pointerType==='mouse')queueHover(card);
+      if(e.pointerType==='mouse'){lastPointer={x:e.clientX,y:e.clientY};queueHover(card)}
     });
     card.addEventListener('pointerleave',()=>{
-      cancelOpen();
+      if(pendingCard===card)cancelOpen();
       if(current?.card===card)armClose();
     });
     button.addEventListener('click',e=>{
+      if(!canPreview()||e.pointerType==='touch'||e.pointerType==='pen')return;
       if(current?.card===card && current.pinned){close({focus:true,dismiss:true});return}
       open(card,true);
       if(e.detail===0&&current&&!current.modal)current.popup.querySelector('.preview-close')?.focus({preventScroll:true});
@@ -370,10 +380,11 @@
     if(current&&e.target.closest('.preview-close')&&current.popup.contains(e.target))close({focus:true,dismiss:true});
   });
   document.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'||e.pointerType==='pen'){cancelOpen();if(current)close()}
     if(current&&!current.modal&&!current.popup.contains(e.target)&&!current.card.contains(e.target))close({dismiss:true});
   });
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&current){e.preventDefault();close({focus:current.pinned||current.popup.contains(document.activeElement),dismiss:true})}
+    if(e.key==='Escape'){cancelOpen();if(current){e.preventDefault();close({focus:current.pinned||current.popup.contains(document.activeElement),dismiss:true})}}
   });
   const filters = document.querySelector('.catalog-filters');
   if (filters) {
@@ -403,7 +414,12 @@
     });
     reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) {filterAnimations.forEach(animation => animation.cancel());filterAnimations = [];} });
   }
-  window.addEventListener('scroll',schedulePosition,{passive:true});
+  window.addEventListener('scroll',()=>{if(pendingCard&&!pendingCard.matches(':hover'))cancelOpen();schedulePosition()},{passive:true});
   window.addEventListener('resize',schedulePosition,{passive:true});
-  compact.addEventListener('change',()=>{close({focus:current?.pinned===true})});
+  const updatePreviewMode=()=>{cancelOpen();if(current)close();for(const card of cards){const b=card.querySelector('.details-toggle');if(b)b.hidden=!canPreview()}};
+  compact.addEventListener('change',updatePreviewMode);
+  desktopHover.addEventListener('change',updatePreviewMode);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelOpen();close()}});
+  window.addEventListener('blur',()=>{cancelOpen();close()});
+  updatePreviewMode();
 })();

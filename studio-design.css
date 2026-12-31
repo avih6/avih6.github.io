@@ -937,3 +937,10 @@ html[dir=rtl] .studio-page.studio-product .nd-faq details[open]>summary svg{tran
 main#main-content[tabindex='-1']:focus{outline:none}
 /* Earlier shared shell styles also declare load-time entrance clocks. Override them until actual entry. */
 .studio-page .app-card:not([data-motion-entered]),.studio-page .icon-mosaic img:not([data-motion-entered]){animation:none!important}
+
+/* Desktop-only optional hover preview; touch users always use direct app links. */
+.studio-page .app-card .card-product-link{color:inherit;text-decoration:none;cursor:pointer;border-radius:12px}
+.studio-page .app-card .card-product-link:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.studio-page .app-card .card-product-link:hover .card-title{text-decoration:underline;text-underline-offset:3px}}
+.studio-page .app-card .details-toggle[hidden]{display:none!important}
+@media(max-width:680px),(hover:none),(pointer:coarse){.studio-page .app-card .details-toggle{display:none!important}.studio-page .catalog-popover{display:none!important}}
