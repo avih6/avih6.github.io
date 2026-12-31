@@ -81,7 +81,7 @@ html[dir=rtl] .admatai-product-page .brand-hero.studio-has-preview{background:tr
 html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-gradient(145deg,#273626,#141d14);box-shadow:0 25px 70px #0006,inset 0 1px #fff1}
 .admatai-product-page .am-original-icon img{width:72%;height:auto;border-radius:24%;display:block}
 .admatai-product-page .brand-primary{min-height:52px;border-radius:14px;box-shadow:0 8px 22px #85631440}
-.admatai-product-page .brand-main.wrap{max-width:980px}
+.admatai-product-page .brand-main.wrap>.brand-section:not(.app-gallery){max-width:980px;margin-inline:auto}
 
 .admatai-product-page .am-countdown-detail .demo-service{max-width:330px;padding:16px;gap:12px}
 .admatai-product-page .am-countdown-detail .demo-pazam-ring{width:min(100%,230px)}
@@ -108,3 +108,94 @@ html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-
 
 @media(max-width:540px){.admatai-product-page .am-clock-art{display:block;width:min(100%,110px);justify-self:center}.admatai-product-page .am-highlight-time{grid-template-columns:minmax(0,1fr) minmax(70px,.42fr)}}
 @media(max-width:350px){.admatai-product-page .am-highlight-time{grid-template-columns:1fr}}
+
+/* Integrate the service gauge directly into the countdown card; no nested big empty panel. */
+.admatai-product-page .am-highlight-time{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);min-height:0;gap:clamp(16px,3vw,34px);padding:clamp(20px,3vw,30px)}
+.admatai-product-page .am-highlight-time .demo-service{width:min(100%,250px);max-width:250px;justify-self:center;margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;gap:0}
+.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,220px)}
+.admatai-product-page .am-highlight-time .pazam-number{font-size:clamp(2rem,4vw,3rem)}
+@media(max-width:540px){.admatai-product-page .am-highlight-time{grid-template-columns:1fr;gap:16px}.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,190px)}}
+
+/* Miniature countdown widgets: real information hierarchy, not placeholder shapes. */
+.admatai-product-page .am-widget-art{max-width:166px;display:grid;gap:9px;width:100%;justify-self:end}
+.admatai-product-page .am-widget-art .am-widget-small,.admatai-product-page .am-widget-art .am-widget-medium{background:color-mix(in srgb,var(--am-green) 10%,var(--am-panel));color:var(--am-ink);border:1px solid var(--am-line);padding:9px;border-radius:12px}
+.admatai-product-page .am-widget-art .am-widget-small{width:76px;min-height:76px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.admatai-product-page .am-widget-art .am-widget-medium{min-height:66px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+.admatai-product-page .am-widget-digit-window{display:block;overflow:hidden;line-height:1.05}
+.admatai-product-page .am-widget-digit{display:block;color:var(--am-green);font-size:1.6rem;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.045em;text-align:center}
+.admatai-product-page .am-widget-medium .am-widget-digit{text-align:start;font-size:1.3rem}
+.admatai-product-page .am-widget-label{display:block;color:var(--am-muted);font-size:.61rem;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.admatai-product-page .am-widget-art .am-widget-ringbox{position:relative;display:grid;place-items:center;padding:0;width:42px;height:42px;border:0;background:none;border-radius:50%}
+.admatai-product-page .am-widget-ringbox .am-widget-circle{position:absolute;inset:0;width:42px;height:42px;border-width:4px}
+.admatai-product-page .am-widget-ringbox bdi{position:relative;font-size:.63rem;font-weight:800;color:var(--am-green)}
+.admatai-product-page .am-widget-art .am-widget-copy{padding:0;border:0;background:none;border-radius:0;display:block;min-width:0}
+@media(prefers-reduced-motion:no-preference){
+.admatai-product-page .am-widget-art.am-in-view .am-widget-digit{animation:am-widget-roll 490ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-widget-art.am-in-view .am-widget-medium .am-widget-digit{animation-delay:90ms}
+.admatai-product-page .am-widget-art.am-in-view .am-widget-medium .am-widget-circle{animation-name:am-widget-real-sweep;animation-duration:740ms}
+}
+@keyframes am-widget-roll{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes am-widget-real-sweep{from{--am-widget-angle:0deg}to{--am-widget-angle:223.2deg}}
+@media(max-width:540px){.admatai-product-page .am-highlight-widget{grid-template-columns:minmax(0,1fr) minmax(100px,.8fr);gap:12px}.admatai-product-page .am-widget-art{max-width:150px;justify-self:center}.admatai-product-page .am-widget-art .am-widget-medium{padding:7px;gap:6px}}
+@media(max-width:350px){.admatai-product-page .am-highlight-widget{grid-template-columns:1fr}.admatai-product-page .am-widget-art{justify-self:start}}
+
+@supports (background:conic-gradient(#000 0deg,transparent 0)){.admatai-product-page .am-widget-ringbox .am-widget-circle{--am-widget-angle:223.2deg;border:0;background:conic-gradient(var(--am-green) var(--am-widget-angle),color-mix(in srgb,var(--am-green) 20%,transparent) 0);mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}}
+
+.admatai-product-page .am-countdown-title{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.admatai-product-page .am-countdown-title h3{margin:0;flex:1}
+.admatai-product-page .am-countdown-title .am-clock-art{width:52px;height:52px;flex:none;display:block;justify-self:auto;color:var(--am-green)}
+.admatai-product-page .am-countdown-title .am-clock-art svg{width:52px;height:52px;display:block}
+.admatai-product-page .am-countdown-title .am-clock-art .am-minute-hand,
+.admatai-product-page .am-countdown-title .am-clock-art .am-hour-hand{transform-origin:24px 24px}
+@media(prefers-reduced-motion:no-preference){
+.admatai-product-page .am-countdown-title .am-clock-art.am-in-view .am-minute-hand{animation:am-minute-tick 800ms cubic-bezier(.22,.78,.28,1) both}
+.admatai-product-page .am-countdown-title .am-clock-art.am-in-view .am-hour-hand{animation:am-hour-tick 800ms cubic-bezier(.22,.78,.28,1) both}
+}
+@keyframes am-minute-tick{from{transform:rotate(120deg)}to{transform:rotate(180deg)}}
+@keyframes am-hour-tick{from{transform:rotate(100deg)}to{transform:rotate(105deg)}}
+.admatai-product-page .am-highlight-time .demo-service{width:min(100%,280px);max-width:280px}
+.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,266px)}
+.admatai-product-page .am-highlight-time .pazam-center>strong{font-size:.91rem;font-weight:700}
+.admatai-product-page .am-highlight-time .pazam-fraction{font-size:.85rem}
+.admatai-product-page .am-highlight-time .pazam-percent{font-size:1.05rem;font-weight:820}
+.admatai-product-page .am-highlight-time .pazam-badge{font-size:.76rem}
+.admatai-product-page .am-highlight-time .pazam-number{font-size:clamp(2.25rem,5vw,3.55rem)}
+@media(max-width:540px){.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,230px)}.admatai-product-page .am-countdown-title .am-clock-art,.admatai-product-page .am-countdown-title .am-clock-art svg{width:44px;height:44px}}
+
+/* Nine existing tool icons receive individual semantic motion without moving the cards or text. */
+@media(prefers-reduced-motion:no-preference){
+.admatai-product-page .am-more .feature-card.am-in-view .am-feature-mark svg *{transform-box:fill-box;transform-origin:center}
+.admatai-product-page .am-more .feature-card:nth-child(1).am-in-view svg rect{animation:am-icon-calendar 500ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-more .feature-card:nth-child(1).am-in-view svg path{stroke-dasharray:1;animation:am-icon-draw 560ms ease-out both}
+.admatai-product-page .am-more .feature-card:nth-child(2).am-in-view svg circle:first-of-type{animation:am-friend-left 460ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-more .feature-card:nth-child(2).am-in-view svg circle:nth-of-type(2){animation:am-friend-right 460ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-more .feature-card:nth-child(3).am-in-view svg path{stroke-dasharray:1;animation:am-icon-draw 500ms ease-out both}
+.admatai-product-page .am-more .feature-card:nth-child(4).am-in-view svg path{animation:am-icon-book 520ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-more .feature-card:nth-child(5).am-in-view svg path{stroke-dasharray:1;animation:am-icon-draw 560ms ease-out both}
+.admatai-product-page .am-more .feature-card:nth-child(6).am-in-view svg path{animation:am-icon-latch 480ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-more .feature-card:nth-child(7).am-in-view svg path{animation:am-icon-tag 480ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-more .feature-card:nth-child(8).am-in-view svg path{stroke-dasharray:1;animation:am-icon-draw 650ms ease-out both}
+.admatai-product-page .am-more .feature-card:nth-child(9).am-in-view svg circle{animation:am-icon-profile 450ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-more .feature-card:nth-child(9).am-in-view svg path{stroke-dasharray:1;animation:am-icon-draw 500ms ease-out both}
+}
+@keyframes am-icon-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes am-icon-calendar{from{transform:perspective(50px) rotateX(-65deg) scaleY(.9)}to{transform:none}}
+@keyframes am-friend-left{from{transform:translateX(-3px)}to{transform:none}}
+@keyframes am-friend-right{from{transform:translateX(3px)}to{transform:none}}
+@keyframes am-icon-book{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
+@keyframes am-icon-latch{from{transform:translateY(-3px)}to{transform:none}}
+@keyframes am-icon-tag{from{transform:rotate(-18deg)}to{transform:none}}
+@keyframes am-icon-profile{from{transform:scale(.55)}to{transform:scale(1)}}
+
+.admatai-product-page .am-faq summary::after,.admatai-product-page .am-faq details[open] summary::after{content:none}
+.admatai-product-page .am-faq-morph{width:28px;height:28px;position:relative;display:grid;place-items:center;flex:none;color:var(--am-gold)}
+.admatai-product-page .am-faq-morph::before,.admatai-product-page .am-faq-morph::after{content:"";position:absolute;width:16px;height:2px;background:currentColor;border-radius:2px;transform-origin:center}
+.admatai-product-page .am-faq-morph::after{transform:rotate(90deg)}
+.admatai-product-page .am-faq details[open] .am-faq-morph::after{transform:rotate(0)}
+@media(prefers-reduced-motion:no-preference){.admatai-product-page .am-faq-morph::after{transition:transform 200ms cubic-bezier(.22,.78,.28,1)}}
+
+/* The archived grid shifts subtly with hero scrolling, never loops. */
+@media(prefers-reduced-motion:no-preference){.admatai-product-page .brand-hero::before{background-position:0 var(--am-grid-shift,0px)}}
+
+@media(min-width:900px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"]{gap:24px 16px}.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot{flex:0 1 calc((100% - 64px)/5);width:calc((100% - 64px)/5);max-width:210px;min-width:0}}
+@media(min-width:781px) and (max-width:899px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot{flex-basis:calc((100% - 36px)/3);width:calc((100% - 36px)/3);max-width:210px;min-width:0}}
