@@ -1,0 +1,88 @@
+/* New Driver editorial feature composition. Shared avih6 header, galleries, footer and theme remain unchanged. */
+.driver-features-page { --nd-tint:#edf5ff; --nd-edge:#dce9fa; --nd-accent:#195dc2; --nd-mid:#568fdf; --nd-deep:#264f88; --nd-panel:#f8fafc; }
+html[data-theme=dark] .driver-features-page { --nd-tint:#1b2b43; --nd-edge:#304969; --nd-accent:#91bcff; --nd-mid:#6196df; --nd-deep:#a7caff; --nd-panel:#1b2028; }
+.driver-features-page .nd-feature-section,.driver-features-page .nd-faq { padding-block:clamp(28px,4.6vw,58px); }
+.driver-features-page .nd-section-intro { margin-block-end:24px; }
+.driver-features-page .nd-section-intro h2,.driver-features-page .nd-faq-intro h2 { margin-block-end:8px; }
+.driver-features-page .nd-section-intro p,.driver-features-page .nd-faq-intro p { color:var(--subtle); max-width:58ch; line-height:1.65; font-size:1.06rem; }
+.driver-features-page .nd-feature-composition { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:16px; }
+.driver-features-page .nd-feature-panel { min-width:0; border:1px solid var(--line); border-radius:24px; padding:clamp(22px,3.2vw,36px); overflow-wrap:break-word; background:var(--surface); }
+.driver-features-page .nd-feature-panel h3,.driver-features-page .nd-small-feature h3 { font-size:1.2rem; font-weight:760; letter-spacing:-.018em; margin:0 0 8px; line-height:1.3; }
+.driver-features-page .nd-feature-panel p,.driver-features-page .nd-small-feature p { color:var(--subtle); font-size:1rem; line-height:1.66; }
+.driver-features-page .nd-hours { background:linear-gradient(150deg,var(--nd-tint) 0%,var(--surface) 72%); border-color:var(--nd-edge); display:flex; flex-direction:column; justify-content:center; }
+.driver-features-page .nd-hours-hero { display:flex; gap:16px; align-items:flex-start; justify-content:space-between; }
+.driver-features-page .nd-eyebrow { color:var(--nd-accent); font-weight:700; font-size:.84rem; line-height:1.45; }
+.driver-features-page .nd-total { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-weight:750; margin-block:5px 17px; }
+.driver-features-page .nd-total bdi { font-size:clamp(3.7rem,7vw,5.4rem); line-height:.95; letter-spacing:-.07em; font-variant-numeric:tabular-nums; }
+.driver-features-page .nd-total span { color:var(--subtle); font-size:1.16rem; }
+.driver-features-page .nd-hour-icon,.driver-features-page .nd-feature-icon { display:grid; place-items:center; width:46px; height:46px; flex:none; border-radius:14px; background:var(--nd-tint); color:var(--nd-accent); }
+.driver-features-page .nd-hour-icon { background:var(--surface); color:var(--nd-accent); }
+.driver-features-page .nd-hour-bar { display:grid; grid-template-columns:20fr 15fr 15fr; gap:3px; height:11px; border-radius:20px; overflow:hidden; }
+.driver-features-page .nd-hour-bar span:nth-child(1),.driver-features-page .nd-dot-urban { background:var(--nd-accent); }
+.driver-features-page .nd-hour-bar span:nth-child(2),.driver-features-page .nd-dot-inter { background:var(--nd-mid); }
+.driver-features-page .nd-hour-bar span:nth-child(3),.driver-features-page .nd-dot-night { background:var(--nd-deep); }
+.driver-features-page .nd-hour-legend { display:grid; gap:8px; margin:15px 0 26px; }
+.driver-features-page .nd-hour-legend div { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:12px; }
+.driver-features-page .nd-hour-legend dt { display:flex; align-items:baseline; gap:8px; font-size:.94rem; color:var(--ink); min-width:0; }
+.driver-features-page .nd-hour-legend dd { margin:0; font-size:.94rem; font-weight:750; text-align:end; color:var(--ink); }
+.driver-features-page .nd-dot { display:inline-block; width:9px; height:9px; border-radius:50%; flex:none; align-self:center; }
+.driver-features-page .nd-manual { display:flex; flex-direction:column; justify-content:space-between; gap:24px; background:var(--nd-panel); }
+.driver-features-page .nd-log-illustration { border:1px solid var(--line); background:var(--surface); border-radius:18px; padding:18px 22px 12px; max-width:100%; width:100%; }
+.driver-features-page .nd-log-head { display:flex; align-items:center; gap:10px; padding-block-end:12px; color:var(--nd-accent); margin-block-end:2px; font-size:1.1rem; }
+.driver-features-page .nd-log-field { display:flex; align-items:center; min-width:0; gap:11px; padding:10px 0; border-top:1px solid var(--line); color:var(--ink); font-size:.93rem; font-weight:600; }
+.driver-features-page .nd-log-field svg { color:var(--nd-accent); width:21px; height:21px; flex:none; }
+.driver-features-page .nd-log-field i { display:none; }
+.driver-features-page .nd-personal { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(22px,4vw,44px); }
+.driver-features-page .nd-personal-copy .nd-feature-icon { margin-block-end:15px; }
+.driver-features-page .nd-milestones { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.driver-features-page .nd-milestone { display:flex; flex-direction:column; gap:6px; border-radius:16px; min-width:0; padding:18px; background:var(--nd-tint); color:var(--ink); }
+.driver-features-page .nd-milestone strong { color:var(--nd-accent); font-size:clamp(1.1rem,2.3vw,1.55rem); font-weight:770; line-height:1.3; }
+.driver-features-page .nd-milestone span { font-size:.88rem; line-height:1.45; }
+.driver-features-page .nd-sign-note { grid-column:1/-1; display:flex; align-items:center; gap:9px; color:var(--subtle); font-size:.9rem; line-height:1.45; padding-block-start:4px; }
+.driver-features-page .nd-sign-note svg { flex:none; color:var(--nd-accent); }
+.driver-features-page .nd-small-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.7vw,30px); margin-block-start:26px; }
+.driver-features-page .nd-small-feature { min-width:0; padding:7px 0; }
+.driver-features-page .nd-small-feature .nd-feature-icon { margin-block-end:13px; }
+.driver-features-page .nd-faq { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(24px,5.5vw,70px); border-top:1px solid var(--line); }
+.driver-features-page .nd-faq-content { min-width:0; }
+.driver-features-page .nd-accordion { border:1px solid var(--line); border-radius:22px; background:var(--surface); }
+.driver-features-page .nd-accordion details + details { border-top:1px solid var(--line); }
+.driver-features-page .nd-accordion summary { min-height:64px; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 20px; cursor:pointer; color:var(--ink); font-weight:700; font-size:1.03rem; line-height:1.4; list-style:none; }
+.driver-features-page .nd-accordion summary::-webkit-details-marker { display:none; }
+.driver-features-page .nd-accordion summary::marker { content:""; }
+.driver-features-page .nd-accordion summary > span { flex:1; min-width:0; overflow-wrap:break-word; }
+.driver-features-page .nd-accordion summary svg { flex:none; color:var(--nd-accent); width:22px; height:22px; transition:transform 180ms ease-out; }
+.driver-features-page .nd-accordion details[open] summary svg { transform:rotate(180deg); }
+.driver-features-page .nd-accordion details[open] summary { color:var(--nd-accent); }
+.driver-features-page .nd-accordion summary:focus-visible { outline:3px solid var(--focus); outline-offset:-4px; border-radius:14px; }
+@media(hover:hover) and (pointer:fine){.driver-features-page .nd-accordion summary:hover { color:var(--nd-accent); }}
+.driver-features-page .nd-answer { padding:0 20px 20px; }
+.driver-features-page .nd-answer p { max-width:70ch; font-size:.98rem; line-height:1.7; color:var(--subtle); }
+@media(prefers-reduced-motion:no-preference){
+  .driver-features-page .nd-accordion details[open] .nd-answer { animation:nd-answer-in 180ms ease-out; }
+  @keyframes nd-answer-in { from { opacity:0;transform:translateY(-3px); } to { opacity:1;transform:none; } }
+}
+.driver-features-page .nd-official { padding:20px 22px; border:1px solid var(--line); border-radius:18px; background:var(--nd-panel); margin-block-start:16px; }
+.driver-features-page .nd-official h3 { font-size:1rem; line-height:1.4; margin-block-end:8px; }
+.driver-features-page .nd-official ul { padding-inline-start:20px; margin-block:0 12px; }
+.driver-features-page .nd-official a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:3px; font-weight:650; line-height:1.45; overflow-wrap:anywhere; }
+.driver-features-page .nd-official p { color:var(--subtle); font-size:.85rem; line-height:1.6; }
+@media(max-width:780px) {
+  .driver-features-page .nd-feature-composition,.driver-features-page .nd-personal,.driver-features-page .nd-faq { grid-template-columns:minmax(0,1fr); }
+  .driver-features-page .nd-personal { grid-column:auto; }
+  .driver-features-page .nd-small-grid { grid-template-columns:minmax(0,1fr); gap:0; margin-block-start:12px; }
+  .driver-features-page .nd-small-feature { padding:18px 0; }
+  .driver-features-page .nd-small-feature + .nd-small-feature { border-top:1px solid var(--line); }
+  .driver-features-page .nd-small-feature .nd-feature-icon { margin-block-end:9px; }
+  .driver-features-page .nd-faq { gap:18px; }
+  .driver-features-page .nd-feature-panel { padding:22px; border-radius:20px; }
+  .driver-features-page .nd-section-intro p,.driver-features-page .nd-faq-intro p { font-size:1rem; }
+}
+@media(max-width:420px) {
+  .driver-features-page .nd-feature-panel { padding:17px; }
+  .driver-features-page .nd-milestones { grid-template-columns:minmax(0,1fr); }
+  .driver-features-page .nd-official,.driver-features-page .nd-log-illustration { padding:16px; }
+  .driver-features-page .nd-accordion summary { padding:15px 16px; gap:10px; }
+  .driver-features-page .nd-answer { padding:0 16px 18px; }
+}
+@media(prefers-reduced-motion:reduce){.driver-features-page .nd-accordion summary svg { transition:none; } .driver-features-page .nd-answer { animation:none; }}
