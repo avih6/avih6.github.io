@@ -75,6 +75,22 @@
     for(const img of document.querySelectorAll('.studio-screenshot-rail .shot img')){img.addEventListener('load',()=>reveal(img),{once:true});observer.observe(img)}
     motion.addEventListener('change',()=>{if(motion.matches)for(const animation of active)animation.cancel()});
   }
+  // Brand footer only: annual year follows the developer's Israel calendar, never policy dates.
+  const updateCopyrightYear=()=>{
+    let year;
+    try{year=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',year:'numeric'}).format(new Date())}catch{year=String(new Date().getFullYear())}
+    document.querySelectorAll('.brand-footer .wrap > span').forEach(span=>{
+      if(!/^©\s*\d{4}(?:-\d{4})?\s+avih6$/.test(span.textContent.trim()))return;
+      const years=Number(year)>2025?'2025-'+year:'2025';
+      const yearNode=span.querySelector('.review-year');
+      if(yearNode){if(yearNode.textContent!==years)yearNode.textContent=years}
+      else if(span.textContent!==('© '+years+' avih6'))span.textContent='© '+years+' avih6';
+    });
+  };
+  updateCopyrightYear();
+  window.addEventListener('pageshow',updateCopyrightYear);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCopyrightYear()});
+  setInterval(()=>{if(!document.hidden)updateCopyrightYear()},60000);
   const grid = document.querySelector('.app-grid');
   if (!grid) return;
   const cards = [...grid.querySelectorAll('.app-card')];
