@@ -54,12 +54,22 @@ html[dir=rtl] .calculator-preview-page .calc-input-preview{justify-content:flex-
 }
 @media(prefers-reduced-motion:reduce){.calculator-preview-page .calc-input-preview{display:none!important}.calculator-preview-page .calc-input-shell input{color:var(--calc-text)!important}}
 
-/* Keep the current numeric result accessible and laid out; roll only its aria-hidden visual copy. */
+/* Per-character decorative visual slots; the accessible actual number never waits. */
 .calculator-preview-page .calc-result-shell{position:relative;width:100%;text-align:center;line-height:1.1;overflow-wrap:anywhere}
-.calculator-preview-page .calc-result-roller{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.calculator-preview-page .calc-result-roller>span{position:absolute;inset:0;display:block;text-align:center;line-height:inherit;white-space:nowrap}
+.calculator-preview-page .calc-result-slots{display:none;position:absolute;inset:0;pointer-events:none;justify-content:center;align-items:center;white-space:nowrap;direction:ltr}
+.calculator-preview-page .calc-result-char{display:inline-block;position:relative;white-space:pre;line-height:inherit}
+.calculator-preview-page .calc-result-char.is-digit{width:1ch;text-align:center;height:1.1em;overflow:hidden}
+.calculator-preview-page .calc-result-char.is-changing>span{position:absolute;inset:0;display:block;text-align:center;line-height:inherit}
+.calculator-preview-page .calc-input-letter{display:inline-block;flex:none;width:1ch;text-align:center;transform-origin:center;line-height:1.2}
 @media(prefers-reduced-motion:no-preference){
  .calculator-preview-page .calc-result-shell.is-rolling #demo-final-price{opacity:0}
- .calculator-preview-page .calc-result-shell.is-rolling .calc-result-roller{display:block}
+ .calculator-preview-page .calc-result-shell.is-rolling .calc-result-slots{display:flex}
+ .calculator-preview-page .calc-input-typing .calc-input-letter{animation:calc-letter-enter 180ms cubic-bezier(.22,.78,.25,1) both}
+ @keyframes calc-letter-enter{from{width:0;opacity:0;transform:translateY(3px)}to{width:1ch;opacity:1;transform:none}}
 }
-@media(prefers-reduced-motion:reduce){.calculator-preview-page .calc-result-roller{display:none!important}.calculator-preview-page #demo-final-price{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.calculator-preview-page .calc-result-slots{display:none!important}.calculator-preview-page #demo-final-price{opacity:1!important}.calculator-preview-page .calc-input-letter{animation:none!important;transform:none!important}}
+
+/* Keep the Calculator's FAQ at the common readable full width; shared disclosure arrow owns its motion. */
+.studio-page.studio-product.calculator-preview-page .calc-faq{width:min(100%,980px);max-width:980px;justify-self:center;margin-inline:auto}
+.studio-page.studio-product.calculator-preview-page .calc-faq summary{min-height:64px;padding-block:14px;font-size:clamp(1rem,1.5vw,1.125rem);line-height:1.5}
+.calculator-preview-page .calc-faq details p{font-size:1rem;line-height:1.65;max-width:72ch}
