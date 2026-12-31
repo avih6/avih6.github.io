@@ -63,3 +63,48 @@ html[data-theme=dark] .admatai-product-page .brand-hero .brand-primary{backgroun
 @media(max-width:850px){.admatai-product-page .am-journey-grid{grid-template-columns:1fr}.admatai-product-page .am-more .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.admatai-product-page .am-highlight{padding:18px;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,.45fr)}.admatai-product-page .am-highlight-time{grid-template-columns:1fr}.admatai-product-page .am-clock-art{display:none}.admatai-product-page .am-more .feature-grid{grid-template-columns:1fr;gap:12px}.admatai-product-page .am-more .feature-card{padding:18px}.admatai-product-page .am-faq summary{padding:12px 15px}.admatai-product-page .am-faq details p{padding:0 15px 15px}}
 @media(max-width:350px){.admatai-product-page .am-highlight:not(.am-highlight-time){grid-template-columns:1fr}.admatai-product-page .am-widget-art,.admatai-product-page .am-days-grid{justify-self:start}}
+
+/* Restore the original landing-page proportions and actual icon panel. */
+.admatai-product-page{background:radial-gradient(circle at 14% 8%,#d7e1c899 0,transparent 35%),radial-gradient(circle at 88% 84%,#cddabe99 0,transparent 42%),var(--am-bg)}
+html[data-theme=dark] .admatai-product-page{background:radial-gradient(circle at 14% 8%,#465436 0,transparent 35%),radial-gradient(circle at 88% 84%,#344428 0,transparent 42%),var(--am-bg)}
+.admatai-product-page .brand-hero.studio-has-preview{background:transparent;border:0;padding-block:50px 54px}
+html[dir=rtl] .admatai-product-page .brand-hero.studio-has-preview{background:transparent}
+.admatai-product-page .brand-hero .wrap{max-width:980px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:42px;min-height:400px}
+.admatai-product-page .brand-hero h1{font-size:clamp(2.5rem,6.5vw,4.5rem);font-weight:800;line-height:1.05;letter-spacing:-.04em;margin-block:14px 18px}
+.admatai-product-page .am-original-brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.admatai-product-page .am-original-eyebrow{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;margin:0}
+.admatai-product-page .am-original-eyebrow::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor}
+.admatai-product-page .am-original-eyebrow span{font-weight:650;opacity:.8}
+.admatai-product-page .am-h1-detail{font-size:1.1rem;line-height:1.3;color:var(--am-gold);margin:0 0 12px;font-weight:700}
+.admatai-product-page .brand-hero p:not(.eyebrow){font-size:1.05rem;line-height:1.75;margin-top:0}
+.admatai-product-page .am-original-icon{justify-self:center;width:min(100%,270px);aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--am-line);border-radius:40px;background:linear-gradient(145deg,#ecf3e6,#dae4d2);box-shadow:0 25px 70px #0004,inset 0 1px #fff7}
+html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-gradient(145deg,#273626,#141d14);box-shadow:0 25px 70px #0006,inset 0 1px #fff1}
+.admatai-product-page .am-original-icon img{width:72%;height:auto;border-radius:24%;display:block}
+.admatai-product-page .brand-primary{min-height:52px;border-radius:14px;box-shadow:0 8px 22px #85631440}
+.admatai-product-page .brand-main.wrap{max-width:980px}
+
+.admatai-product-page .am-countdown-detail .demo-service{max-width:330px;padding:16px;gap:12px}
+.admatai-product-page .am-countdown-detail .demo-pazam-ring{width:min(100%,230px)}
+.admatai-product-page .demo-service .pazam-progress{animation:none}
+@media(prefers-reduced-motion:no-preference){.admatai-product-page .demo-service.is-ring-visible .pazam-progress{animation:am-visible-progress 780ms cubic-bezier(.22,.78,.28,1) both}}
+@keyframes am-visible-progress{from{stroke-dasharray:0 100}to{stroke-dasharray:62 100}}
+@media(prefers-reduced-motion:reduce){.admatai-product-page .demo-service .pazam-progress{animation:none}}
+@media(max-width:720px){.admatai-product-page .brand-hero.studio-has-preview{padding-block:24px 38px}.admatai-product-page .brand-hero .wrap{grid-template-columns:1fr;min-height:auto;gap:24px;text-align:center}.admatai-product-page .studio-product-copy{margin:auto}.admatai-product-page .am-original-icon{grid-row:1;width:min(45%,170px);border-radius:30px}.admatai-product-page .am-original-eyebrow{justify-content:center}.admatai-product-page .am-original-eyebrow::before{display:none}.admatai-product-page .brand-hero .actions{justify-content:center}.admatai-product-page .am-highlight-time{grid-template-columns:1fr}.admatai-product-page .am-countdown-detail .demo-service{justify-self:center}}
+
+.admatai-product-page .am-countdown-detail{display:grid;justify-items:center;margin-block:16px 0;padding:20px;border:1px solid var(--am-line);border-radius:20px;background:color-mix(in srgb,var(--am-green) 8%,var(--am-panel))}
+.admatai-product-page .am-countdown-detail .demo-service{width:min(100%,330px);max-width:330px}
+@property --am-widget-angle{syntax:"<angle>";initial-value:270deg;inherits:false}
+@media(prefers-reduced-motion:no-preference){
+.admatai-product-page .am-clock-art.am-in-view circle:nth-of-type(2){animation:am-clock-fill 760ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-clock-art.am-in-view path{transform-origin:68px 68px;animation:am-clock-hand 760ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-days-grid.am-in-view i:nth-child(-n+36){animation:am-day-mark 230ms ease-out both;animation-delay:calc(var(--am-day-index,0) * 15ms)}
+.admatai-product-page .am-widget-art.am-in-view .am-widget-circle{border:0;background:conic-gradient(var(--am-green) var(--am-widget-angle),color-mix(in srgb,var(--am-green) 20%,transparent) 0);mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:am-widget-sweep 720ms cubic-bezier(.2,.8,.3,1) both}
+.admatai-product-page .am-widget-art.am-in-view .am-widget-medium .am-widget-circle{animation-delay:100ms}
+}
+@keyframes am-clock-fill{from{stroke-dasharray:0 340}to{stroke-dasharray:210 340}}
+@keyframes am-clock-hand{from{transform:rotate(-86deg)}to{transform:rotate(0)}}
+@keyframes am-day-mark{from{transform:scale(.65);background:color-mix(in srgb,var(--am-green) 13%,var(--am-panel));border-color:color-mix(in srgb,var(--am-green) 23%,transparent)}to{transform:scale(1);background:var(--am-green);border-color:var(--am-green)}}
+@keyframes am-widget-sweep{from{--am-widget-angle:0deg}to{--am-widget-angle:270deg}}
+
+@media(max-width:540px){.admatai-product-page .am-clock-art{display:block;width:min(100%,110px);justify-self:center}.admatai-product-page .am-highlight-time{grid-template-columns:minmax(0,1fr) minmax(70px,.42fr)}}
+@media(max-width:350px){.admatai-product-page .am-highlight-time{grid-template-columns:1fr}}
