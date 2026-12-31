@@ -53,6 +53,21 @@
   </url>
   <url>
     <loc>https://avih6.github.io/real-or-scam/en/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-en-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-en-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-en-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-en-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-en-5.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/real-or-scam/</loc>
@@ -60,20 +75,41 @@
       <image:loc>https://avih6.github.io/brand-20261230/icon-real-or-scam-lossless.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://avih6.github.io/app-previews/real-or-scam-1.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://avih6.github.io/app-previews/real-or-scam-4.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://avih6.github.io/app-previews/real-or-scam-5.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://avih6.github.io/share-previews/real-or-scam.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-he-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-he-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-he-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-he-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-he-5.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/real-or-scam/ru/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-ru-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-ru-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-ru-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-ru-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-ru-5.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/vehicle-check/</loc>
