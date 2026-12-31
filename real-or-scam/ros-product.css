@@ -1,0 +1,52 @@
+
+/* Real or Scam: message anatomy visual, fixed educational sample only. */
+.studio-ros .ros-stage{position:relative;isolation:isolate;min-width:0;width:100%;margin:0;padding:clamp(18px,3vw,28px);border-radius:28px;background:linear-gradient(145deg,#e8f2ff,#f6f9ff 58%,#e5edfc);border:1px solid #bfd3f4;box-shadow:0 18px 42px #12478418;color:#143359;display:grid;gap:14px}
+html[data-theme=dark] .studio-ros .ros-stage{background:radial-gradient(ellipse at 70% 0,#17397a61,transparent 57%),linear-gradient(145deg,#13243d,#151c2a);border-color:#314766;color:#d7e7ff;box-shadow:0 20px 42px #0004}
+.studio-ros .ros-stage h2{font-size:clamp(1.1rem,2.3vw,1.35rem);font-weight:780;line-height:1.35;margin:0}
+.studio-ros .ros-message{position:relative;padding:16px 18px;background:#fff;border:1px solid #b8cbe7;border-radius:19px;border-end-start-radius:4px;box-shadow:0 7px 18px #244d8512;display:grid;gap:9px}
+html[data-theme=dark] .studio-ros .ros-message{background:#202c41;border-color:#3a5376}
+.studio-ros .ros-message-head{display:flex;align-items:center;gap:10px;font-weight:760;font-size:.87rem;line-height:1.35;color:#31577e}
+html[data-theme=dark] .studio-ros .ros-message-head{color:#b9d6ff}
+.studio-ros .ros-message-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e0edff;color:#1565c0;flex-shrink:0}
+html[data-theme=dark] .studio-ros .ros-message-icon{background:#224675;color:#a8cfff}
+.studio-ros .ros-message-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.studio-ros .brand-hero .ros-message p{margin:0;font-size:1.04rem;line-height:1.5;color:#16314e;max-width:none}
+html[data-theme=dark] .studio-ros .brand-hero .ros-message p{color:#e4edfc}
+.studio-ros .ros-message-domain{display:inline-flex;align-items:center;justify-self:start;gap:7px;border-radius:9px;background:#fff1dc;color:#8f4c0b;padding:5px 10px;font-size:.9rem;font-weight:730;overflow-wrap:anywhere;line-height:1.45;text-decoration:none}
+html[data-theme=dark] .studio-ros .ros-message-domain{background:#493419;color:#ffdda5}
+.studio-ros .ros-message-domain svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.studio-ros .ros-evidence{position:relative;border-inline-start:2px solid #a9bfdc;margin-inline-start:10px;padding-inline-start:17px;display:grid;gap:10px}
+html[data-theme=dark] .studio-ros .ros-evidence{border-inline-start-color:#537298}
+.studio-ros .ros-evidence h3{font-size:.96rem;line-height:1.45;margin:0 0 1px;font-weight:780}
+.studio-ros .ros-reason{position:relative;display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:12px;background:#fff9ed;border:1px solid #e8d7b7;color:#604017;font-size:.90rem;font-weight:690;line-height:1.4;min-height:46px;min-width:0}
+html[data-theme=dark] .studio-ros .ros-reason{background:#372b1c;border-color:#67502e;color:#ffe3af}
+.studio-ros .ros-reason::before{content:"";position:absolute;inset-inline-start:-23px;top:50%;width:8px;height:8px;transform:translateY(-50%);background:#e59a2a;border:2px solid #fff0cf;border-radius:50%;box-shadow:0 0 0 3px #e59a2a20}
+.studio-ros .ros-reason-icon{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:7px;background:#f6dca8;color:#885004}
+html[data-theme=dark] .studio-ros .ros-reason-icon{background:#715019;color:#ffda8f}
+.studio-ros .ros-reason-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.studio-ros .ros-stage.is-revealed .ros-reason{animation:ros-signal-emphasis .56s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--reason-index,0)*100ms)}
+@keyframes ros-signal-emphasis{0%{transform:translateY(4px);box-shadow:0 0 0 #e59a2a00}55%{transform:translateY(0);box-shadow:0 0 0 4px #e59a2a35}100%{transform:none;box-shadow:0 0 0 #e59a2a00}}
+.studio-ros .ros-guide{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:start;padding-block-start:14px;border-top:1px solid #b8cce3}
+html[data-theme=dark] .studio-ros .ros-guide{border-color:#435972}
+.studio-ros .ros-guide .ros-shield{width:46px;height:46px;border-radius:15px;background:#1565c0;color:#fff;display:grid;place-items:center}
+html[data-theme=dark] .studio-ros .ros-guide .ros-shield{background:#284e81;color:#c9e3ff}
+.studio-ros .ros-shield svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.studio-ros .ros-guide strong{font-weight:760;font-size:.96rem;line-height:1.4;display:block}
+.studio-ros .brand-hero .ros-guide p{margin:4px 0 0;font-size:.81rem;line-height:1.55;color:#365675;max-width:none}
+html[data-theme=dark] .studio-ros .brand-hero .ros-guide p{color:#b5cae5}
+.studio-ros .ros-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.studio-ros .ros-feature{padding:22px;border:1px solid var(--line);border-radius:19px;background:var(--surface);min-width:0}
+.studio-ros .ros-feature h3{font-size:1.1rem;font-weight:760;line-height:1.4;margin:12px 0 8px}
+.studio-ros .ros-feature p{font-size:.94rem;line-height:1.62;color:var(--subtle)}
+.studio-ros .ros-feature-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#1565c012;color:#1565c0}
+html[data-theme=dark] .studio-ros .ros-feature-icon{background:#82b1ff21;color:#82b1ff}
+.studio-ros .ros-feature-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.studio-ros .ros-faq{margin-block:36px 45px}
+.studio-ros .ros-faq h2{margin-block-end:18px}
+.studio-ros .ros-faq details{border:1px solid var(--line);background:var(--surface);border-radius:16px;margin:11px 0;overflow:hidden}
+.studio-ros .ros-faq details>summary{padding:16px 18px;padding-inline-end:46px;min-height:56px}
+.studio-ros .ros-faq details p{margin:0;padding:0 18px 18px;line-height:1.65;color:var(--subtle);max-width:75ch}
+.studio-ros .ros-faq summary:focus-visible{outline-offset:-4px}
+@media(max-width:800px){.studio-ros .ros-stage{padding:17px;border-radius:22px;gap:12px}.studio-ros .ros-message{padding:13px 15px}.studio-ros .ros-reason{padding:9px 10px}.studio-ros .ros-features{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-ros .ros-feature{padding:16px}}
+@media(max-width:500px){.studio-ros .ros-features{grid-template-columns:1fr}.studio-ros .ros-feature{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}.studio-ros .ros-feature-icon{width:44px;height:44px}.studio-ros .ros-feature h3{margin:0 0 6px}.studio-ros .ros-message-domain{font-size:.83rem}.studio-ros .ros-evidence{padding-inline-start:12px;margin-inline-start:6px}.studio-ros .ros-reason::before{inset-inline-start:-18px}}
+@media(prefers-reduced-motion:reduce){.studio-ros .ros-stage .ros-reason{animation:none!important;transition:none!important;transform:none!important}}
