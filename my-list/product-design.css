@@ -45,9 +45,9 @@ html[dir=rtl] .studio-product.mylist-product .brand-hero{background:radial-gradi
 html[data-theme=dark] .mylist-product .brand-hero .demo-shopping{--demo-accent:var(--list-progress);--demo-soft:var(--list-soft);--demo-on:var(--list-demo-ink)}
 
 @media(prefers-reduced-motion:no-preference){
- .mylist-product .demo-shopping-row{animation:list-row-in 260ms cubic-bezier(.22,.78,.25,1) backwards}
- .mylist-product .demo-shopping-row:nth-of-type(2){animation-delay:38ms}
- .mylist-product .demo-shopping-row:nth-of-type(3){animation-delay:76ms}
- .mylist-product .demo-shopping-row:nth-of-type(4){animation-delay:114ms}
+ .mylist-product .demo-shopping-row[data-motion-entered]{animation:list-row-in 260ms cubic-bezier(.22,.78,.25,1) backwards}
+ .mylist-product .demo-shopping-row[data-motion-entered]:nth-of-type(2){animation-delay:38ms}
+ .mylist-product .demo-shopping-row[data-motion-entered]:nth-of-type(3){animation-delay:76ms}
+ .mylist-product .demo-shopping-row[data-motion-entered]:nth-of-type(4){animation-delay:114ms}
  @keyframes list-row-in{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:none}}
 }

@@ -59,21 +59,29 @@
   systemTheme.addEventListener('change',()=>{if(!explicit){stopIconAnimation();stopThemeWipe();theme=systemTheme.matches?'dark':'light';apply()}});
   window.addEventListener('storage',e=>{if(e.key==='theme'||e.key===null){stopIconAnimation();stopThemeWipe();let value;try{value=localStorage.getItem('theme')}catch{}explicit=modes.includes(value);theme=explicit?value:(systemTheme.matches?'dark':'light');apply()}});
   document.getElementById('page-language')?.addEventListener('change',e=>{const v=e.target.value;if(['en','he','ru'].includes(v)){const dest=e.target.dataset.base+v+'/';location.assign(dest)}});
+  // Phone screenshot entrance: real decoded assets only, individually visible, once per page.
   if(document.body.matches('.studio-page.studio-product') && 'IntersectionObserver' in window && Element.prototype.animate){
-    const motion=matchMedia('(prefers-reduced-motion: reduce)'), active=new Set(), seen=new WeakSet(), visible=new WeakSet();
-    const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){visible.add(entry.target);reveal(entry.target)}else visible.delete(entry.target)}},{threshold:.01});
+    const motion=matchMedia('(prefers-reduced-motion: reduce)'),active=new Map(),seen=new WeakSet(),pending=new WeakSet(),visible=new WeakSet();
+    const shots=[...document.querySelectorAll('.studio-screenshot-rail .shot img')];
+    const observer=new IntersectionObserver(entries=>{for(const entry of entries){
+      if(entry.isIntersecting&&entry.intersectionRatio>=.25){visible.add(entry.target);reveal(entry.target)}
+      else {visible.delete(entry.target);const animation=active.get(entry.target);if(animation){animation.cancel();observer.unobserve(entry.target)}}
+    }},{threshold:[0,.25]});
     async function reveal(img){
-      if(seen.has(img)||!visible.has(img)||!img.complete||!img.naturalWidth)return;
+      if(seen.has(img)||pending.has(img)||!visible.has(img)||document.hidden||!img.complete||!img.naturalWidth)return;
+      if(motion.matches){seen.add(img);observer.unobserve(img);return}
+      pending.add(img);
+      try{await img.decode()}catch{seen.add(img);observer.unobserve(img);return}finally{pending.delete(img)}
+      if(motion.matches||document.hidden||!img.isConnected||!visible.has(img))return;
       seen.add(img);
-      if(motion.matches){observer.unobserve(img);return}
-      try{await img.decode()}catch{observer.unobserve(img);return}
-      if(motion.matches||!img.isConnected||!visible.has(img)){observer.unobserve(img);return}
-      observer.unobserve(img);
-      const animation=img.animate([{opacity:.78,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});
-      active.add(animation); animation.finished.then(()=>active.delete(animation),()=>active.delete(animation));
+      const animation=img.animate([{opacity:.76,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
+      active.set(img,animation);
+      const done=()=>{active.delete(img);observer.unobserve(img)};
+      animation.finished.then(done,done);
     }
-    for(const img of document.querySelectorAll('.studio-screenshot-rail .shot img')){img.addEventListener('load',()=>reveal(img),{once:true});observer.observe(img)}
-    motion.addEventListener('change',()=>{if(motion.matches)for(const animation of active)animation.cancel()});
+    if(!motion.matches)for(const img of shots){img.addEventListener('load',()=>reveal(img),{once:true});observer.observe(img)}
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const img of shots)if(visible.has(img))reveal(img)});
+    motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();for(const animation of active.values())animation.cancel()}});
   }
   // Brand footer only: annual year follows the developer's Israel calendar, never policy dates.
   const updateCopyrightYear=()=>{
@@ -91,6 +99,43 @@
   window.addEventListener('pageshow',updateCopyrightYear);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCopyrightYear()});
   setInterval(()=>{if(!document.hidden)updateCopyrightYear()},60000);
+  // One-shot entrance only after the actual animated element enters the viewport.
+  // Without IntersectionObserver or with reduced motion, the final static state is already displayed.
+  const entranceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  if('IntersectionObserver' in window && !entranceMotion.matches){
+    const watchSelector=[
+      '.studio-page .icon-mosaic img','.studio-page .app-card',
+      'body.studio-demo-page .brand-hero .studio-function-demo:not(.demo-shopping)',
+      'body.studio-demo-page .brand-hero .static-editorial-art',
+      'body.studio-demo-page .brand-hero .demo-photo .demo-swatch',
+      'body.studio-demo-page .brand-hero :is(.editorial-radio,.editorial-lie) svg>g',
+      'body.studio-demo-page .brand-hero .editorial-flash svg path[fill="url(#f-beam)"]',
+      '.studio-demo-page .demo-service .pazam-progress','.calculator-preview-page .brand-hero .demo-discount',
+      '.calculator-preview-page .brand-hero .demo-calc-result','.studio-product .studio-product-copy>h1',
+      '.studio-product .studio-product-copy>p:not(.eyebrow)','.mylist-product .demo-shopping-row'
+    ].join(',');
+    const targets=[...document.querySelectorAll(watchSelector)],started=new WeakSet();
+    const entranceObserver=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        const el=entry.target;
+        if(entry.isIntersecting && entry.intersectionRatio>=.25 && !document.hidden && !entranceMotion.matches){
+          if(started.has(el))continue;
+          started.add(el);el.setAttribute('data-motion-entered','');
+          el.addEventListener('animationend',()=>entranceObserver.unobserve(el),{once:true});
+        }else if(started.has(el)){
+          el.removeAttribute('data-motion-entered');entranceObserver.unobserve(el);
+        }
+      }
+    },{threshold:[0,.25]});
+    targets.forEach(el=>entranceObserver.observe(el));
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden)return;
+      for(const el of targets)if(!started.has(el)){entranceObserver.unobserve(el);entranceObserver.observe(el)}
+    });
+    entranceMotion.addEventListener('change',()=>{if(entranceMotion.matches){
+      entranceObserver.disconnect();targets.forEach(el=>el.removeAttribute('data-motion-entered'));
+    }});
+  }
   const grid = document.querySelector('.app-grid');
   if (!grid) return;
   const cards = [...grid.querySelectorAll('.app-card')];

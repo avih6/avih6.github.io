@@ -60,4 +60,11 @@ html[data-theme=dark] .ip-microsite { --ip-indigo:#9fa8da;--ip-cyan:#80deea;--ip
 }
 @media(max-width:335px) {.ip-microsite .ip-hero-fields { grid-template-columns:1fr; } .ip-microsite .ip-hero-fields>div { flex-direction:row; align-items:center; }}
 
-@media(prefers-reduced-motion:no-preference){.ip-microsite .ip-hero-display{animation:ip-hero-arrive 240ms ease-out backwards}@keyframes ip-hero-arrive{from{transform:translateY(3px)}to{transform:none}}}
+/* A meaningful one-shot map pin settling into the illustrative location area. Content remains static without JS. */
+.ip-microsite .ip-map-marker { transform-box:fill-box; transform-origin:center; }
+@media(prefers-reduced-motion:no-preference){
+ .ip-microsite .ip-location-art.ip-location-seen .ip-map-marker { animation:ip-marker-settle 480ms cubic-bezier(.22,.8,.25,1) both; }
+ .ip-microsite .ip-location-art.ip-location-seen .ip-map-ring { animation:ip-ring-settle 420ms ease-out both; }
+ @keyframes ip-marker-settle { from{transform:translateY(-9px) scale(.94);opacity:.82} 65%{transform:translateY(1px) scale(1.025);opacity:1} to{transform:none;opacity:1} }
+ @keyframes ip-ring-settle { from{stroke-dashoffset:14;opacity:.55} to{stroke-dashoffset:0;opacity:1} }
+}

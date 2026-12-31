@@ -39,7 +39,8 @@ html[data-theme=dark] .studio-page .brand-home-hero h1 bdi {background-image:lin
   width:fit-content; max-width:100%; background:none; border:0; border-radius:0; box-shadow:none; padding:0;
   grid-template-columns:repeat(9,42px); gap:12px; justify-content:end;
 }
-.studio-page .icon-mosaic img {width:42px;height:42px;border-radius:11px;animation:studio-icon-in .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--icon-index)*22ms)}
+.studio-page .icon-mosaic img {width:42px;height:42px;border-radius:11px}
+@media(prefers-reduced-motion:no-preference){.studio-page .icon-mosaic img[data-motion-entered]{animation:studio-icon-in .42s cubic-bezier(.2,.7,.2,1) both}}
 @keyframes studio-icon-in {from{opacity:.55;transform:translateY(7px) scale(.92)}to{opacity:1;transform:none}}
 .studio-page .brand-main {padding-block:42px 72px}
 .studio-page .section-head {margin-bottom:26px;align-items:center}
@@ -51,7 +52,7 @@ html[data-theme=dark] .studio-page .brand-home-hero h1 bdi {background-image:lin
 .studio-page .app-card {
   background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px;
   box-shadow:none; min-width:0; display:flex; flex-direction:column; gap:10px;
-  animation:studio-card-in .32s ease-out both; animation-delay:calc(var(--card-index)*15ms);
+
   transition:background-color .16s,border-color .16s,box-shadow .16s;
 }
 @keyframes studio-card-in {from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -719,10 +720,10 @@ html[data-theme=dark] .studio-demo-page .editorial-holiday {
 @keyframes studio-hero-mark-in {from {opacity:.55;transform:scale(.92)}}
 @keyframes studio-hero-light-in {from {opacity:.25}}
 @media (prefers-reduced-motion:no-preference) {
-  body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.studio-function-demo:not(.demo-shopping),.static-editorial-art){animation:studio-hero-art-in 360ms cubic-bezier(.22,.78,.25,1) backwards}
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.studio-function-demo:not(.demo-shopping),.static-editorial-art)[data-motion-entered]{animation:studio-hero-art-in 360ms cubic-bezier(.22,.78,.25,1) backwards}
   body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.demo-company,.demo-vehicle) .demo-row-mark,
   body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-shopping .demo-mark,
-  body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-photo .demo-swatch {animation:studio-hero-mark-in 300ms ease-out 85ms backwards}
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-photo .demo-swatch[data-motion-entered] {animation:studio-hero-mark-in 300ms ease-out 85ms backwards}
   body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-scam .demo-insights,
   body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.demo-permit,.demo-driver,.demo-ip) .demo-result-neutral,
   body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.demo-calc,.demo-electric) .demo-calc-result,
@@ -730,9 +731,9 @@ html[data-theme=dark] .studio-demo-page .editorial-holiday {
   body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-photo .demo-photo-grid>span,
   body[class="studio-page studio-product studio-demo-page"] .brand-hero .demo-city .demo-map circle:last-child,
   body[class="studio-page studio-product studio-demo-page"] .brand-hero .editorial-qr .editorial-qr-text,
-  body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.editorial-radio,.editorial-lie) svg>g {animation:studio-hero-detail-in 310ms ease-out 90ms backwards}
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero :is(.editorial-radio,.editorial-lie) svg>g[data-motion-entered] {animation:studio-hero-detail-in 310ms ease-out 90ms backwards}
   body[class="studio-page studio-product studio-demo-page"] .brand-hero .editorial-holiday svg circle[fill="url(#holiday-sun)"],
-  body[class="studio-page studio-product studio-demo-page"] .brand-hero .editorial-flash svg path[fill="url(#f-beam)"] {animation:studio-hero-light-in 340ms ease-out 90ms backwards}
+  body[class="studio-page studio-product studio-demo-page"] .brand-hero .editorial-flash svg path[fill="url(#f-beam)"][data-motion-entered] {animation:studio-hero-light-in 340ms ease-out 90ms backwards}
 }
 
 /* Ad Matai's illustrative countdown follows its real CircularPazamMeter and Ground Forest palette. */
@@ -750,7 +751,7 @@ html[data-theme=dark] .studio-demo-page .demo-service{--pazam-surface:#232725;--
 .pazam-number{font-size:clamp(2rem,5vw,3.45rem);font-variant-numeric:tabular-nums;font-weight:820;line-height:1.06;letter-spacing:-.025em}
 .pazam-center>strong,.pazam-fraction{font-size:.77rem;color:var(--pazam-muted);font-weight:650}.pazam-percent{color:var(--pazam-accent);font-size:.85rem;font-weight:800;font-variant-numeric:tabular-nums}
 @keyframes studio-hero-pazam-in{from{stroke-dasharray:0 100}to{stroke-dasharray:62 100}}
-@media(prefers-reduced-motion:no-preference){.studio-demo-page .demo-service .pazam-progress{animation:studio-hero-pazam-in 880ms cubic-bezier(.22,.78,.28,1) 80ms backwards}}
+@media(prefers-reduced-motion:no-preference){.studio-demo-page .demo-service .pazam-progress[data-motion-entered]{animation:studio-hero-pazam-in 880ms cubic-bezier(.22,.78,.28,1) 80ms backwards}}
 @media(max-width:680px){.demo-pazam-ring{width:min(100%,242px)}.pazam-center>strong,.pazam-fraction{font-size:.74rem}}
 
 /* Reserve a real text column so balancing a flex mosaic never squeezes the wordmark. */
@@ -784,7 +785,7 @@ html[data-theme=dark] .studio-demo-page .demo-discount .calc-demo-error{color:#f
 @media(prefers-reduced-motion:reduce){.calc-demo-progress span{transition:none}}
 .studio-demo-page .demo-discount .demo-calc-result{background:var(--calc-result-bg);color:var(--calc-result-text)}
 .calculator-preview-page .brand-nav .theme-fab{position:static;inset:auto;width:48px;height:48px;min-width:48px;box-shadow:none;flex:none}
-@media(prefers-reduced-motion:no-preference){.calculator-preview-page .brand-hero .demo-discount{animation:studio-hero-art-in 360ms cubic-bezier(.22,.78,.25,1) backwards}.calculator-preview-page .brand-hero .demo-calc-result{animation:studio-hero-detail-in 310ms ease-out 90ms backwards}}
+@media(prefers-reduced-motion:no-preference){.calculator-preview-page .brand-hero .demo-discount[data-motion-entered]{animation:studio-hero-art-in 360ms cubic-bezier(.22,.78,.25,1) backwards}.calculator-preview-page .brand-hero .demo-calc-result[data-motion-entered]{animation:studio-hero-detail-in 310ms ease-out 90ms backwards}}
 
 /* Public app/product polish: visible elevation, script-aware headings, legal separation, touch feedback. */
 html[data-theme=dark] .studio-page{--surface-raised:#262626;--surface-highest:#303030}
@@ -802,7 +803,7 @@ html:is([lang=he],[lang=ru]) .studio-page :is(.studio-product-copy h1,.section-h
 .studio-page :is(a,button,select){-webkit-tap-highlight-color:initial}
 .studio-page :is(.brand-btn,.details-toggle,.category-filter,.theme-fab,.mosaic-app-link,.preview-step):active{outline:2px solid var(--focus);outline-offset:1px}
 @keyframes product-copy-in{from{opacity:.88;transform:translateY(3px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:no-preference){.studio-product .studio-product-copy>h1,.studio-product .studio-product-copy>p:not(.eyebrow){animation:product-copy-in 200ms ease-out}}
+@media(prefers-reduced-motion:no-preference){.studio-product .studio-product-copy>h1[data-motion-entered],.studio-product .studio-product-copy>p:not(.eyebrow)[data-motion-entered]{animation:product-copy-in 200ms ease-out}}
 
 /* Balanced product galleries and dedicated centered legal links.
    Preserve source order, native aspect ratios, full images, captions and focus. */
@@ -892,3 +893,47 @@ html:is([lang=he],[lang=ru]) .studio-page :is(.studio-product-copy h1,.section-h
 .studio-page :is(h1,h2,h3,h4,p,button,input,select,textarea) { font-family:inherit; }
 html[lang=ru] .studio-page { font-family:"Noto Sans",Arial,system-ui,sans-serif; }
 html[dir=rtl] .studio-page :is(h1,h2,h3,h4) { letter-spacing:normal; }
+
+@media(prefers-reduced-motion:no-preference){.studio-page .app-card[data-motion-entered]{animation:studio-card-in .32s ease-out both}}
+/* Shared readable FAQ proportions. Icon style remains product-specific.
+   Native details/summary remains the only interactive control. */
+.studio-page.studio-product :is(.calc-faq,.nd-faq,.avih6-faq){width:100%;max-width:980px;margin-inline:auto}
+.studio-page.studio-product .nd-faq{display:block}
+.studio-page.studio-product .nd-faq-intro{margin-block-end:24px}
+.studio-page.studio-product :is(.calc-faq,.nd-faq,.avih6-faq) details>summary{min-height:56px;position:relative;list-style:none;font-size:1.0625rem;font-weight:700;line-height:1.45;cursor:pointer}
+.studio-page.studio-product .calc-faq details>summary{padding:15px 46px 15px 18px;padding-inline:18px 46px}
+.studio-page.studio-product .calc-faq details p{padding-inline:18px;max-width:70ch;margin-block-end:18px;line-height:1.65}
+.studio-page.studio-product :is(.calc-faq,.nd-faq,.avih6-faq) details>summary::-webkit-details-marker{display:none}
+.studio-page.studio-product :is(.calc-faq,.nd-faq,.avih6-faq) details>summary::marker{content:""}
+/* Calculator and general arrow variant: solid semantic disclosure triangle. */
+.studio-page.studio-product :is(.calc-faq,.avih6-faq:not(.faq-plus)) details>summary::after{
+ content:"";position:absolute;inset-inline-end:18px;top:50%;width:11px;height:14px;
+ clip-path:polygon(0 0,100% 50%,0 100%);background:var(--faq-icon-color,currentColor);
+ transform:translateY(-50%);transform-origin:center;pointer-events:none;display:block;
+ transition:transform 220ms cubic-bezier(.22,.78,.25,1);
+}
+html[dir=rtl] .studio-page.studio-product :is(.calc-faq,.avih6-faq:not(.faq-plus)) details>summary::after{transform:translateY(-50%) rotate(180deg)}
+.studio-page.studio-product :is(.calc-faq,.avih6-faq:not(.faq-plus)) details[open]>summary::after,
+html[dir=rtl] .studio-page.studio-product :is(.calc-faq,.avih6-faq:not(.faq-plus)) details[open]>summary::after{transform:translateY(-50%) rotate(90deg)}
+/* New Driver preserves its existing outlined SVG chevron. Closed points toward logical end, open down. */
+.studio-page.studio-product .nd-faq details>summary svg{transform:rotate(-90deg);transition:transform 220ms cubic-bezier(.22,.78,.25,1)}
+html[dir=rtl] .studio-page.studio-product .nd-faq details>summary svg{transform:rotate(90deg)}
+.studio-page.studio-product .nd-faq details[open]>summary svg,
+html[dir=rtl] .studio-page.studio-product .nd-faq details[open]>summary svg{transform:rotate(0)}
+/* Future products can opt into the two-stroke plus/minus style; AdMatai uses its own approved morph. */
+.studio-page.studio-product .avih6-faq.faq-plus details>summary{padding-inline-end:46px}
+.studio-page.studio-product .avih6-faq.faq-plus details>summary::before,.studio-page.studio-product .avih6-faq.faq-plus details>summary::after{
+ content:"";position:absolute;inset-inline-end:17px;top:50%;width:15px;height:2px;background:var(--faq-icon-color,currentColor);
+ border-radius:2px;transform:translateY(-50%);transform-origin:center;pointer-events:none;display:block;
+ transition:transform 220ms cubic-bezier(.22,.78,.25,1)
+}
+.studio-page.studio-product .avih6-faq.faq-plus details>summary::after{transform:translateY(-50%) rotate(90deg)}
+.studio-page.studio-product .avih6-faq.faq-plus details[open]>summary::after{transform:translateY(-50%) rotate(0deg)}
+@media(prefers-reduced-motion:reduce){
+ .studio-page.studio-product :is(.calc-faq,.avih6-faq) details>summary::before,.studio-page.studio-product :is(.calc-faq,.avih6-faq) details>summary::after,.studio-page.studio-product .nd-faq details>summary svg{transition:none!important}
+}
+
+/* Neutral programmatic skip destination, never suppress actionable keyboard focus. */
+main#main-content[tabindex='-1']:focus{outline:none}
+/* Earlier shared shell styles also declare load-time entrance clocks. Override them until actual entry. */
+.studio-page .app-card:not([data-motion-entered]),.studio-page .icon-mosaic img:not([data-motion-entered]){animation:none!important}
