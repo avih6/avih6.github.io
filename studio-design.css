@@ -1,3 +1,4 @@
+@import url("/fonts/heebo-v28/heebo.css");
 /* avih6 Studio direction - deliberately scoped to authorized public catalog/product routes.
    Existing privacy, analytics, archive and unlisted routes keep their original styles. */
 .studio-page {
@@ -884,3 +885,10 @@ html:is([lang=he],[lang=ru]) .studio-page :is(.studio-product-copy h1,.section-h
   }
   .studio-product .product-policy-links {gap:0 12px;padding-inline:0}
 }
+
+/* Shared product/catalogue typography: locally hosted licensed Heebo for Hebrew/Latin.
+   Cyrillic retains a clean native sans-serif fallback because Heebo v28 has no Cyrillic subset. */
+.studio-page { font-family:Heebo,Arial,"Noto Sans",system-ui,sans-serif; }
+.studio-page :is(h1,h2,h3,h4,p,button,input,select,textarea) { font-family:inherit; }
+html[lang=ru] .studio-page { font-family:"Noto Sans",Arial,system-ui,sans-serif; }
+html[dir=rtl] .studio-page :is(h1,h2,h3,h4) { letter-spacing:normal; }
