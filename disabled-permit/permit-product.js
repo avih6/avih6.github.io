@@ -1,0 +1,1 @@
+(()=>{"use strict";const stage=document.querySelector(".permit-stage");if(!stage||matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver"in window))return;const observe=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){stage.classList.add("is-scan-entered");observe.disconnect()}},{threshold:.6});observe.observe(stage)})();

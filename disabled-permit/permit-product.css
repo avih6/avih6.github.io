@@ -1,0 +1,51 @@
+
+/* Disabled Permit Check: product-specific registry illustration, no real lookup. */
+.studio-permit .permit-stage{width:100%;min-width:0;margin:0;padding:clamp(18px,3vw,30px);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(150deg,#eaf5ff 0%,#f6fbff 68%,#dcecff 100%);border:1px solid #b8d9f1;border-radius:26px;box-shadow:0 18px 42px #004e8a14;color:#123850}
+html[data-theme=dark] .studio-permit .permit-stage{background:radial-gradient(ellipse at 50% -10%,#163f61,#131d2a 62%,#0b131e);border-color:#284861;color:#dbeeff;box-shadow:0 16px 40px #0005}
+.studio-permit .permit-stage h2{font-size:clamp(1.12rem,2.4vw,1.35rem);font-weight:780;text-align:center;margin:0;line-height:1.35}
+.studio-permit .permit-visual{position:relative;display:grid;place-items:center;margin:22px 0 18px;min-height:144px;isolation:isolate}
+.studio-permit .permit-visual:before{content:"";position:absolute;width:min(100%,310px);height:120px;border-radius:50%;background:#00629e;opacity:.08;filter:blur(20px);z-index:-1}
+html[data-theme=dark] .studio-permit .permit-visual:before{background:#6fb1fc;opacity:.12}
+.studio-permit .permit-viewfinder{position:relative;width:min(100%,342px);padding:24px 15px;border-radius:18px;overflow:hidden;color:#00629e;isolation:isolate}
+html[data-theme=dark] .studio-permit .permit-viewfinder{color:#99cbff}
+.studio-permit .permit-corner{position:absolute;width:20px;height:20px;border:3px solid currentColor;opacity:.75;pointer-events:none}
+.studio-permit .permit-corner.tl{top:3px;left:3px;border-inline-end:0;border-bottom:0;border-top-left-radius:7px}
+.studio-permit .permit-corner.tr{top:3px;right:3px;border-inline-start:0;border-bottom:0;border-top-right-radius:7px}
+.studio-permit .permit-corner.bl{bottom:3px;left:3px;border-inline-end:0;border-top:0;border-bottom-left-radius:7px}
+.studio-permit .permit-corner.br{bottom:3px;right:3px;border-inline-start:0;border-top:0;border-bottom-right-radius:7px}
+.studio-permit .permit-viewfinder{direction:ltr}
+.studio-permit .permit-plate{position:relative;display:flex;align-items:stretch;width:100%;min-height:74px;border:3px solid #132235;border-radius:12px;background:#ffda16;color:#18202b;box-shadow:0 8px 18px #0e294340,inset 0 0 0 1px #f4b900;overflow:hidden}
+.studio-permit .permit-plate-band{width:40px;flex:0 0 40px;background:#0038b8;color:#fff;display:grid;place-content:center;gap:2px;font-size:12px;font-weight:800;text-align:center;line-height:1.1}
+.studio-permit .permit-plate-band svg{width:18px;height:13px;background:#fff;border-radius:1px}
+.studio-permit .permit-mask{align-self:center;flex:1;min-width:0;text-align:center;white-space:nowrap;font:800 clamp(19px,4.2vw,36px)/1.15 Arial,system-ui,sans-serif;letter-spacing:.055em;padding-inline:9px}
+.studio-permit .permit-scanline{position:absolute;inset-inline:10px;top:10px;height:2px;background:#49c8ff;box-shadow:0 0 12px 3px #49c8ff80;opacity:0;pointer-events:none}
+.studio-permit .permit-stage.is-scan-entered .permit-scanline{animation:permit-sweep .7s ease-in-out both}
+@keyframes permit-sweep{0%{opacity:0;transform:translateY(0)}18%{opacity:.85}80%{opacity:.7}100%{opacity:0;transform:translateY(100px)}}
+.studio-permit .permit-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
+.studio-permit .permit-step{display:flex;align-items:center;flex-direction:column;gap:8px;min-width:0;background:#ffffffb3;border:1px solid #c6dff1;border-radius:15px;padding:13px 8px;text-align:center;font-size:.83rem;font-weight:700;line-height:1.4;color:#193d57}
+html[data-theme=dark] .studio-permit .permit-step{background:#192b3c;border-color:#34516b;color:#dbeeff}
+.studio-permit .permit-step svg{width:27px;height:27px;fill:none;stroke:#00629e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+html[data-theme=dark] .studio-permit .permit-step svg{stroke:#99cbff}
+.studio-permit .brand-hero .permit-stage-note{color:#44657b;text-align:center;font-size:.82rem;line-height:1.5;margin:15px 0 0}
+html[data-theme=dark] .studio-permit .brand-hero .permit-stage-note{color:#afc9dd}
+.studio-permit .permit-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.studio-permit .permit-feature{padding:22px;border:1px solid var(--line);background:var(--surface);border-radius:20px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:15px;align-items:start;min-width:0}
+.studio-permit .permit-feature h3{margin:2px 0 7px;font-size:1.12rem;font-weight:750;line-height:1.4}
+.studio-permit .permit-feature p{font-size:.96rem;line-height:1.6;color:var(--subtle)}
+.studio-permit .permit-feature-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:15px;background:#00629e15;color:#00629e}
+html[data-theme=dark] .studio-permit .permit-feature-icon{background:#99cbff1e;color:#99cbff}
+.studio-permit .permit-feature-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.studio-permit .permit-source{margin-block:24px 32px;padding:clamp(19px,3vw,26px);border:1px solid var(--line);border-inline-start:4px solid #00629e;border-radius:16px;background:var(--surface);display:grid;gap:9px}
+html[data-theme=dark] .studio-permit .permit-source{border-inline-start-color:#99cbff}
+.studio-permit .permit-source h3{font-size:1.15rem;font-weight:750}
+.studio-permit .permit-source p{color:var(--subtle);font-size:.94rem;line-height:1.65}
+.studio-permit .permit-source a{justify-self:start;min-height:44px;display:flex;align-items:center;font-weight:700;overflow-wrap:anywhere}
+.studio-permit .permit-faq{margin-block:32px 42px}
+.studio-permit .permit-faq h2{margin-bottom:18px}
+.studio-permit .permit-faq details{border:1px solid var(--line);background:var(--surface);border-radius:16px;margin:10px 0;overflow:hidden}
+.studio-permit .permit-faq details>summary{padding:16px 18px;padding-inline-end:46px;display:block}
+.studio-permit .permit-faq details p{padding:0 18px 18px;color:var(--subtle);line-height:1.65;max-width:75ch}
+.studio-permit .permit-faq summary:focus-visible{outline-offset:-4px}
+@media(max-width:760px){.studio-permit .permit-stage{padding:18px 14px;border-radius:22px}.studio-permit .permit-visual{margin:16px 0;min-height:116px}.studio-permit .permit-viewfinder{padding:19px 12px}.studio-permit .permit-plate{min-height:61px}.studio-permit .permit-plate-band{width:34px;flex-basis:34px}.studio-permit .permit-step{padding:10px 5px;gap:6px;font-size:.76rem}.studio-permit .permit-step svg{width:23px;height:23px}.studio-permit .permit-features{grid-template-columns:1fr}.studio-permit .permit-feature{padding:17px;gap:13px}.studio-permit .permit-source{margin-block:22px 28px}}
+@media(max-width:350px){.studio-permit .permit-stage{padding-inline:11px}.studio-permit .permit-step{font-size:.72rem}.studio-permit .permit-mask{font-size:19px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){.studio-permit .permit-scanline{animation:none!important;opacity:0}.studio-permit .permit-stage *{transition:none!important}}
