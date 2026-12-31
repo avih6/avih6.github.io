@@ -27,7 +27,7 @@ html[dir="rtl"][data-theme="dark"] .studio-page.studio-product.ec-page .brand-he
 .ec-page .ec-total strong{display:flex;align-items:baseline;gap:9px;color:#fff;font-size:clamp(2.7rem,6vw,4.5rem);letter-spacing:-.035em;line-height:1;font-weight:760;font-variant-numeric:tabular-nums}
 .ec-page .ec-total small{font-size:.95rem;font-weight:600;letter-spacing:normal}
 .ec-page .ec-bolt{width:68px;height:68px;flex:none;color:#ffcf4a;opacity:.9}
-.ec-page .ec-note{color:#bfcee0;font-size:.85rem;line-height:1.5;margin:16px 0 0}
+.studio-page.studio-product.ec-page .brand-hero .ec-meter p.ec-note{color:#bfcee0;font-size:.85rem;line-height:1.5;margin:16px 0 0}
 .ec-page .ec-visual.ec-enter .ec-flow span{animation:ec-current-in 680ms cubic-bezier(.2,.75,.3,1) both}
 .ec-page .ec-visual.ec-enter .ec-flow span:nth-of-type(2){animation-delay:110ms}
 .ec-page .ec-visual.ec-enter .ec-total{animation:ec-total-in 510ms cubic-bezier(.22,.8,.3,1) 240ms both}
@@ -49,7 +49,7 @@ html[dir="rtl"][data-theme="dark"] .studio-page.studio-product.ec-page .brand-he
 .ec-page .ec-limit{grid-column:1/-1;max-width:72ch;margin:0;color:var(--ec-muted);font-size:.92rem;line-height:1.65}
 .studio-page.studio-product.ec-page .ec-faq{width:100%;max-width:980px;margin-inline:auto}
 .ec-page .ec-faq details{border-top:1px solid var(--ec-line)}
-.ec-page .ec-faq details>summary{min-height:64px;padding:15px 46px 15px 18px;padding-inline:18px 46px;color:var(--ec-text)}
+.studio-page.studio-product.ec-page .ec-faq details>summary{min-height:64px;padding:15px 46px 15px 18px;padding-inline:18px 46px;color:var(--ec-text)}
 .ec-page .ec-faq details p{max-width:70ch;padding-inline:18px;margin:0 0 19px;color:var(--ec-muted);line-height:1.65}
 @media(max-width:820px){.studio-page.studio-product.ec-page .studio-has-preview>.wrap{grid-template-columns:1fr;gap:20px;padding-block:32px}.ec-page .ec-story{grid-template-columns:1fr;gap:20px}.ec-page .ec-meter{width:min(100%,460px)}.ec-page .ec-visual{padding:6px 0}.ec-page .ec-story-intro p{max-width:58ch}}
 @media(max-width:360px){.ec-page .ec-meter-readings{gap:8px}.ec-page .ec-meter-readings>div{padding:10px}.ec-page .ec-meter-header{margin-bottom:14px}.ec-page .ec-total{min-height:102px;padding:14px}.ec-page .ec-bolt{width:46px;height:46px}.ec-page .ec-history{grid-template-columns:1fr;gap:12px}.ec-page .ec-history svg{width:62px;height:62px}.ec-page .ec-steps li{grid-template-columns:43px minmax(0,1fr);gap:10px}}
