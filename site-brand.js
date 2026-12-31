@@ -24,14 +24,15 @@
     if(themeTransition){themeTransition.skipTransition();themeTransition=null;}
     finishThemeWipe();
   };
-  // Radius covers both layout and visible viewport corners, with a small edge overscan so
-  // antialiasing never leaves a one-frame sliver when the root snapshot is removed.
+  // Overscan keeps the last visible corner away from the animation's easing tail.
+  // Cover both layout and current visual viewport; round outward before the final hold.
   const themeWipeRadius=(x,y)=>{
     const vv=window.visualViewport;
     const left=Math.min(0,vv?.offsetLeft||0),top=Math.min(0,vv?.offsetTop||0);
     const right=Math.max(innerWidth,doc.clientWidth,(vv?.offsetLeft||0)+(vv?.width||0));
     const bottom=Math.max(innerHeight,doc.clientHeight,(vv?.offsetTop||0)+(vv?.height||0));
-    return Math.ceil(Math.hypot(Math.max(Math.abs(x-left),Math.abs(right-x)),Math.max(Math.abs(y-top),Math.abs(bottom-y)))+18);
+    const far=Math.hypot(Math.max(Math.abs(x-left),Math.abs(right-x)),Math.max(Math.abs(y-top),Math.abs(bottom-y)));
+    return Math.ceil(far+Math.max(72,far*.14));
   };
   themeButton?.addEventListener('click',()=>{
     stopIconAnimation();
