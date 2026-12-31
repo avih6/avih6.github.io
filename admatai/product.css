@@ -199,3 +199,6 @@ html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-
 
 @media(min-width:900px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"]{gap:24px 16px}.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot{flex:0 1 calc((100% - 64px)/5);width:calc((100% - 64px)/5);max-width:210px;min-width:0}}
 @media(min-width:781px) and (max-width:899px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot{flex-basis:calc((100% - 36px)/3);width:calc((100% - 36px)/3);max-width:210px;min-width:0}}
+
+/* The inline gauge shares the wide card, including in dark mode. */
+html[data-theme=dark] .admatai-product-page .am-highlight-time .demo-service{background:transparent}
