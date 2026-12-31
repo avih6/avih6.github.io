@@ -10,7 +10,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - QR Generator & Scanner</title>
+    <title>Privacy Policy - QR Scanner and Generator</title>
     
     <link rel="icon" type="image/png" href="/icon-qr-generator.png">
 
@@ -243,102 +243,59 @@
     <a href="/qr-generator" class="back">← Back to App Site</a>
     
     <h1>Privacy Policy</h1>
-    <p class="subtitle">QR Generator & Scanner</p>
+    <p class="subtitle">QR Scanner and Generator</p>
 
     <div class="toc">
         <h2>Table of Contents</h2>
         <ol>
-            <li><a href="#overview">Overview & Privacy-First Principle</a></li>
-            <li><a href="#camera-qr-processing">Camera Hardware, QR Processing & Local Data Handling</a>
-                <ul>
-                    <li><a href="#camera-scanning">Camera Permission & Real-Time On-Device QR Scanning</a></li>
-                    <li><a href="#qr-generation">On-Device QR Code Generation</a></li>
-                    <li><a href="#history-preferences">Local Scan History & Preferences</a></li>
-                </ul>
-            </li>
-            <li><a href="#third-party-services">Third-Party Advertising & Technical Data Collection</a>
-                <ul>
-                    <li><a href="#ads-admob">Google AdMob & Android Privacy Sandbox</a></li>
-                    <li><a href="#third-party-policies">Third-Party Privacy Policy References</a></li>
-                </ul>
-            </li>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#camera-qr-processing">QR Processing and Local Data</a></li>
+            <li><a href="#third-party-services">Third-Party Services and Technical Data</a></li>
+            <li><a href="#permissions">Permissions and User-Directed Actions</a></li>
             <li><a href="#distribution-channel">Official Distribution Channel</a></li>
-            <li><a href="#user-rights">User Rights & Local Data Management</a></li>
+            <li><a href="#user-rights">User Rights and Local Data Management</a></li>
             <li><a href="#data-security">Data Security</a></li>
-            <li><a href="#childrens-privacy">Children’s Privacy</a></li>
-            <li><a href="#international-regulations">International Privacy Regulations & Scope</a></li>
-            <li><a href="#policy-changes">Policy Changes & Transfer of Ownership</a></li>
-            <li><a href="#contact">Contact Information</a></li>
+            <li><a href="#childrens-privacy">Children's Privacy</a></li>
+            <li><a href="#international-regulations">Privacy Requests and Applicable Rights</a></li>
+            <li><a href="#policy-changes">Policy Changes</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ol>
     </div>
 
-    <p><strong>Last Updated:</strong> December 30, 2026</p>
+    <p><strong>Last Updated:</strong> December 31, 2026</p>
+<p data-site-scope-note="true">This legal web page is separate from the Android app and does not initialize website measurement. Optional, off-by-default website measurement on eligible public presentation pages, browser and hosting data handling are described in the <a href="/privacy-policy/">website Privacy Policy</a>.</p>
+    <h2 id="overview">1. Overview</h2>
+    <p>QR Scanner and Generator (the "App") is a free utility by avih6. The App does not display advertisements or require account registration. QR and barcode contents are processed for scanning, generation and other selected features. Contents may include sensitive information, such as Wi-Fi credentials and contact details.</p><p>The App has no dedicated account-based cloud history service. Technical data, online features, system backups and user-directed sharing are described below.</p>
 
-    <p data-site-scope-note="true">This legal web page is separate from the Android app and does not initialize website measurement. Optional, off-by-default website measurement on eligible public presentation pages, browser and hosting data handling are described in the <a href="/privacy-policy/">website Privacy Policy</a>.</p>
-<h2 id="overview">1. Overview & Privacy-First Principle</h2>
-    <p>The "QR Generator & Scanner" application (the "App") is developed and maintained by avih6 as a free, ad-supported utility application. This SERVICE is provided at no cost and is intended for use "AS IS".</p>
-    <p>The App operates on a strict <strong>privacy-first approach</strong>: it does not require user account registration, does not maintain cloud database tracking, and does not collect personally identifiable information (PII) such as personal names, email addresses, phone numbers, or user location data.</p>
+    <h2 id="camera-qr-processing">2. QR Processing and Local Data</h2>
+    <h3 id="camera-scanning">2.1 Camera and On-Device Scanning</h3><p>Camera frames are processed on the device by Google ML Kit for code detection. The App also decodes images selected or shared by the user and can use selected images as QR design elements. The barcode processing itself does not send camera frames, selected images or decoded results to Google servers. Technical SDK data is described in Section 3.</p><h3 id="qr-generation">2.2 Code Generation</h3><p>QR and barcode graphics are rendered locally. If a user enters a place name or address for a location code, Android geocoding can request coordinates from the device geocoding service. Selected logos and exported or shared images are handled on the device; sharing sends selected content to the receiving app.</p><h3 id="history-preferences">2.3 Local History and Preferences</h3><p>When history is enabled, scanned and generated content, names, favorites and design information are stored in the App's private local storage. Preferences and widget selections are also stored on the device. History can contain passwords or other sensitive information encoded in the QR code.</p><p>In version 2.0.0, Android backup is enabled. Depending on the device, backup settings and backup provider, Android may back up or transfer local history and preferences and restore them during setup or reinstallation. The App does not independently operate a cloud backup service. See <a href="https://developer.android.com/identity/data/autobackup" target="_blank" rel="noopener noreferrer">Android backup information</a>.</p>
 
-    <h2 id="camera-qr-processing">2. Camera Hardware, QR Processing & Local Data Handling</h2>
-    
-    <h3 id="camera-scanning">2.1 Camera Permission & Real-Time On-Device QR Scanning</h3>
-    <p>• <strong>Camera Hardware Access:</strong> The App requests runtime camera access (<code>android.permission.CAMERA</code>) strictly to scan and decode optical QR codes, Data Matrix symbols, and standard barcodes in real time using on-device machine vision algorithms.</p>
-    <p>• <strong>Zero Image Storage & Streaming:</strong> The optical camera feed is processed entirely in volatile device memory (RAM) in real time. <strong>The App never records, captures, stores, streams, or transmits camera photographs, video frames, or audio feeds to external servers.</strong></p>
+    <h2 id="third-party-services">3. Third-Party Services and Technical Data</h2>
+    <h3 id="ads-admob">3.1 Google ML Kit and Technical Data</h3><p>The App uses Google ML Kit's bundled barcode scanning SDK and Google Play libraries for app updates and review-related functionality. Google's current ML Kit Android SDK documentation describes technical device and application details, per-installation identifiers for bundled features, processing configuration, performance metrics, event types and error codes. Google states that disclosed ML Kit technical data is encrypted in transit. Barcode content and image processing itself takes place on the device.</p><p>See <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener noreferrer">Google ML Kit data disclosure</a> and <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener noreferrer">ML Kit terms and privacy</a>.</p><h3 id="third-party-policies">3.2 Network Features and Provider Policies</h3><p>In version 2.0.0, the Show Website Logos setting is enabled by default and can be turned off. When active, the App may request an icon from Google's favicon service using the hostname of a scanned website. The request can expose the hostname and ordinary connection information to Google, and the returned image may be cached on the device. The request normally uses the website hostname; if the website address cannot be parsed, the current implementation may use the scanned website value instead. Turn off Show Website Logos to avoid these lookups. Location-code creation from an entered address may use the Android geocoding provider, which can process that address to return coordinates.</p><p>Google Play and Google services are subject to their own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>. The service chosen to provide geocoding or device backup may have its own data handling terms.</p>
 
-    <h3 id="qr-generation">2.2 On-Device QR Code Generation</h3>
-    <p>Custom QR codes (for URLs, plain text, Wi-Fi configuration, or contact cards) are generated 100% locally on the device hardware using local bitmap rendering. Generated graphics are saved to the device gallery or shared only upon explicit user export action.</p>
+    <h2 id="permissions">4. Permissions and User-Directed Actions</h2>
+    <p>Camera access is used for live scanning; the image picker and Android share flow provide access to selected images. Location permission may be requested in the current release when the user chooses to connect to a scanned Wi-Fi network. The App uses Android's network settings to help with that connection. Permissions can be managed in Android settings.</p><p>Copying a result puts the selected text on the system clipboard; optional automatic copy also uses the clipboard. Opening a link, searching content, sharing a QR code, contacting support or requesting a Wi-Fi connection can pass selected data to an external app, service or system feature. Those destinations have their own data handling practices. The contact email includes app and device version information and the message supplied by the user.</p>
 
-    <h3 id="history-preferences">2.3 Local Scan History & Preferences</h3>
-    <p>Scanned code history, generated templates, and customization preferences (such as dark/light themes and haptic feedback) are stored strictly locally in private storage on the physical device. Users can clear their scan history at any time using the in-app clear action.</p>
+    <h2 id="distribution-channel">5. Official Distribution Channel</h2>
+    <p>The official distribution channel for the App is the <a href="https://play.google.com/store/apps/details?id=com.avih6.qrgenerator" target="_blank" rel="noopener noreferrer">Google Play Store</a>. Modified or unofficial copies may behave differently from the App described here.</p>
 
-    <h2 id="third-party-services">3. Third-Party Advertising & Technical Data Collection</h2>
+    <h2 id="user-rights">6. User Rights and Local Data Management</h2>
+    <p>There is no App account to delete. History can be disabled or cleared in the App's settings. Clearing local application storage or uninstalling removes local App files on that device. Copies already saved in another app, shared, or backed up by Android are controlled separately and may remain. Android backup settings and the backup provider govern backup management and restoration.</p><p>For questions about technical information processed by Google SDKs or other external services, consult the relevant provider and the Google Play Data safety disclosure. Privacy requests may also be sent to <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p>
 
-    <h3 id="ads-admob">3.1 Google AdMob & Android Privacy Sandbox</h3>
-    <p>To support the application as a free utility, the App integrates Google AdMob to serve non-intrusive advertisements:</p>
-    <ul>
-        <li><strong>Google AdMob:</strong> AdMob may process advertising identifiers (Google Advertising ID / AAID) and coarse IP data to serve and measure advertisements in compliance with its privacy policies. Google automatically anonymizes log data by removing portions of IP addresses after 9 months and cookie data after 18 months.</li>
-        <li><strong>Privacy Sandbox for Android:</strong> The application supports modern privacy-preserving advertising APIs in Android 13+ (such as AdServices Topics and Attribution APIs) designed to limit cross-app tracking.</li>
-    </ul>
+    <h2 id="data-security">7. Data Security</h2>
+    <p>App history uses Android private application storage. Sensitive QR content may be readable by someone with access to the unlocked device, exported images, clipboard or restored backup. No absolute security guarantee is made. Avoid saving or sharing confidential information unless necessary.</p>
 
-    <h3 id="third-party-policies">3.2 Third-Party Privacy Policy References</h3>
-    <p>For more information on the data processing practices of advertising partners, review the official policy:</p>
-    <ul>
-        <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">Google AdMob Policies</a></li>
-    </ul>
+    <h2 id="childrens-privacy">8. Children's Privacy</h2>
+    <p>The App is a general utility and is not directed specifically to children. There is no intentional solicitation of children's personal information. If privacy concerns arise involving a child, contact the support address below.</p>
 
-    <h2 id="distribution-channel">4. Official Distribution Channel</h2>
-    <p><strong>The only authorized and official distribution platform for QR Generator & Scanner is the Google Play Store:</strong></p>
-    <p>Any download or distribution through third-party websites, APK mirror portals, or unofficial app stores is unauthorized and unmaintained. avih6 assumes no responsibility for modified, corrupted, or potentially harmful APK files obtained outside the official Google Play Store.</p>
+    <h2 id="international-regulations">9. Privacy Requests and Applicable Rights</h2>
+    <p>Depending on applicable law, users may have rights to request information about personal data handling, correction, deletion or other applicable privacy rights. Requests can be sent to the contact address below. The processing of external services and their handling of requests are governed by those services and applicable law.</p>
 
-    <h2 id="user-rights">5. User Rights & Local Data Management</h2>
-    <p>Because the App operates without user accounts and stores no personal data on external servers, data control is managed directly on the local device:</p>
-    <ul>
-        <li><strong>Local Data Removal:</strong> Clearing application storage via Android OS Settings or uninstalling the App immediately and permanently erases all locally stored scan logs, generated codes, and preferences from the physical device.</li>
-        <li><strong>Anonymous Diagnostics:</strong> Technical telemetry and crash reports processed by advertising partners are pseudonymous, aggregated, and automatically expired according to standard retention schedules; they cannot be linked to individual user identities or email addresses.</li>
-        <li><strong>Privacy Inquiries:</strong> Users may direct any privacy inquiries to <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</li>
-    </ul>
+    <h2 id="policy-changes">10. Policy Changes</h2>
+    <p>This Privacy Policy may be updated to reflect changes to the App or applicable requirements. The updated date is shown on this page.</p>
 
-    <h2 id="data-security">6. Data Security</h2>
-    <p>Security of user information is prioritized, and commercially reasonable technical and organizational safeguards are employed. However, no method of electronic storage or internet transmission is 100% immune to vulnerabilities, and absolute security cannot be guaranteed.</p>
-
-    <h2 id="childrens-privacy">7. Children’s Privacy</h2>
-    <p>The Service is designed for a general audience. There is no intentional collection or solicitation of personal information from children under the age of 13. If it is discovered that a child under 13 has provided personal data without parental consent, please send a notification immediately to the contact email so that the information can be promptly removed.</p>
-
-    <h2 id="international-regulations">8. International Privacy Regulations & Scope</h2>
-    <ul>
-        <li><strong>European & UK GDPR Compliance:</strong> The Application respects the rights of users located in the European Economic Area (EEA), the UK, and Switzerland under the General Data Protection Regulation (GDPR) through strict data minimization and zero persistent personal data tracking.</li>
-        <li><strong>California Consumer Privacy Act (CCPA):</strong> The App does not sell or share personal consumer information. Users retain full rights to query data handling policies under applicable US state privacy frameworks.</li>
-    </ul>
-
-    <h2 id="policy-changes">9. Policy Changes & Transfer of Ownership</h2>
-    <p>This Privacy Policy may be updated periodically by posting the revised version on this page with an updated "Last Updated" date. In the event of a merger, acquisition, or transfer of the application or its service, stored data will remain subject to the provisions of this Privacy Policy.</p>
-
-    <h2 id="contact">10. Contact Information</h2>
-    <p>For any questions, suggestions, or requests regarding this Privacy Policy, please contact:</p>
-    <ul>
-        <li><strong>Developer:</strong> avih6</li>
-        <li><strong>Support Email:</strong> <a href="mailto:av6development@gmail.com">av6development@gmail.com</a></li>
-    </ul>
+    <h2 id="contact">11. Contact</h2>
+    <p>For questions or requests regarding this Privacy Policy, contact <a href="mailto:av6development@gmail.com">av6development@gmail.com</a>.</p><p><a href="/qr-generator/terms-of-service/">Terms of Service</a></p>
 
     <button class="theme-fab" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
         <span id="theme-icon-container"></span>
