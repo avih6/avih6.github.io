@@ -1,0 +1,76 @@
+/* PhotoSeek: device-local visual search, forest and mint from Android Theme.kt. */
+.photoseek-product{--ps-paper:#f0f7f1;--ps-panel:#fff;--ps-ink:#172b20;--ps-muted:#465a4c;--ps-line:#c7d9ca;--ps-green:#145c3e;--ps-soft:#dfeee2;--ps-mint:#8ad6af;--ps-blue:#3e6373}
+html[data-theme=dark] .photoseek-product{--ps-paper:#0f1512;--ps-panel:#18231e;--ps-ink:#e0eee4;--ps-muted:#b3ccbd;--ps-line:#354b40;--ps-green:#8ad6af;--ps-soft:#253d2f;--ps-mint:#8ad6af;--ps-blue:#a6cce0}
+.photoseek-product .brand-hero.studio-has-preview{background:radial-gradient(ellipse at 83% 25%,color-mix(in srgb,var(--ps-green) 16%,transparent),transparent 55%),var(--ps-paper);border-color:var(--ps-line);padding-block:clamp(40px,5vw,70px) clamp(36px,4vw,60px)}
+html[dir=rtl] .photoseek-product .brand-hero.studio-has-preview{background:radial-gradient(ellipse at 17% 25%,color-mix(in srgb,var(--ps-green) 16%,transparent),transparent 55%),var(--ps-paper)}
+.photoseek-product .brand-hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.photoseek-product .brand-hero h1{font-size:clamp(2.2rem,4.55vw,4.25rem);line-height:1.1;color:var(--ps-ink);letter-spacing:-.04em;margin-block:4px 14px}
+.photoseek-product .brand-hero p:not(.eyebrow){font-size:1.08rem;color:var(--ps-muted);line-height:1.65;max-width:52ch}
+.photoseek-product .brand-hero .eyebrow{color:var(--ps-green)}
+.photoseek-product .brand-hero .brand-primary{background:#145c3e;border-color:#145c3e;color:white}
+html[data-theme=dark] .photoseek-product .brand-hero .brand-primary{background:#8ad6af;border-color:#8ad6af;color:#003823}
+.photoseek-product .ps-visual{width:100%;min-width:0;position:relative;display:grid;gap:14px;margin:0;padding:clamp(16px,2.4vw,27px);border:1px solid var(--ps-line);border-radius:28px;background:var(--ps-panel);box-shadow:0 22px 55px #184a3026}
+.photoseek-product .ps-visual-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.photoseek-product .ps-visual-heading strong{color:var(--ps-ink);font-size:clamp(1.12rem,2.2vw,1.55rem);line-height:1.3}
+.photoseek-product .ps-magnify{width:41px;height:41px;flex:none;display:grid;place-items:center;color:var(--ps-green);background:var(--ps-soft);border-radius:12px}
+.photoseek-product .ps-magnify svg{width:24px;height:24px}
+.photoseek-product .ps-selected-colors{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:var(--ps-muted);font-size:.85rem;min-width:0}
+.photoseek-product .ps-selected-colors>span:first-child{font-weight:700;margin-inline-end:8px}
+.photoseek-product .ps-color-chip{padding:5px 9px;display:inline-flex;align-items:center;gap:6px;border-radius:9px;border:1px solid var(--ps-line);background:var(--ps-soft);font-size:.78rem;font-weight:700;color:var(--ps-ink);min-width:0}
+.photoseek-product .ps-swatch{width:20px;height:20px;flex:none;border-radius:50%;background:var(--ps-color);border:1px solid #0003}
+.photoseek-product .ps-art-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.photoseek-product .ps-art-tile{position:relative;margin:0;min-width:0;aspect-ratio:1.16;overflow:hidden;border:2px solid transparent;border-radius:14px;display:grid;place-items:stretch}
+.photoseek-product .ps-art-tile svg{display:block;width:100%;height:100%;border-radius:11px}
+.photoseek-product .ps-art-tile.ps-match{border-color:var(--ps-green)}
+.photoseek-product .ps-match-check{width:25px;height:25px;position:absolute;inset-block-end:7px;inset-inline-end:7px;border-radius:50%;background:#145c3e;color:#fff;display:grid;place-items:center;border:1px solid #fff8}
+html[data-theme=dark] .photoseek-product .ps-match-check{background:#8ad6af;color:#003823}
+.photoseek-product .ps-match-check svg{width:16px;height:16px}
+.photoseek-product .ps-visual-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.79rem;color:var(--ps-muted);line-height:1.45}
+.photoseek-product .ps-visual-footer strong{color:var(--ps-green)}
+.photoseek-product .ps-visual-legend{display:flex;align-items:center;gap:6px;font-size:.77rem;font-weight:680}
+.photoseek-product .ps-visual-legend i{display:block;width:8px;height:8px;border-radius:50%;background:var(--ps-green)}
+.photoseek-product .ps-features{width:100%;max-width:1100px;margin-inline:auto}
+.photoseek-product .ps-features-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.photoseek-product .ps-feature{min-width:0;padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,.45fr);gap:18px;align-items:center;background:var(--ps-panel);border:1px solid var(--ps-line);border-radius:20px}
+.photoseek-product .ps-feature h3{margin:0 0 9px;color:var(--ps-ink);font-size:1.25rem;line-height:1.3}
+.photoseek-product .ps-feature p{margin:0;color:var(--ps-muted);font-size:.97rem;line-height:1.65;overflow-wrap:anywhere}
+.photoseek-product .ps-feature-visual{color:var(--ps-green);width:min(100%,120px);justify-self:center;display:grid;place-items:center;border-radius:18px;padding:12px;min-width:0;background:var(--ps-soft);aspect-ratio:1}
+.photoseek-product .ps-feature-visual svg{width:100%;height:100%;display:block;overflow:visible}
+.photoseek-product .ps-feature:nth-child(4) .ps-feature-visual{color:var(--ps-blue);background:color-mix(in srgb,var(--ps-blue) 13%,var(--ps-panel))}
+.photoseek-product .ps-feature:last-child{grid-column:1/-1;grid-template-columns:minmax(0,1.35fr) minmax(100px,.65fr);background:linear-gradient(105deg,var(--ps-panel),color-mix(in srgb,var(--ps-green) 9%,var(--ps-panel)))}
+.photoseek-product .ps-feature:last-child h3{font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.photoseek-product .ps-feature:last-child .ps-feature-visual{width:min(100%,150px);aspect-ratio:auto;min-height:124px}
+.photoseek-product .ps-backup-note{margin-top:10px!important;font-size:.87rem!important;color:var(--ps-muted)}
+.photoseek-product .ps-faq{width:100%;max-width:980px;margin-inline:auto}
+.photoseek-product .ps-faq-list{display:grid;gap:10px}
+.photoseek-product .ps-faq details{border:1px solid var(--ps-line);background:var(--ps-panel);border-radius:15px;overflow:hidden}
+.photoseek-product .ps-faq summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;color:var(--ps-ink);font-weight:750;cursor:pointer;list-style:none}
+.photoseek-product .ps-faq summary::-webkit-details-marker{display:none}
+.photoseek-product .ps-faq summary::marker{content:""}
+.photoseek-product .ps-faq p{margin:0;padding:0 18px 18px;color:var(--ps-muted);line-height:1.65}
+.photoseek-product .ps-faq-morph{width:26px;height:26px;position:relative;display:grid;place-items:center;color:var(--ps-green);flex:none}
+.photoseek-product .ps-faq-morph::before,.photoseek-product .ps-faq-morph::after{content:"";position:absolute;width:16px;height:2px;background:currentColor;border-radius:2px;transform-origin:center}
+.photoseek-product .ps-faq-morph::after{transform:rotate(90deg)}
+.photoseek-product .ps-faq details[open] .ps-faq-morph::after{transform:rotate(0)}
+@media(prefers-reduced-motion:no-preference){
+.photoseek-product .ps-visual.ps-in-view .ps-magnify svg{animation:ps-search-lens 580ms cubic-bezier(.22,.78,.28,1) both;transform-origin:center}
+.photoseek-product .ps-visual.ps-in-view .ps-match{animation:ps-result-border 570ms cubic-bezier(.22,.78,.28,1) both;animation-delay:calc(160ms + var(--match-index,0)*135ms)}
+.photoseek-product .ps-visual.ps-in-view .ps-match-check{animation:ps-check-pop 330ms cubic-bezier(.22,.78,.28,1) both;animation-delay:calc(410ms + var(--match-index,0)*135ms)}
+.photoseek-product .ps-feature.ps-in-view .ps-palette-dot{animation:ps-dot-select 510ms cubic-bezier(.2,.8,.3,1) both;transform-box:fill-box;transform-origin:center}
+.photoseek-product .ps-feature.ps-in-view .ps-region-outline{stroke-dasharray:1;animation:ps-trace 650ms ease-out both}
+.photoseek-product .ps-feature.ps-in-view .ps-region-corners{animation:ps-region-fit 630ms cubic-bezier(.22,.78,.28,1) both;transform-origin:48px 48px}
+.photoseek-product .ps-feature.ps-in-view .ps-compare-brackets{animation:ps-region-fit 650ms cubic-bezier(.22,.78,.28,1) both;transform-origin:48px 48px}
+.photoseek-product .ps-feature.ps-in-view .ps-ocr-line{stroke-dasharray:1;animation:ps-trace 650ms ease-out both;animation-delay:calc(var(--ocr-index,0)*70ms)}
+.photoseek-product .ps-feature.ps-in-view .ps-index-layer{animation:ps-index-stack 520ms cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--layer-index,0)*90ms)}
+.photoseek-product .ps-faq-morph::after{transition:transform 200ms cubic-bezier(.22,.78,.28,1)}
+}
+@keyframes ps-search-lens{from{transform:translate(-3px,-3px) scale(.85)}60%{transform:translate(1px,1px) scale(1.04)}to{transform:none}}
+@keyframes ps-result-border{from{border-color:transparent;box-shadow:inset 0 0 0 0 transparent}to{border-color:var(--ps-green);box-shadow:inset 0 0 0 1px var(--ps-green)}}
+@keyframes ps-check-pop{from{transform:scale(.15)}60%{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes ps-dot-select{from{transform:scale(.55)}65%{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes ps-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ps-region-fit{from{transform:scale(1.28)}to{transform:scale(1)}}
+@keyframes ps-index-stack{from{transform:translateY(12px)}to{transform:translateY(0)}}
+@media(max-width:830px){.photoseek-product .brand-hero .wrap{grid-template-columns:1fr;gap:25px}.photoseek-product .ps-visual{width:min(100%,570px);justify-self:center}.photoseek-product .brand-hero.studio-has-preview{padding-block:36px 30px}}
+@media(max-width:540px){.photoseek-product .ps-visual{border-radius:22px;padding:13px;gap:11px}.photoseek-product .ps-art-grid{gap:5px}.photoseek-product .ps-art-tile{border-radius:10px;border-width:2px}.photoseek-product .ps-art-tile svg{border-radius:7px}.photoseek-product .ps-match-check{width:21px;height:21px;inset-block-end:4px;inset-inline-end:4px}.photoseek-product .ps-match-check svg{width:13px;height:13px}.photoseek-product .ps-features-grid{grid-template-columns:1fr}.photoseek-product .ps-feature{padding:18px;grid-template-columns:minmax(0,1fr) minmax(65px,.38fr);gap:12px}.photoseek-product .ps-feature-visual{padding:9px;width:min(100%,85px)}.photoseek-product .ps-feature:last-child{grid-template-columns:minmax(0,1fr) minmax(70px,.35fr)}.photoseek-product .ps-feature:last-child .ps-feature-visual{width:min(100%,95px);min-height:80px}}
+@media(max-width:340px){.photoseek-product .ps-feature,.photoseek-product .ps-feature:last-child{grid-template-columns:1fr}.photoseek-product .ps-feature-visual,.photoseek-product .ps-feature:last-child .ps-feature-visual{justify-self:start}}
