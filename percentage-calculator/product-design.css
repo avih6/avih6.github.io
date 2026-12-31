@@ -37,3 +37,16 @@ html[dir=rtl] .calculator-preview-page .brand-hero{background:radial-gradient(el
 @media(max-width:650px){.calculator-preview-page .calc-mode-columns,.calculator-preview-page .calc-history-band{grid-template-columns:1fr}.calculator-preview-page .calc-mode-columns{gap:20px}.calculator-preview-page .calc-history-band{margin-block-end:24px}.calculator-preview-page .calc-trust{gap:8px 12px}.calculator-preview-page .brand-hero .demo-discount{border-radius:18px;padding:16px}.calculator-preview-page .calc-lead{margin-block-start:12px}}
 @media(max-width:360px){.calculator-preview-page .calc-demo-fields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.calculator-preview-page .demo-discount,.calculator-preview-page .demo-calc-result{animation:none!important}}
+
+/* Reveal the complete illustrative formula once; the actual result and controls never wait. */
+.calculator-preview-page .calc-formula{min-height:1.45em;text-align:center;line-height:1.45;font-size:.88rem;color:var(--calc-text);font-variant-numeric:tabular-nums}
+.calculator-preview-page .calc-formula bdi{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ .calculator-preview-page .calc-typing-ready:not(:focus-within) .calc-formula bdi{animation:calc-formula-type 560ms steps(22,end) both}
+ @keyframes calc-formula-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+@media(prefers-reduced-motion:reduce){.calculator-preview-page .calc-formula bdi{animation:none!important;clip-path:none!important}}
+
+/* Use the existing self-hosted Hebrew/Latin site font, no platform-dependent Hebrew fallback. Cyrillic falls back to Arial/system sans. */
+.calculator-preview-page :is(h1,h2,h3,.calc-lead){font-family:Heebo,Arial,system-ui,sans-serif;font-style:normal}
+html[lang=he] .calculator-preview-page :is(h1,h2,h3,.calc-lead){letter-spacing:normal}
