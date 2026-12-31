@@ -1002,3 +1002,36 @@ html[dir=rtl] .studio-page.studio-product .nd-faq details[data-faq-closing]>summ
 .studio-page.studio-product .avih6-faq.faq-plus details[data-faq-closing]>summary::after{transform:translateY(-50%) rotate(90deg)}
 .studio-page.studio-product details[data-faq-closing] [class$="-faq-morph"]::after{transform:rotate(90deg)}
 @media(prefers-reduced-motion:reduce){.studio-page.studio-product main details::details-content{transition:none!important;transform:none!important;opacity:1!important}}
+
+
+/* Shared avih6 wordmark: a single visible gradient sweep, never an animated logo image. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"]) {
+    color:transparent; -webkit-text-fill-color:transparent;
+    background-image:linear-gradient(112deg,#123b80 0%,#1959ba 20%,#573fad 43%,#275fc0 64%,#123b80 83%,#1959ba 100%);
+    background-size:215% 100%;background-position:0 50%;
+    -webkit-background-clip:text;background-clip:text;
+  }
+  html[data-theme=dark] .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"]) {
+    background-image:linear-gradient(112deg,#b5d2ff 0%,#8cb9ff 20%,#c2b2ff 43%,#9db7ff 64%,#b5d2ff 83%,#8cb9ff 100%);
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"])[data-brand-sweep]{
+      animation:avih6-brand-sweep 900ms cubic-bezier(.24,.62,.28,1) both;
+    }
+    .studio-page .brand-mark > span[dir="ltr"]{transition:background-position 280ms ease-out}
+    .studio-page .brand-mark:focus-visible > span[dir="ltr"]{background-position:48% 50%}
+    @media(hover:hover) and (pointer:fine){
+      .studio-page .brand-mark:hover > span[dir="ltr"]{background-position:48% 50%}
+    }
+  }
+  @keyframes avih6-brand-sweep{
+    0%{background-position:100% 50%}
+    100%{background-position:0 50%}
+  }
+}
+@media(forced-colors:active){
+  .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"]){
+    background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;animation:none!important;transition:none!important;
+  }
+}
