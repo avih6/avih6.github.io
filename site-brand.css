@@ -124,3 +124,30 @@ h1,h2,h3,figcaption,.footer-links a,.brand-nav a{overflow-wrap:anywhere}.brand-h
     html[data-theme-wipe]::view-transition-new(root){animation:none}
   }
 }
+
+/* The visible 22px icon is captured separately from the circular page reveal.
+   Its old and new shapes turn in opposite directions without moving the button. */
+@supports selector(::view-transition-new(root)) {
+  html[data-theme-wipe] #theme-btn > svg{view-transition-name:theme-toggle-icon}
+  html[data-theme-wipe]::view-transition-group(theme-toggle-icon){animation:none;z-index:3}
+  html[data-theme-wipe]::view-transition-old(theme-toggle-icon){
+    mix-blend-mode:normal;
+    animation:theme-icon-exit 200ms cubic-bezier(.2,.7,.35,1) both;
+  }
+  html[data-theme-wipe]::view-transition-new(theme-toggle-icon){
+    mix-blend-mode:normal;
+    animation:theme-icon-enter 200ms cubic-bezier(.2,.7,.35,1) both;
+  }
+  @keyframes theme-icon-exit{
+    from{opacity:1;transform:rotate(0deg) scale(1)}
+    to{opacity:0;transform:rotate(var(--theme-icon-exit-angle)) scale(.78)}
+  }
+  @keyframes theme-icon-enter{
+    from{opacity:0;transform:rotate(var(--theme-icon-angle)) scale(.78)}
+    to{opacity:1;transform:rotate(0deg) scale(1)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html[data-theme-wipe]::view-transition-old(theme-toggle-icon),
+    html[data-theme-wipe]::view-transition-new(theme-toggle-icon){animation:none}
+  }
+}
