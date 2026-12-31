@@ -1,0 +1,1 @@
+(()=>{"use strict";const art=document.querySelector("[data-wc-visual]");if(!art||!window.IntersectionObserver||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){art.classList.add("wc-enter");observer.disconnect()}},{threshold:.35});observer.observe(art)})();
