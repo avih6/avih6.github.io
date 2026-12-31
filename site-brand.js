@@ -1,4 +1,21 @@
-(()=>{'use strict';const doc=document.documentElement;const modes=['light','dark'];let theme;try{theme=localStorage.getItem('theme')}catch{}let explicit=modes.includes(theme);const systemTheme=matchMedia('(prefers-color-scheme: dark)');if(!explicit)theme=systemTheme.matches?'dark':'light';const apply=()=>{doc.dataset.theme=theme;const b=document.getElementById('theme-btn');if(b){const label=b.dataset[theme==='dark'?'light':'dark'];b.setAttribute('aria-label',label);b.title=label;}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme==='dark'?'#0d1523':'#f4f7fb'};apply();document.getElementById('theme-btn')?.addEventListener('click',()=>{explicit=true;theme=theme==='dark'?'light':'dark';try{localStorage.setItem('theme',theme)}catch{}apply()});systemTheme.addEventListener('change',()=>{if(!explicit){theme=systemTheme.matches?'dark':'light';apply()}});window.addEventListener('storage',e=>{if(e.key==='theme'||e.key===null){let value;try{value=localStorage.getItem('theme')}catch{}explicit=modes.includes(value);theme=explicit?value:(systemTheme.matches?'dark':'light');apply()}});document.getElementById('page-language')?.addEventListener('change',e=>{const v=e.target.value;if(['en','he','ru'].includes(v)){const dest=e.target.dataset.base+v+'/';location.assign(dest)}});const grid = document.querySelector('.app-grid');
+(()=>{'use strict';const doc=document.documentElement;const modes=['light','dark'];let theme;try{theme=localStorage.getItem('theme')}catch{}let explicit=modes.includes(theme);const systemTheme=matchMedia('(prefers-color-scheme: dark)');if(!explicit)theme=systemTheme.matches?'dark':'light';const apply=()=>{doc.dataset.theme=theme;const b=document.getElementById('theme-btn');if(b){const label=b.dataset[theme==='dark'?'light':'dark'];b.setAttribute('aria-label',label);b.title=label;}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme==='dark'?'#0d1523':'#f4f7fb'};apply();document.getElementById('theme-btn')?.addEventListener('click',()=>{explicit=true;theme=theme==='dark'?'light':'dark';try{localStorage.setItem('theme',theme)}catch{}apply()});systemTheme.addEventListener('change',()=>{if(!explicit){theme=systemTheme.matches?'dark':'light';apply()}});window.addEventListener('storage',e=>{if(e.key==='theme'||e.key===null){let value;try{value=localStorage.getItem('theme')}catch{}explicit=modes.includes(value);theme=explicit?value:(systemTheme.matches?'dark':'light');apply()}});document.getElementById('page-language')?.addEventListener('change',e=>{const v=e.target.value;if(['en','he','ru'].includes(v)){const dest=e.target.dataset.base+v+'/';location.assign(dest)}});
+  if(document.body.matches('.studio-page.studio-product') && 'IntersectionObserver' in window && Element.prototype.animate){
+    const motion=matchMedia('(prefers-reduced-motion: reduce)'), active=new Set(), seen=new WeakSet(), visible=new WeakSet();
+    const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){visible.add(entry.target);reveal(entry.target)}else visible.delete(entry.target)}},{threshold:.01});
+    async function reveal(img){
+      if(seen.has(img)||!visible.has(img)||!img.complete||!img.naturalWidth)return;
+      seen.add(img);
+      if(motion.matches){observer.unobserve(img);return}
+      try{await img.decode()}catch{observer.unobserve(img);return}
+      if(motion.matches||!img.isConnected||!visible.has(img)){observer.unobserve(img);return}
+      observer.unobserve(img);
+      const animation=img.animate([{opacity:.78,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});
+      active.add(animation); animation.finished.then(()=>active.delete(animation),()=>active.delete(animation));
+    }
+    for(const img of document.querySelectorAll('.studio-screenshot-rail .shot img')){img.addEventListener('load',()=>reveal(img),{once:true});observer.observe(img)}
+    motion.addEventListener('change',()=>{if(motion.matches)for(const animation of active)animation.cancel()});
+  }
+  const grid = document.querySelector('.app-grid');
   if (!grid) return;
   const cards = [...grid.querySelectorAll('.app-card')];
   const compact = matchMedia('(max-width:680px), (hover:none), (pointer:coarse)');
