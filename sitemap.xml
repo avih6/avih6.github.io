@@ -1,7 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://avih6.github.io/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/avih6.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/he/</loc>
@@ -14,6 +17,36 @@
   </url>
   <url>
     <loc>https://avih6.github.io/company-check/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/company-check/app-icon.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/company-check-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/company-check-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/company-check-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/company-check-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/company-check-tablet-5.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/company-check-tablet-6.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/company-check-tablet-7.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/company-check-tablet-8.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/company-check.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/company-check/ru/</loc>
@@ -23,12 +56,48 @@
   </url>
   <url>
     <loc>https://avih6.github.io/real-or-scam/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/icon-real-or-scam-lossless.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/real-or-scam-5.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/real-or-scam.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/real-or-scam/ru/</loc>
   </url>
   <url>
     <loc>https://avih6.github.io/vehicle-check/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/icon-vehicle-check.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/vehicle-check-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/vehicle-check-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/vehicle-check-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/vehicle-check-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/vehicle-check-5.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/vehicle-check.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/vehicle-check/he/</loc>
@@ -38,18 +107,90 @@
   </url>
   <url>
     <loc>https://avih6.github.io/disabled-permit/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/icon-disabled-permit.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/en/phone-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/en/phone-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/en/phone-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/en/phone-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/en/phone-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/disabled-permit.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/disabled-permit/he/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/he/phone-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/he/phone-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/he/phone-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/he/phone-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/disabled-permit/screenshots/he/phone-05.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/disabled-permit/ru/</loc>
   </url>
   <url>
     <loc>https://avih6.github.io/photoseek/en/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/en/01---Colors-Search-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/en/03---Visual-Sample-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/en/02---Flags-Detection-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/en/04---Offline-Text-OCR-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/en/05---100-Offline-Privacy-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/photoseek/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/photoseek/app-icon.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/photoseek.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/he/01---Colors-Search-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/he/03---Visual-Sample-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/he/02---Flags-Detection-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/he/04---Offline-Text-OCR-720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/photoseek/screenshots/he/05---100-Offline-Privacy-720.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/photoseek/ru/</loc>
@@ -65,6 +206,27 @@
   </url>
   <url>
     <loc>https://avih6.github.io/my-list/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/my-list-icon-lossless.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/my-list-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/my-list-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/my-list-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/my-list-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/my-list-5.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/my-list.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/my-list/he/</loc>
@@ -77,12 +239,66 @@
   </url>
   <url>
     <loc>https://avih6.github.io/admatai/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/admatai/app-icon.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/admatai/screenshots/he/phone-01-dashboard.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/admatai/screenshots/he/phone-02-friends.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/admatai/screenshots/he/phone-04-milestones.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/admatai-5.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/admatai/screenshots/he/phone-06-predraft.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/admatai/screenshots/he/tablet-07-dashboard.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/admatai/screenshots/he/tablet-08-friends.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/admatai.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/admatai/ru/</loc>
   </url>
   <url>
     <loc>https://avih6.github.io/new-driver/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/icon-new-driver.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/new-driver-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/new-driver-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/new-driver-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/new-driver-5.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/new-driver-6.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/new-driver-7.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/new-driver-9.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/new-driver.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/new-driver/he/</loc>
@@ -92,6 +308,18 @@
   </url>
   <url>
     <loc>https://avih6.github.io/qr-generator/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/icon-qr-generator.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/qr-generator-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/qr-generator-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/qr-generator.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/qr-generator/he/</loc>
@@ -101,6 +329,24 @@
   </url>
   <url>
     <loc>https://avih6.github.io/electricity-calculator/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/icon-electricity-calculator.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/electricity-calculator-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/electricity-calculator-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/electricity-calculator-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/electricity-calculator-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/electricity-calculator.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/electricity-calculator/he/</loc>
@@ -110,6 +356,27 @@
   </url>
   <url>
     <loc>https://avih6.github.io/hofesh/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/icon-hofesh.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/hofesh-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/hofesh-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/hofesh-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/hofesh-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/hofesh-5.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/hofesh.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/hofesh/he/</loc>
@@ -119,6 +386,24 @@
   </url>
   <url>
     <loc>https://avih6.github.io/wavetune-radio/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/icon-wavetune-radio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/wavetune-radio-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/wavetune-radio-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/wavetune-radio-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/wavetune-radio-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/wavetune-radio.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/wavetune-radio/he/</loc>
@@ -128,6 +413,24 @@
   </url>
   <url>
     <loc>https://avih6.github.io/flashlight/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/icon-flashlight.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/flashlight-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/flashlight-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/flashlight-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/flashlight-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/flashlight.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/flashlight/he/</loc>
@@ -137,27 +440,123 @@
   </url>
   <url>
     <loc>https://avih6.github.io/percentage-calculator/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/icon-percentage-calculator.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-en-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-en-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-en-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-en-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-en-5.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/percentage-calculator.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/percentage-calculator/he/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-he-1.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-he-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-he-3.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-he-4.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/app-previews/percentage-calculator-v14-he-5.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/percentage-calculator/ru/</loc>
   </url>
   <url>
     <loc>https://avih6.github.io/lies-detector/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/icon-lies-detector.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/lies-detector/screenshots/en/phone-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/lies-detector/screenshots/en/phone-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/lies-detector/screenshots/en/phone-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/lies-detector/screenshots/en/phone-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/lies-detector.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/lies-detector/he/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/lies-detector/screenshots/he/phone-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/lies-detector/screenshots/he/phone-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/lies-detector/screenshots/he/phone-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/lies-detector/screenshots/he/phone-04.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/lies-detector/ru/</loc>
   </url>
   <url>
     <loc>https://avih6.github.io/ips-lookup/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/brand-20261230/icon-ips-lookup.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/ips-lookup/screenshots/en/phone-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/ips-lookup/screenshots/en/phone-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/ips-lookup/screenshots/en/phone-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/ips-lookup/screenshots/en/phone-04.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/share-previews/ips-lookup.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/ips-lookup/he/</loc>
+    <image:image>
+      <image:loc>https://avih6.github.io/ips-lookup/screenshots/he/phone-01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/ips-lookup/screenshots/he/phone-02.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/ips-lookup/screenshots/he/phone-03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://avih6.github.io/ips-lookup/screenshots/he/phone-04.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://avih6.github.io/ips-lookup/ru/</loc>
