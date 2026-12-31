@@ -973,3 +973,32 @@ html[dir=rtl] .avih6-lightbox-control:is([data-kind=previous],[data-kind=next]) 
 .avih6-lightbox-caption{display:grid;gap:3px;min-width:0;text-align:center;color:var(--ink);font-size:.94rem;line-height:1.4;overflow-wrap:anywhere;font-weight:600}
 .avih6-lightbox-position{font-size:.82rem;color:var(--subtle);font-weight:400}
 @media(max-width:480px){.avih6-lightbox{border-radius:15px;width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:min(94vh,860px);height:min(94svh,860px)}.avih6-lightbox-header,.avih6-lightbox-footer{padding:8px 10px;gap:8px}.avih6-lightbox-scroll{padding:8px 7px;scrollbar-gutter:auto}}
+
+/* Individual decoded gallery thumbs enter once; static content stays visible if enhancement is unavailable. */
+@media(prefers-reduced-motion:no-preference){.studio-screenshot-rail .shot img[data-gallery-reveal=waiting]{opacity:.34;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.studio-screenshot-rail .shot img[data-gallery-reveal=waiting]{opacity:1;transform:none}}
+/* The stage clips only the transitional horizontal layers; the real scroller keeps vertical scroll and pinch-zoom. */
+.avih6-lightbox-stage{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);overflow:hidden;isolation:isolate;background:var(--bg)}
+.avih6-lightbox-stage>.avih6-lightbox-scroll{min-width:0;min-height:0}
+.avih6-lightbox-stage .avih6-lightbox-outgoing{position:absolute;z-index:2;display:block;margin:0;max-width:none;max-height:none;pointer-events:none;object-fit:contain;border-radius:8px;transform-origin:center}
+
+.avih6-lightbox-scroll[data-slide-active]{overflow-x:hidden}
+/* Native FAQ disclosure: answer content moves down/up with actual auto-height; no wrapper, no focus duplication. */
+@supports selector(details::details-content) and (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete){
+ @media(prefers-reduced-motion:no-preference){
+  .studio-page.studio-product main details{interpolate-size:allow-keywords}
+  .studio-page.studio-product main details::details-content{
+    block-size:0;overflow:clip;overflow-clip-margin:4px;opacity:0;transform:translateY(-5px);
+    transition:block-size 240ms cubic-bezier(.22,.72,.28,1),content-visibility 240ms allow-discrete,transform 200ms ease-out,opacity 180ms ease-out;
+  }
+  .studio-page.studio-product main details[open]::details-content{block-size:auto;opacity:1;transform:none}
+ }
+}
+/* Fallback close runs the established disclosure icon back to its closed state while the body shrinks. */
+.studio-page.studio-product :is(.calc-faq,.avih6-faq:not(.faq-plus)) details[data-faq-closing]>summary::after{transform:translateY(-50%)}
+html[dir=rtl] .studio-page.studio-product :is(.calc-faq,.avih6-faq:not(.faq-plus)) details[data-faq-closing]>summary::after{transform:translateY(-50%) rotate(180deg)}
+.studio-page.studio-product .nd-faq details[data-faq-closing]>summary svg{transform:rotate(-90deg)}
+html[dir=rtl] .studio-page.studio-product .nd-faq details[data-faq-closing]>summary svg{transform:rotate(90deg)}
+.studio-page.studio-product .avih6-faq.faq-plus details[data-faq-closing]>summary::after{transform:translateY(-50%) rotate(90deg)}
+.studio-page.studio-product details[data-faq-closing] [class$="-faq-morph"]::after{transform:rotate(90deg)}
+@media(prefers-reduced-motion:reduce){.studio-page.studio-product main details::details-content{transition:none!important;transform:none!important;opacity:1!important}}

@@ -24,13 +24,22 @@
     if(themeTransition){themeTransition.skipTransition();themeTransition=null;}
     finishThemeWipe();
   };
+  // Radius covers both layout and visible viewport corners, with a small edge overscan so
+  // antialiasing never leaves a one-frame sliver when the root snapshot is removed.
+  const themeWipeRadius=(x,y)=>{
+    const vv=window.visualViewport;
+    const left=Math.min(0,vv?.offsetLeft||0),top=Math.min(0,vv?.offsetTop||0);
+    const right=Math.max(innerWidth,doc.clientWidth,(vv?.offsetLeft||0)+(vv?.width||0));
+    const bottom=Math.max(innerHeight,doc.clientHeight,(vv?.offsetTop||0)+(vv?.height||0));
+    return Math.ceil(Math.hypot(Math.max(Math.abs(x-left),Math.abs(right-x)),Math.max(Math.abs(y-top),Math.abs(bottom-y)))+18);
+  };
   themeButton?.addEventListener('click',()=>{
     stopIconAnimation();
     explicit=true;
     theme=theme==='dark'?'light':'dark';
     try{localStorage.setItem('theme',theme)}catch{}
     // A second activation must never queue a transition or delay the selected theme.
-    if(themeTransition||themeMotion.matches||document.visibilityState!=='visible'||
+    if(themeTransition||themeMotion.matches||document.visibilityState!=='visible'||(window.visualViewport?.scale||1)>1.05||
       typeof document.startViewTransition!=='function'||
       !CSS.supports('selector(::view-transition-new(root))')||
       !CSS.supports('clip-path','circle(0px at 0px 0px)')||
@@ -39,7 +48,7 @@
     }
     const bounds=themeButton.getBoundingClientRect();
     const x=bounds.left+bounds.width/2,y=bounds.top+bounds.height/2;
-    const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
+    const radius=themeWipeRadius(x,y);
     doc.style.setProperty('--theme-wipe-x',x+'px');
     doc.style.setProperty('--theme-wipe-y',y+'px');
     doc.style.setProperty('--theme-wipe-radius',radius+'px');
@@ -50,7 +59,7 @@
       const transition=document.startViewTransition(apply);
       themeTransition=transition;
       transition.ready.catch(()=>{});
-      transition.finished.catch(()=>{apply()}).finally(()=>{
+      transition.finished.catch(()=>{if(themeTransition===transition)apply()}).finally(()=>{
         if(themeTransition===transition){themeTransition=null;finishThemeWipe();}
       });
     }catch{stopThemeWipe();apply();animateThemeIcon();}
@@ -59,29 +68,82 @@
   systemTheme.addEventListener('change',()=>{if(!explicit){stopIconAnimation();stopThemeWipe();theme=systemTheme.matches?'dark':'light';apply()}});
   window.addEventListener('storage',e=>{if(e.key==='theme'||e.key===null){stopIconAnimation();stopThemeWipe();let value;try{value=localStorage.getItem('theme')}catch{}explicit=modes.includes(value);theme=explicit?value:(systemTheme.matches?'dark':'light');apply()}});
   document.getElementById('page-language')?.addEventListener('change',e=>{const v=e.target.value;if(['en','he','ru'].includes(v)){const dest=e.target.dataset.base+v+'/';location.assign(dest)}});
-  // Phone screenshot entrance: real decoded assets only, individually visible, once per page.
-  if(document.body.matches('.studio-page.studio-product') && 'IntersectionObserver' in window && Element.prototype.animate){
+  // Each real gallery image reveals once when its own clipped viewport intersection begins.
+  if('IntersectionObserver' in window && Element.prototype.animate){
     const motion=matchMedia('(prefers-reduced-motion: reduce)'),active=new Map(),seen=new WeakSet(),pending=new WeakSet(),visible=new WeakSet();
     const shots=[...document.querySelectorAll('.studio-screenshot-rail .shot img')];
+    const finish=(img)=>{img.removeAttribute('data-gallery-reveal');observer.unobserve(img)};
     const observer=new IntersectionObserver(entries=>{for(const entry of entries){
-      if(entry.isIntersecting&&entry.intersectionRatio>=.25){visible.add(entry.target);reveal(entry.target)}
-      else {visible.delete(entry.target);const animation=active.get(entry.target);if(animation){animation.cancel();observer.unobserve(entry.target)}}
-    }},{threshold:[0,.25]});
+      if(entry.isIntersecting&&entry.intersectionRatio>=.01){visible.add(entry.target);reveal(entry.target)}
+      else {visible.delete(entry.target);const animation=active.get(entry.target);if(animation){animation.cancel();finish(entry.target)}}
+    }},{threshold:[0,.01]});
     async function reveal(img){
       if(seen.has(img)||pending.has(img)||!visible.has(img)||document.hidden||!img.complete||!img.naturalWidth)return;
-      if(motion.matches){seen.add(img);observer.unobserve(img);return}
+      if(motion.matches){seen.add(img);finish(img);return}
       pending.add(img);
-      try{await img.decode()}catch{seen.add(img);observer.unobserve(img);return}finally{pending.delete(img)}
+      try{await img.decode()}catch{seen.add(img);finish(img);return}finally{pending.delete(img)}
       if(motion.matches||document.hidden||!img.isConnected||!visible.has(img))return;
       seen.add(img);
-      const animation=img.animate([{opacity:.76,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
-      active.set(img,animation);
-      const done=()=>{active.delete(img);observer.unobserve(img)};
+      // The pre-state is translucent rather than blank, and exists only with enhancement active.
+      // This prevents a fully visible frame flashing before a decoded image starts the fade.
+      const animation=img.animate([{opacity:.34,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.72,.3,1)'});
+      img.removeAttribute('data-gallery-reveal');active.set(img,animation);
+      const done=()=>{active.delete(img);finish(img)};
       animation.finished.then(done,done);
     }
-    if(!motion.matches)for(const img of shots){img.addEventListener('load',()=>reveal(img),{once:true});observer.observe(img)}
+    if(!motion.matches)for(const img of shots){
+      img.setAttribute('data-gallery-reveal','waiting');
+      img.addEventListener('load',()=>reveal(img),{once:true});
+      img.addEventListener('error',()=>{seen.add(img);finish(img)},{once:true});
+      observer.observe(img);
+    }
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const img of shots)if(visible.has(img))reveal(img)});
-    motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();for(const animation of active.values())animation.cancel()}});
+    motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();shots.forEach(img=>img.removeAttribute('data-gallery-reveal'));for(const animation of active.values())animation.cancel()}});
+  }
+  // FAQ answer motion uses native details transitions when the browser supports them.
+  // Older browsers retain native summary activation and animate measured content height as a fallback.
+  if(document.body.matches('.studio-page.studio-product') && Element.prototype.animate){
+    const nativeDetails=typeof CSS!=='undefined'&&CSS.supports('selector(details::details-content)')&&CSS.supports('interpolate-size:allow-keywords')&&CSS.supports('transition-behavior:allow-discrete');
+    if(!nativeDetails){
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)'),running=new Map();
+      const px=(style,key)=>Number.parseFloat(style[key])||0;
+      function clear(state){
+        const {el}=state;state.generation++;
+        for(const a of state.animations)a.cancel();state.animations=[];
+        el.style.height=state.originalHeight;el.style.overflow=state.originalOverflow;
+        el.removeAttribute('data-faq-closing');running.delete(el);
+      }
+      function settle(state){state.el.open=state.target;clear(state)}
+      for(const el of document.querySelectorAll('main details')){
+        const summary=el.querySelector(':scope > summary');if(!summary)continue;
+        summary.addEventListener('click',event=>{
+          if(event.defaultPrevented||event.target.closest('a,button,input,select,textarea,[contenteditable]'))return;
+          if(reduced.matches)return;
+          event.preventDefault();
+          const start=el.getBoundingClientRect().height;
+          let state=running.get(el);
+          if(state){state.generation++;for(const a of state.animations)a.cancel();state.animations=[];state.target=!state.target}
+          else{state={el,target:!el.open,originalHeight:el.style.height,originalOverflow:el.style.overflow,animations:[],generation:0};running.set(el,state)}
+          const token=++state.generation,style=getComputedStyle(el);
+          const offset=style.boxSizing==='border-box'?0:px(style,'paddingTop')+px(style,'paddingBottom')+px(style,'borderTopWidth')+px(style,'borderBottomWidth');
+          const height=h=>Math.max(0,h-offset)+'px';
+          // Measure the actual natural final size at current responsive width, not a guessed max-height.
+          el.style.height='auto';el.open=state.target;const end=el.getBoundingClientRect().height;
+          if(!state.target){el.open=true;el.setAttribute('data-faq-closing','')}else el.removeAttribute('data-faq-closing');
+          el.style.height=height(start);el.style.overflow='hidden';
+          if(Math.abs(end-start)<1){settle(state);return}
+          const duration=240,easing='cubic-bezier(.22,.72,.28,1)';
+          const animation=el.animate([{height:height(start)},{height:height(end)}],{duration,easing,fill:'both'});
+          state.animations.push(animation);
+          for(const child of el.children)if(child!==summary){
+            state.animations.push(child.animate(state.target?[{transform:'translateY(-5px)',opacity:.55},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:'translateY(-5px)',opacity:.55}],{duration:200,easing:'ease-out',fill:'both'}));
+          }
+          animation.finished.then(()=>{if(running.get(el)===state&&state.generation===token)settle(state)},()=>{});
+        });
+      }
+      reduced.addEventListener('change',()=>{if(reduced.matches)for(const state of [...running.values()])settle(state)});
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const state of [...running.values()])settle(state)});
+    }
   }
   // Product screenshot viewer: normal tap/click opens a native dialog; original links remain the fallback.
   if(document.body.matches('.studio-page.studio-product') && typeof HTMLDialogElement!=='undefined' && typeof HTMLDialogElement.prototype.showModal==='function'){
@@ -109,26 +171,85 @@
       const dialog=document.createElement('dialog');dialog.className='avih6-lightbox';dialog.setAttribute('aria-labelledby','avih6-lightbox-title');
       const header=document.createElement('header');header.className='avih6-lightbox-header';const title=document.createElement('h2');title.id='avih6-lightbox-title';title.textContent=labels.title;
       const closeBtn=control(labels.close,'close');header.append(title,closeBtn);
+      const stage=document.createElement('div');stage.className='avih6-lightbox-stage';
       const scroller=document.createElement('div');scroller.className='avih6-lightbox-scroll';scroller.tabIndex=0;scroller.setAttribute('role','region');scroller.setAttribute('aria-label',labels.scroll);
-      const image=document.createElement('img');image.className='avih6-lightbox-image';image.decoding='async';
+      let image=document.createElement('img');image.className='avih6-lightbox-image';image.decoding='async';
       const error=document.createElement('div');error.className='avih6-lightbox-error';error.hidden=true;const errorText=document.createElement('p');errorText.textContent=labels.error;const original=document.createElement('a');original.textContent=labels.original;original.target='_blank';original.rel='noopener noreferrer';error.append(errorText,original);
-      scroller.append(image,error);
-      const footer=document.createElement('footer');footer.className='avih6-lightbox-footer';const prev=control(labels.previous,'previous'),next=control(labels.next,'next');const caption=document.createElement('div');caption.className='avih6-lightbox-caption';caption.setAttribute('aria-live','polite');caption.setAttribute('aria-atomic','true');const name=document.createElement('span'),position=document.createElement('bdi');position.className='avih6-lightbox-position';caption.append(name,position);footer.append(prev,caption,next);dialog.append(header,scroller,footer);
-      let index=start,gesture=null;const contacts=new Set();
-      function render(i){
-        if(i<0||i>=items.length)return;
-        index=i;const item=items[index];image.hidden=false;error.hidden=true;image.alt=item.alt;original.href=item.src;name.textContent=item.alt;position.textContent=nf.format(index+1)+' / '+nf.format(items.length);image.src=item.src;
-        prev.setAttribute('aria-disabled',String(index===0));next.setAttribute('aria-disabled',String(index===items.length-1));
-        scroller.scrollTop=0;scroller.scrollLeft=0;
+      scroller.append(image,error);stage.append(scroller);
+      const footer=document.createElement('footer');footer.className='avih6-lightbox-footer';const prev=control(labels.previous,'previous'),next=control(labels.next,'next');const caption=document.createElement('div');caption.className='avih6-lightbox-caption';caption.setAttribute('aria-live','polite');caption.setAttribute('aria-atomic','true');const name=document.createElement('span'),position=document.createElement('bdi');position.className='avih6-lightbox-position';caption.append(name,position);footer.append(prev,caption,next);dialog.append(header,stage,footer);
+      let index=start,gesture=null,busy=false,closed=false,generation=0,slide=null;
+      const contacts=new Set(),preloads=new Map(),motion=matchMedia('(prefers-reduced-motion: reduce)');
+      const updateControls=()=>{prev.setAttribute('aria-disabled',String(busy||index===0));next.setAttribute('aria-disabled',String(busy||index===items.length-1));scroller.setAttribute('aria-busy',String(busy))};
+      function prepare(i){
+        if(i<0||i>=items.length)return Promise.resolve(null);
+        if(preloads.has(i))return preloads.get(i);
+        const candidate=new Image();candidate.decoding='async';
+        const promise=new Promise(resolve=>{
+          let settled=false,timer;
+          const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);candidate.onload=null;candidate.onerror=null;resolve(value)};
+          const loaded=()=>{if(!candidate.naturalWidth){finish(null);return}if(typeof candidate.decode==='function')candidate.decode().then(()=>finish(candidate),()=>finish(candidate));else finish(candidate)};
+          timer=setTimeout(()=>finish(null),8000);
+          candidate.onload=loaded;candidate.onerror=()=>finish(null);candidate.src=items[i].src;
+          if(candidate.complete&&candidate.naturalWidth)loaded();
+        });
+        preloads.set(i,promise);promise.then(value=>{if(!value&&preloads.get(i)===promise)preloads.delete(i)});
+        return promise;
       }
-      const step=(delta)=>{if(index+delta>=0&&index+delta<items.length)render(index+delta)};
-      function cleanup(){if(viewer===dialog)viewer=null;doc.classList.remove('avih6-lightbox-open');dialog.remove();if(opener.isConnected)opener.focus({preventScroll:true})}
+      function prime(){
+        for(const key of preloads.keys())if(Math.abs(key-index)>1||key===index)preloads.delete(key);
+        prepare(index-1);prepare(index+1);
+      }
+      function setCaption(i){
+        index=i;const item=items[index];original.href=item.src;name.textContent=item.alt;position.textContent=nf.format(index+1)+' / '+nf.format(items.length);updateControls();
+      }
+      function bindImage(current){
+        current.addEventListener('error',()=>{if(image===current){current.hidden=true;error.hidden=false}});
+        current.addEventListener('load',()=>{if(image===current){current.hidden=false;error.hidden=true}});
+      }
+      function initialRender(i){
+        setCaption(i);image.hidden=false;error.hidden=true;image.alt=items[i].alt;bindImage(image);image.src=items[i].src;scroller.scrollTop=0;scroller.scrollLeft=0;prime();
+      }
+      function finishSlide(){
+        if(!slide)return;
+        const old=slide.old,animations=slide.animations;slide=null;
+        for(const animation of animations)animation.cancel();
+        old.remove();scroller.removeAttribute('data-slide-active');busy=false;updateControls();
+      }
+      function replaceImage(i,ready,direction){
+        const old=image,oldRect=old.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();
+        const distance=stage.clientWidth,canAnimate=!!ready&&!old.hidden&&old.complete&&old.naturalWidth>0&&distance>0&&!motion.matches&&!document.hidden&&!zoomed()&&typeof old.animate==='function';
+        // Move the already-painted outgoing image into a clipped layer, preserving its visible scroll offset.
+        if(canAnimate){
+          old.className='avih6-lightbox-image avih6-lightbox-outgoing';old.setAttribute('aria-hidden','true');old.alt='';
+          old.style.left=(oldRect.left-stageRect.left)+'px';old.style.top=(oldRect.top-stageRect.top)+'px';old.style.width=oldRect.width+'px';old.style.height=oldRect.height+'px';stage.append(old);
+        }else old.remove();
+        image=ready||document.createElement('img');image.className='avih6-lightbox-image';image.decoding='async';image.alt=items[i].alt;image.hidden=!ready;error.hidden=!!ready;
+        bindImage(image);scroller.insertBefore(image,error);setCaption(i);scroller.scrollTop=0;scroller.scrollLeft=0;prime();
+        if(!canAnimate){busy=false;updateControls();return}
+        scroller.setAttribute('data-slide-active','');
+        const from=direction*distance,duration=250,easing='cubic-bezier(.22,.72,.28,1)';
+        const animations=[];const current={old,animations};slide=current;
+        try{
+          animations.push(old.animate([{transform:'translateX(0)'},{transform:'translateX('+(-from)+'px)'}],{duration,easing,fill:'both'}));
+          animations.push(image.animate([{transform:'translateX('+from+'px)'},{transform:'translateX(0)'}],{duration,easing,fill:'both'}));
+        }catch{for(const a of animations)a.finished.catch(()=>{});finishSlide();return}
+        Promise.allSettled(animations.map(a=>a.finished)).then(()=>{if(slide===current)finishSlide()});
+      }
+      async function step(delta){
+        const target=index+delta;if(busy||closed||target<0||target>=items.length)return;
+        busy=true;updateControls();const token=++generation;
+        const ready=await prepare(target);if(closed||token!==generation||!dialog.open)return;
+        preloads.delete(target);const direction=(delta>0?1:-1)*(rtl?-1:1);
+        replaceImage(target,ready,direction);
+      }
+      const onReduced=()=>{if(motion.matches)finishSlide()};
+      const onVisibility=()=>{if(document.hidden)finishSlide()};
+      motion.addEventListener('change',onReduced);document.addEventListener('visibilitychange',onVisibility);
+      function cleanup(){closed=true;generation++;finishSlide();preloads.clear();motion.removeEventListener('change',onReduced);document.removeEventListener('visibilitychange',onVisibility);if(viewer===dialog)viewer=null;doc.classList.remove('avih6-lightbox-open');dialog.remove();if(opener.isConnected)opener.focus({preventScroll:true})}
       closeBtn.addEventListener('click',()=>dialog.close());
       dialog.addEventListener('close',cleanup,{once:true});
       dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close()});
       dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-      image.addEventListener('error',()=>{image.hidden=true;error.hidden=false});
-      image.addEventListener('load',()=>{image.hidden=false;error.hidden=true});
       prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
       dialog.addEventListener('keydown',e=>{
         if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -138,7 +259,7 @@
       scroller.addEventListener('pointerdown',e=>{
         if(e.pointerType!=='touch')return;
         contacts.add(e.pointerId);
-        if(contacts.size!==1||zoomed()||!e.isPrimary){gesture=null;return}
+        if(busy||contacts.size!==1||zoomed()||!e.isPrimary){gesture=null;return}
         gesture={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:scroller.scrollTop,vertical:false}
       },{passive:true});
       scroller.addEventListener('pointermove',e=>{
@@ -157,7 +278,7 @@
       document.body.append(dialog);
       try{dialog.showModal()}catch{dialog.remove();return false}
       viewer=dialog;doc.classList.add('avih6-lightbox-open');if(items.length<2){prev.hidden=true;next.hidden=true}
-      render(start);closeBtn.focus({preventScroll:true});return true;
+      initialRender(start);closeBtn.focus({preventScroll:true});return true;
     }
     for(const rail of galleries){const items=galleryItems(rail);items.forEach((item,index)=>{
       item.link.setAttribute('aria-haspopup','dialog');item.link.setAttribute('aria-label',labels.enlarge+': '+item.alt);

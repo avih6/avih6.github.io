@@ -111,9 +111,10 @@ h1,h2,h3,figcaption,.footer-links a,.brand-nav a{overflow-wrap:anywhere}.brand-h
   html[data-theme-wipe]::view-transition{pointer-events:none}
   html[data-theme-wipe]::view-transition-group(root),
   html[data-theme-wipe]::view-transition-old(root){animation:none;mix-blend-mode:normal}
-  html[data-theme-wipe]::view-transition-old(root){z-index:1}
+  html[data-theme-wipe]::view-transition-image-pair(root){isolation:isolate;mix-blend-mode:normal}
+  html[data-theme-wipe]::view-transition-old(root){z-index:1;opacity:1}
   html[data-theme-wipe]::view-transition-new(root){
-    z-index:2;mix-blend-mode:normal;
+    z-index:2;mix-blend-mode:normal;opacity:1;
     animation:theme-wipe-reveal 360ms cubic-bezier(.25,.65,.35,1) both;
   }
   @keyframes theme-wipe-reveal{
