@@ -117,10 +117,15 @@ html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-
 
 /* Integrate the authentic app live dashboard (toggle + ring + knob + 4 ticking boxes) cleanly. */
 .admatai-product-page .am-highlight-time{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:0;gap:clamp(20px,3.5vw,40px);padding:clamp(22px,3.2vw,34px)}
-.admatai-product-page .am-highlight-time .demo-service{width:100%;max-width:390px;justify-self:center;margin:0;padding:18px 18px 16px;background:color-mix(in srgb,var(--am-bg) 55%,var(--am-panel));border:1px solid var(--am-line);box-shadow:0 16px 38px #00000028;border-radius:24px;display:grid;justify-items:center;gap:14px}
+.admatai-product-page .am-highlight-time .demo-service{width:100%;max-width:410px;justify-self:center;margin:0;padding:18px 18px 16px;background:color-mix(in srgb,var(--am-bg) 55%,var(--am-panel));border:1px solid var(--am-line);box-shadow:0 16px 38px #00000028;border-radius:24px;display:grid;justify-items:center;gap:14px}
 html[data-theme=dark] .admatai-product-page .am-highlight-time .demo-service{background:#121912;border-color:#3a4a35;box-shadow:0 18px 42px #00000055}
-.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,242px)}
-.admatai-product-page .am-highlight-time .pazam-number{font-size:clamp(2.4rem,4.5vw,3.4rem)}
+.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,284px)}
+.admatai-product-page .am-highlight-time .pazam-center{gap:2px;max-width:68%}
+.admatai-product-page .am-highlight-time .pazam-badge{font-size:.7rem;padding:2px 9px}
+.admatai-product-page .am-highlight-time .pazam-number{font-size:clamp(2.25rem,3.8vw,3.05rem);line-height:1}
+.admatai-product-page .am-highlight-time .pazam-center>strong{font-size:.86rem}
+.admatai-product-page .am-highlight-time .pazam-percent{font-size:.94rem}
+.admatai-product-page .am-highlight-time .pazam-fraction{font-size:.73rem;line-height:1.25}
 .admatai-product-page .pazam-knob{fill:#ffffff;stroke:var(--am-green);stroke-width:3;filter:drop-shadow(0 0 8px #a3d95d)}
 .admatai-product-page .am-app-seg{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--am-bg) 75%,var(--am-panel));border:1px solid var(--am-line)}
 .admatai-product-page .am-seg-btn{min-height:36px;border:0;border-radius:9px;background:transparent;color:var(--am-muted);font-size:.82rem;font-weight:750;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
@@ -164,13 +169,13 @@ html[data-theme=dark] .admatai-product-page .am-highlight-time .demo-service{bac
 }
 @keyframes am-minute-tick{from{transform:rotate(120deg)}to{transform:rotate(180deg)}}
 @keyframes am-hour-tick{from{transform:rotate(100deg)}to{transform:rotate(105deg)}}
-.admatai-product-page .am-highlight-time .demo-service{width:min(100%,280px);max-width:280px}
-.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,266px)}
-.admatai-product-page .am-highlight-time .pazam-center>strong{font-size:.91rem;font-weight:700}
-.admatai-product-page .am-highlight-time .pazam-fraction{font-size:.85rem}
-.admatai-product-page .am-highlight-time .pazam-percent{font-size:1.05rem;font-weight:820}
-.admatai-product-page .am-highlight-time .pazam-badge{font-size:.76rem}
-.admatai-product-page .am-highlight-time .pazam-number{font-size:clamp(2.25rem,5vw,3.55rem)}
+.admatai-product-page .am-highlight-time .demo-service{width:100%;max-width:410px}
+.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,284px)}
+.admatai-product-page .am-highlight-time .pazam-center>strong{font-size:.86rem;font-weight:700}
+.admatai-product-page .am-highlight-time .pazam-fraction{font-size:.73rem}
+.admatai-product-page .am-highlight-time .pazam-percent{font-size:.94rem;font-weight:820}
+.admatai-product-page .am-highlight-time .pazam-badge{font-size:.7rem}
+.admatai-product-page .am-highlight-time .pazam-number{font-size:clamp(2.25rem,3.8vw,3.05rem)}
 @media(max-width:540px){.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,230px)}.admatai-product-page .am-countdown-title .am-clock-art,.admatai-product-page .am-countdown-title .am-clock-art svg{width:44px;height:44px}}
 
 /* Nine existing tool icons receive individual semantic motion without moving the cards or text. */
