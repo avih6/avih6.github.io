@@ -202,7 +202,7 @@ html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-
 
 /* Tactical grid drifts smoothly and seamlessly (30px x 30px tile) while visible; pauses off-screen. */
 @media(prefers-reduced-motion:no-preference){
- .admatai-product-page .brand-hero::before{animation:am-grid-drift 11s linear infinite;will-change:background-position}
+ .admatai-product-page .brand-hero::before{animation:am-grid-drift 5.5s linear infinite;will-change:background-position}
  .admatai-product-page .brand-hero.am-grid-paused::before{animation-play-state:paused}
  @keyframes am-grid-drift{from{background-position:0 0}to{background-position:30px 30px}}
 }
