@@ -200,8 +200,12 @@ html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-
 .admatai-product-page .am-faq details[open] .am-faq-morph::after{transform:rotate(0)}
 @media(prefers-reduced-motion:no-preference){.admatai-product-page .am-faq-morph::after{transition:transform 200ms cubic-bezier(.22,.78,.28,1)}}
 
-/* The archived grid shifts subtly with hero scrolling, never loops. */
-@media(prefers-reduced-motion:no-preference){.admatai-product-page .brand-hero::before{background-position:0 var(--am-grid-shift,0px)}}
+/* Tactical grid drifts smoothly and seamlessly (30px x 30px tile) while visible; pauses off-screen. */
+@media(prefers-reduced-motion:no-preference){
+ .admatai-product-page .brand-hero::before{animation:am-grid-drift 11s linear infinite;will-change:background-position}
+ .admatai-product-page .brand-hero.am-grid-paused::before{animation-play-state:paused}
+ @keyframes am-grid-drift{from{background-position:0 0}to{background-position:30px 30px}}
+}
 
 @media(min-width:900px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"],.admatai-product-page .brand-section .studio-screenshot-rail[data-count="6"]{gap:24px 14px}.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot{flex:0 1 calc((100% - 64px)/5);width:calc((100% - 64px)/5);max-width:210px;min-width:0}.admatai-product-page .brand-section .studio-screenshot-rail[data-count="6"] .shot{flex:0 1 calc((100% - 70px)/6);width:calc((100% - 70px)/6);max-width:190px;min-width:0}}
 @media(min-width:781px) and (max-width:899px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot,.admatai-product-page .brand-section .studio-screenshot-rail[data-count="6"] .shot{flex-basis:calc((100% - 36px)/3);width:calc((100% - 36px)/3);max-width:210px;min-width:0}}

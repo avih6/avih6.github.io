@@ -259,12 +259,12 @@ if("IntersectionObserver" in window){
 
   const hero=body.querySelector(".brand-hero");
   if(hero){
-    let visible=false,frame=0;
-    const update=()=>{frame=0;if(!visible||reduced.matches||document.visibilityState!=="visible")return;const shift=Math.max(0,Math.min(18,-hero.getBoundingClientRect().top*.04));hero.style.setProperty("--am-grid-shift",shift.toFixed(2)+"px")};
-    const schedule=()=>{if(visible&&!reduced.matches&&!frame)frame=requestAnimationFrame(update)};
-    new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)schedule()},{threshold:.01}).observe(hero);
-    addEventListener("scroll",schedule,{passive:true});
-    reduced.addEventListener("change",()=>{if(reduced.matches){if(frame)cancelAnimationFrame(frame);frame=0;hero.style.removeProperty("--am-grid-shift")}else schedule()});
+    let heroVisible=true;
+    const syncGrid=()=>hero.classList.toggle("am-grid-paused",!heroVisible||document.hidden||reduced.matches);
+    new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;syncGrid()},{threshold:.01}).observe(hero);
+    document.addEventListener("visibilitychange",syncGrid);
+    reduced.addEventListener("change",syncGrid);
+    syncGrid();
   }
 }
 })();
