@@ -330,7 +330,8 @@
   const updateCopyrightYear=()=>{
     let year;
     try{year=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',year:'numeric'}).format(new Date())}catch{year=String(new Date().getFullYear())}
-    document.querySelectorAll('.brand-footer .wrap > span').forEach(span=>{
+    document.querySelectorAll('.brand-footer .wrap > span, .brand-footer .footer-copy').forEach(span=>{
+      if(span.querySelector('.footer-copy'))return;
       if(!/^©\s*\d{4}(?:-\d{4})?\s+avih6$/.test(span.textContent.trim()))return;
       const years=Number(year)>2025?'2025-'+year:'2025';
       const yearNode=span.querySelector('.review-year');
