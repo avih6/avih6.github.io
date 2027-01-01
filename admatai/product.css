@@ -37,9 +37,12 @@ html[data-theme=dark] .admatai-product-page .brand-hero .brand-primary{backgroun
 .admatai-product-page .am-highlight p{font-size:.98rem;line-height:1.6;color:var(--am-muted);margin:0}
 .admatai-product-page .am-clock-art{justify-self:center;color:var(--am-green);max-width:150px;width:100%}
 .admatai-product-page .am-clock-art svg{width:100%;display:block}
-.admatai-product-page .am-days-grid{width:100%;max-width:132px;justify-self:end;display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
-.admatai-product-page .am-days-grid i{aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--am-green) 13%,var(--am-panel));border:1px solid color-mix(in srgb,var(--am-green) 23%,transparent)}
-.admatai-product-page .am-days-grid i:nth-child(-n+36){background:var(--am-green);border-color:var(--am-green)}
+.admatai-product-page .am-days-grid{width:100%;max-width:158px;justify-self:end;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.admatai-product-page .am-days-grid i{aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--am-green) 13%,var(--am-panel));border:1px solid color-mix(in srgb,var(--am-green) 24%,transparent);cursor:pointer;transition:transform 140ms ease-out,background-color 160ms ease-out,border-color 160ms ease-out}
+.admatai-product-page .am-days-grid i:hover{transform:scale(1.18);border-color:var(--am-gold)}
+.admatai-product-page .am-days-grid i:focus-visible{outline:2px solid var(--am-gold);outline-offset:1px}
+.admatai-product-page .am-days-grid i.is-marked{background:var(--am-green);border-color:var(--am-green)}
+.admatai-product-page .am-table-counter{margin-top:12px!important;font-size:.82rem!important;color:var(--am-gold)!important;font-weight:700}
 .admatai-product-page .am-widget-art{display:grid;gap:8px;justify-items:start;justify-self:end;max-width:152px;width:100%}
 .admatai-product-page .am-widget-art div{border:1px solid var(--am-line);border-radius:12px;background:color-mix(in srgb,var(--am-green) 9%,var(--am-panel));display:flex;align-items:center;justify-content:center;padding:10px;gap:8px}
 .admatai-product-page .am-widget-small{width:58px;max-width:100%;aspect-ratio:1}
@@ -205,3 +208,27 @@ html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-
 
 /* The inline gauge shares the wide card, including in dark mode. */
 html[data-theme=dark] .admatai-product-page .am-highlight-time .demo-service{background:transparent;box-shadow:none}
+.admatai-product-page .demo-service .pazam-progress{transition:stroke-dasharray 520ms cubic-bezier(.22,.8,.28,1)}
+
+/* Flagship interactive Pazam simulator controls & live ticking countdown */
+.admatai-product-page .am-sim-controls{display:grid;gap:12px;margin-top:16px}
+.admatai-product-page .am-sim-pills{display:flex;flex-wrap:wrap;gap:7px}
+.admatai-product-page .am-sim-pill{min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid var(--am-line);background:var(--am-panel);color:var(--am-ink);font-size:.84rem;font-weight:700;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out,color 160ms ease-out,transform 140ms ease-out}
+.admatai-product-page .am-sim-pill:hover{border-color:var(--am-gold)}
+.admatai-product-page .am-sim-pill.is-active{background:var(--am-gold);border-color:var(--am-gold);color:#192015}
+.admatai-product-page .am-sim-date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admatai-product-page .am-sim-date-row label{font-size:.84rem;font-weight:700;color:var(--am-muted)}
+.admatai-product-page .am-sim-date{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--am-line);background:var(--am-panel);color:var(--am-ink);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9rem;font-weight:650;color-scheme:light}
+html[data-theme=dark] .admatai-product-page .am-sim-date{color-scheme:dark}
+.admatai-product-page .am-sim-date:focus-visible{outline:2px solid var(--am-gold);outline-offset:2px;border-color:var(--am-gold)}
+.admatai-product-page .am-live-ticker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:340px}
+.admatai-product-page .am-tick-unit{border:1px solid var(--am-line);border-radius:11px;padding:8px 6px;background:color-mix(in srgb,var(--am-green) 8%,var(--am-panel));text-align:center;display:grid;gap:2px}
+.admatai-product-page .am-tick-unit bdi{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:1.15rem;font-weight:800;color:var(--am-gold);font-variant-numeric:tabular-nums;line-height:1.1}
+.admatai-product-page .am-tick-unit span{font-size:.7rem;font-weight:650;color:var(--am-muted)}
+
+/* Flagship hero badges strip & tactical card hover polish */
+.admatai-product-page .am-flagship-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.admatai-product-page .am-flagship-pills li{font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--am-line);background:color-mix(in srgb,var(--am-green) 11%,var(--am-panel));color:var(--am-ink)}
+.admatai-product-page .am-more .feature-card{transition:transform 200ms cubic-bezier(.22,.8,.28,1),border-color 200ms ease-out,box-shadow 200ms ease-out}
+@media(hover:hover) and (pointer:fine){.admatai-product-page .am-more .feature-card:hover{transform:translateY(-3px);border-color:var(--am-gold);box-shadow:0 14px 32px #00000022}}
+@media(max-width:720px){.admatai-product-page .am-flagship-pills{justify-content:center}.admatai-product-page .am-live-ticker{margin-inline:auto}}
