@@ -44,10 +44,35 @@ html[dir=rtl] .studio-product.mylist-product .brand-hero{background:radial-gradi
 .mylist-product .demo-shopping .demo-shopping-row:last-of-type{border-bottom:1px solid var(--list-border)}
 html[data-theme=dark] .mylist-product .brand-hero .demo-shopping{--demo-accent:var(--list-progress);--demo-soft:var(--list-soft);--demo-on:var(--list-demo-ink)}
 
+/* Animated SVG checkmark draw + directional strikethrough line + 3-stage choreographed reveal */
+.mylist-product .demo-shopping-row{transition:border-color 200ms ease-out,background-color 200ms ease-out,opacity 340ms cubic-bezier(.22,.82,.28,1),transform 340ms cubic-bezier(.22,.82,.28,1)}
+.mylist-product .demo-shopping-box{transition:background-color 220ms ease-out,border-color 220ms ease-out,transform 260ms cubic-bezier(.22,1.28,.36,1)}
+.mylist-product .demo-shopping-box svg path{stroke-dasharray:28;stroke-dashoffset:28;transition:stroke-dashoffset 320ms cubic-bezier(.22,.82,.28,1) 60ms}
+.mylist-product .demo-shopping-row input:checked + .demo-shopping-box{transform:scale(1)}
+.mylist-product .demo-shopping-row input:checked + .demo-shopping-box svg path{stroke-dashoffset:0}
+.mylist-product .demo-shopping-row input:checked ~ .demo-shopping-item{text-decoration:none;color:var(--subtle)}
+.mylist-product .demo-item-text{position:relative;display:inline-block;transition:color 240ms ease-out}
+.mylist-product .demo-item-text::after{content:"";position:absolute;inset-inline:0;top:54%;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform 360ms cubic-bezier(.22,.82,.28,1) 140ms}
+html[dir=rtl] .mylist-product .demo-item-text::after{transform-origin:right center}
+.mylist-product .demo-shopping-row input:checked ~ .demo-shopping-item .demo-item-text::after{transform:scaleX(1)}
+.mylist-product .demo-shopping .demo-note{display:flex;align-items:center;gap:8px;transition:opacity 360ms ease-out,transform 360ms cubic-bezier(.22,.82,.28,1)}
+.mylist-product .demo-shopping .demo-note::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:var(--list-ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--list-ink) 22%,transparent)}
+
 @media(prefers-reduced-motion:no-preference){
- .mylist-product .demo-shopping-row[data-motion-entered]{animation:list-row-in 260ms cubic-bezier(.22,.78,.25,1) backwards}
- .mylist-product .demo-shopping-row[data-motion-entered]:nth-of-type(2){animation-delay:38ms}
- .mylist-product .demo-shopping-row[data-motion-entered]:nth-of-type(3){animation-delay:76ms}
- .mylist-product .demo-shopping-row[data-motion-entered]:nth-of-type(4){animation-delay:114ms}
- @keyframes list-row-in{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:none}}
+ .mylist-product .demo-shopping[data-demo-phase="waiting"] .demo-shopping-row{opacity:0;transform:translateY(14px) scale(.97)}
+ .mylist-product .demo-shopping[data-demo-phase="intro"] .demo-shopping-row{animation:list-row-in 340ms cubic-bezier(.22,.82,.28,1) calc(var(--row-i,0)*145ms) both}
+ .mylist-product .demo-shopping[data-demo-phase="waiting"] .demo-shopping-row,
+ .mylist-product .demo-shopping[data-demo-phase="intro"] .demo-shopping-row{cursor:default;pointer-events:none}
+ .mylist-product .demo-shopping[data-demo-phase="waiting"] .demo-note,
+ .mylist-product .demo-shopping[data-demo-phase="intro"] .demo-note{opacity:0;transform:translateY(6px);pointer-events:none}
+ .mylist-product .demo-shopping[data-demo-phase="ready"] .demo-note{opacity:1;transform:none}
+ .mylist-product .demo-shopping-row input:checked + .demo-shopping-box{animation:list-box-pop 320ms cubic-bezier(.22,1.28,.36,1)}
+ .mylist-product .demo-shopping-head span.is-pop{animation:list-count-pop 300ms cubic-bezier(.22,1.2,.36,1)}
+ @keyframes list-row-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+ @keyframes list-box-pop{0%{transform:scale(.85)}55%{transform:scale(1.16)}100%{transform:scale(1)}}
+ @keyframes list-count-pop{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .mylist-product .demo-shopping-box svg path,.mylist-product .demo-item-text::after{transition:none}
+ .mylist-product .demo-shopping-row input:checked ~ .demo-shopping-item .demo-item-text::after{transform:scaleX(1)}
 }

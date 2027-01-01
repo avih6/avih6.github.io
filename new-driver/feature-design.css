@@ -68,6 +68,42 @@ html[dir=rtl] .driver-features-page .nd-hour-bar span { transform-origin:right c
 .driver-features-page .nd-official a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:3px; font-weight:650; line-height:1.45; overflow-wrap:anywhere; }
 .driver-features-page .nd-official p { color:var(--subtle); font-size:.85rem; line-height:1.6; }
 
+/* Hero Driving Log 3-stage interactive choreography (items -> check+line -> interactive) */
+.driver-features-page .demo-driver .nd-trip-row { position:relative; display:flex; align-items:center; gap:12px; min-height:50px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface); cursor:pointer; user-select:none; transition:border-color 200ms ease-out,background-color 200ms ease-out,opacity 340ms cubic-bezier(.22,.82,.28,1),transform 340ms cubic-bezier(.22,.82,.28,1); }
+.driver-features-page .demo-driver .nd-trip-row:focus-within { outline:2px solid var(--nd-accent); outline-offset:2px; }
+.driver-features-page .demo-driver .nd-trip-row input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0; }
+.driver-features-page .demo-driver .nd-trip-box { width:22px; height:22px; flex:none; display:grid; place-items:center; border:1.5px solid var(--subtle); border-radius:6px; color:transparent; background:transparent; transition:background-color 220ms ease-out,border-color 220ms ease-out,transform 260ms cubic-bezier(.22,1.28,.36,1); }
+.driver-features-page .demo-driver .nd-trip-box svg { width:15px; height:15px; }
+.driver-features-page .demo-driver .nd-trip-box svg path { stroke-dasharray:28; stroke-dashoffset:28; transition:stroke-dashoffset 320ms cubic-bezier(.22,.82,.28,1) 60ms; }
+.driver-features-page .demo-driver .nd-trip-row input:checked + .nd-trip-box { background:var(--nd-accent); border-color:var(--nd-accent); color:var(--on-blue,#fff); }
+.driver-features-page .demo-driver .nd-trip-row input:checked + .nd-trip-box svg path { stroke-dashoffset:0; }
+.driver-features-page .demo-driver .nd-trip-name { flex:1; min-width:0; color:var(--ink); font-weight:650; }
+.driver-features-page .demo-driver .nd-trip-text { position:relative; display:inline-block; transition:color 220ms ease-out; }
+.driver-features-page .demo-driver .nd-trip-text::after { content:""; position:absolute; inset-inline:0; top:54%; height:2px; border-radius:2px; background:var(--nd-accent); transform:scaleX(0); transform-origin:left center; transition:transform 360ms cubic-bezier(.22,.82,.28,1) 140ms; }
+html[dir=rtl] .driver-features-page .demo-driver .nd-trip-text::after { transform-origin:right center; }
+.driver-features-page .demo-driver .nd-trip-row input:checked ~ .nd-trip-name .nd-trip-text { color:var(--subtle); }
+.driver-features-page .demo-driver .nd-trip-row input:checked ~ .nd-trip-name .nd-trip-text::after { transform:scaleX(1); }
+.driver-features-page .demo-driver .nd-trip-dur { font-family:"JetBrains Mono",ui-monospace,monospace; font-weight:750; color:var(--ink); font-variant-numeric:tabular-nums; }
+.driver-features-page .demo-driver .demo-result-neutral { border:1px solid var(--nd-edge); background:var(--nd-tint); color:var(--ink); }
+.driver-features-page .demo-driver .demo-result-neutral bdi { font-family:"JetBrains Mono",ui-monospace,monospace; color:var(--nd-accent); }
+.driver-features-page .demo-driver .demo-note { display:flex; align-items:center; gap:8px; transition:opacity 360ms ease-out,transform 360ms cubic-bezier(.22,.82,.28,1); }
+.driver-features-page .demo-driver .demo-note::before { content:""; width:8px; height:8px; border-radius:50%; flex:none; background:var(--nd-accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--nd-accent) 24%,transparent); }
+
+@media(prefers-reduced-motion:no-preference){
+  .driver-features-page .demo-driver[data-demo-phase="waiting"] .nd-trip-row { opacity:0; transform:translateY(14px) scale(.97); }
+  .driver-features-page .demo-driver[data-demo-phase="intro"] .nd-trip-row { animation:nd-trip-in 340ms cubic-bezier(.22,.82,.28,1) calc(var(--row-i,0)*165ms) both; }
+  .driver-features-page .demo-driver[data-demo-phase="waiting"] .nd-trip-row,
+  .driver-features-page .demo-driver[data-demo-phase="intro"] .nd-trip-row { cursor:default; pointer-events:none; }
+  .driver-features-page .demo-driver[data-demo-phase="waiting"] .demo-note,
+  .driver-features-page .demo-driver[data-demo-phase="intro"] .demo-note { opacity:0; transform:translateY(6px); pointer-events:none; }
+  .driver-features-page .demo-driver[data-demo-phase="ready"] .demo-note { opacity:1; transform:none; }
+  .driver-features-page .demo-driver .nd-trip-row input:checked + .nd-trip-box { animation:nd-box-pop 320ms cubic-bezier(.22,1.28,.36,1); }
+  .driver-features-page .demo-driver .demo-result-neutral bdi.is-pop { animation:nd-total-pop 300ms cubic-bezier(.22,1.2,.36,1); }
+  @keyframes nd-trip-in { from{opacity:0;transform:translateY(14px) scale(.97)} to{opacity:1;transform:none} }
+  @keyframes nd-box-pop { 0%{transform:scale(.85)} 55%{transform:scale(1.16)} 100%{transform:scale(1)} }
+  @keyframes nd-total-pop { 0%{transform:scale(1)} 45%{transform:scale(1.12)} 100%{transform:scale(1)} }
+}
+
 /* Signature New Driver animations: sequential 50h bar fill, driving-log cascade, milestone reveal. */
 @media(prefers-reduced-motion:no-preference){
   .driver-features-page .nd-hours.nd-in-view .nd-hour-bar span:nth-child(1) { animation:nd-seg-fill 460ms cubic-bezier(.22,.8,.28,1) 60ms both; }
