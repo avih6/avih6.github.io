@@ -39,7 +39,7 @@ html[dir=rtl] .calculator-preview-page .brand-hero{background:radial-gradient(el
 @media(prefers-reduced-motion:reduce){.calculator-preview-page .demo-discount,.calculator-preview-page .demo-calc-result{animation:none!important}}
 
 /* Use the existing self-hosted Hebrew/Latin site font, no platform-dependent Hebrew fallback. Cyrillic falls back to Arial/system sans. */
-.calculator-preview-page :is(h1,h2,h3,.calc-lead){font-family:Heebo,Arial,system-ui,sans-serif;font-style:normal}
+.calculator-preview-page :is(h1,h2,h3,.calc-lead){font-family:inherit;font-style:normal}
 html[lang=he] .calculator-preview-page :is(h1,h2,h3,.calc-lead){letter-spacing:normal}
 
 /* Type only a visual copy of the existing field values. Underlying input values and result remain available from first paint. */
