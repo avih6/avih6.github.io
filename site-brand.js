@@ -109,37 +109,43 @@
     brandMotion.addEventListener('change',()=>{if(brandMotion.matches){stopAll();observer.disconnect()}});
     document.addEventListener('visibilitychange',syncAmbient);
   }
-  // Each real gallery image reveals once when its own clipped viewport intersection begins.
-  if('IntersectionObserver' in window && Element.prototype.animate){
-    const motion=matchMedia('(prefers-reduced-motion: reduce)'),active=new Map(),seen=new WeakSet(),pending=new WeakSet(),visible=new WeakSet();
-    const shots=[...document.querySelectorAll('.studio-screenshot-rail .shot img')];
-    const finish=(img)=>{img.removeAttribute('data-gallery-reveal');observer.unobserve(img)};
+  // Each real gallery screenshot fades and glides into view smoothly (staggered per rail) when visible & decoded.
+  if('IntersectionObserver' in window){
+    const motion=matchMedia('(prefers-reduced-motion: reduce)'),seen=new WeakSet(),visible=new WeakSet();
+    const figures=[...document.querySelectorAll('.studio-screenshot-rail .shot')];
+    const show=(fig)=>{
+      if(seen.has(fig))return;
+      seen.add(fig);
+      observer.unobserve(fig);
+      if(motion.matches){fig.removeAttribute('data-gallery-reveal');return}
+      const rail=fig.closest('.studio-screenshot-rail');
+      const idx=rail?Math.max(0,[...rail.querySelectorAll('.shot')].indexOf(fig)):0;
+      fig.style.setProperty('--shot-delay',Math.min(idx*55,280)+'ms');
+      requestAnimationFrame(()=>{fig.setAttribute('data-gallery-reveal','shown')});
+    };
+    const maybeReveal=(fig)=>{
+      if(seen.has(fig)||!visible.has(fig))return;
+      const img=fig.querySelector('img');
+      if(!img||img.complete){show(fig);return}
+    };
     const observer=new IntersectionObserver(entries=>{for(const entry of entries){
-      if(entry.isIntersecting&&entry.intersectionRatio>=.01){visible.add(entry.target);reveal(entry.target)}
-      else {visible.delete(entry.target);const animation=active.get(entry.target);if(animation){animation.cancel();finish(entry.target)}}
-    }},{threshold:[0,.01]});
-    async function reveal(img){
-      if(seen.has(img)||pending.has(img)||!visible.has(img)||document.hidden||!img.complete||!img.naturalWidth)return;
-      if(motion.matches){seen.add(img);finish(img);return}
-      pending.add(img);
-      try{await img.decode()}catch{seen.add(img);finish(img);return}finally{pending.delete(img)}
-      if(motion.matches||document.hidden||!img.isConnected||!visible.has(img))return;
-      seen.add(img);
-      // The pre-state is translucent rather than blank, and exists only with enhancement active.
-      // This prevents a fully visible frame flashing before a decoded image starts the fade.
-      const animation=img.animate([{opacity:.34,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.72,.3,1)'});
-      img.removeAttribute('data-gallery-reveal');active.set(img,animation);
-      const done=()=>{active.delete(img);finish(img)};
-      animation.finished.then(done,done);
+      if(entry.isIntersecting){
+        visible.add(entry.target);
+        maybeReveal(entry.target);
+        // Safety fallback so a slow image never stays hidden
+        setTimeout(()=>{if(visible.has(entry.target))show(entry.target)},1200);
+      }else{visible.delete(entry.target)}
+    }},{rootMargin:'80px 0px',threshold:0.01});
+    if(!motion.matches)for(const fig of figures){
+      fig.setAttribute('data-gallery-reveal','waiting');
+      const img=fig.querySelector('img');
+      if(img){
+        img.addEventListener('load',()=>maybeReveal(fig),{once:true});
+        img.addEventListener('error',()=>show(fig),{once:true});
+      }
+      observer.observe(fig);
     }
-    if(!motion.matches)for(const img of shots){
-      img.setAttribute('data-gallery-reveal','waiting');
-      img.addEventListener('load',()=>reveal(img),{once:true});
-      img.addEventListener('error',()=>{seen.add(img);finish(img)},{once:true});
-      observer.observe(img);
-    }
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const img of shots)if(visible.has(img))reveal(img)});
-    motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();shots.forEach(img=>img.removeAttribute('data-gallery-reveal'));for(const animation of active.values())animation.cancel()}});
+    motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();figures.forEach(fig=>fig.removeAttribute('data-gallery-reveal'))}});
   }
   // FAQ answer motion uses native details transitions when the browser supports them.
   // Older browsers retain native summary activation and animate measured content height as a fallback.

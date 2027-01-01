@@ -29,7 +29,7 @@ html[data-theme=dark] .wavetune-product .brand-hero .brand-primary{background:#5
 .wavetune-product .wt-mode-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .wavetune-product .wt-mode-strip>div{min-width:0;display:flex;align-items:center;gap:7px;justify-content:center;padding:11px 6px;border:1px solid var(--wt-line);border-radius:12px;background:var(--wt-soft);color:var(--wt-ink);font-size:.79rem;font-weight:720;text-align:center;overflow-wrap:anywhere}
 .wavetune-product .wt-mode-strip svg{width:21px;height:21px;flex:none;color:var(--wt-cyan)}
-.wavetune-product .wt-features{max-width:1100px;margin-inline:auto}
+.wavetune-product .wt-features{width:100%;max-width:1100px;margin-inline:auto}
 .wavetune-product .wt-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .wavetune-product .wt-feature{display:grid;grid-template-columns:minmax(0,1fr) 66px;align-items:center;gap:16px;border:1px solid var(--wt-line);border-radius:20px;padding:23px;background:var(--wt-panel);min-width:0}
 .wavetune-product .wt-feature h3{color:var(--wt-ink);font-size:1.22rem;line-height:1.25;margin:0 0 8px}
@@ -41,7 +41,7 @@ html[data-theme=dark] .wavetune-product .brand-hero .brand-primary{background:#5
 .wavetune-product .wt-globe{width:min(100%,205px);justify-self:center;color:var(--wt-cyan)}
 .wavetune-product .wt-globe svg{display:block;width:100%;height:auto}
 .wavetune-product .wt-feature:nth-child(3) .wt-feature-icon{color:var(--wt-violet);background:color-mix(in srgb,var(--wt-violet) 12%,var(--wt-panel))}
-.wavetune-product .wt-faq{max-width:980px;margin-inline:auto}
+.wavetune-product .wt-faq{width:100%;max-width:980px;margin-inline:auto}
 .wavetune-product .wt-faq-list{display:grid;gap:10px}
 .wavetune-product .wt-faq details{border:1px solid var(--wt-line);background:var(--wt-panel);border-radius:15px;overflow:hidden}
 .wavetune-product .wt-faq summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;color:var(--wt-ink);font-weight:750;cursor:pointer;list-style:none}

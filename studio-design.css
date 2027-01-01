@@ -142,6 +142,10 @@ html[dir=rtl] .studio-product .brand-hero h1 {letter-spacing:0}
 .studio-product .studio-hero-shot .gallery-enlarge {font-size:.83rem;font-weight:650;padding:4px 8px;color:var(--blue)}
 @media(hover:hover) and (pointer:fine){.studio-product .studio-hero-shot a:hover .gallery-enlarge {text-decoration:underline}}
 .studio-product .brand-main {display:grid;grid-template-columns:minmax(0,1fr);gap:44px;padding-block:44px 70px}
+.studio-product .brand-main > section {width:100%}
+.studio-product details > summary:focus-visible {outline:2px solid var(--focus,#2f81f7);outline-offset:-3px;border-radius:10px}
+.studio-product details:has(> summary:focus-visible) {border-color:var(--focus,#2f81f7);box-shadow:0 0 0 2px color-mix(in srgb,var(--focus,#2f81f7) 34%,transparent)}
+.studio-product details:has(> summary:focus-visible) > summary {outline:none}
 .studio-product .brand-section+.brand-section {margin-top:0}
 .studio-product .brand-section h2 {margin-bottom:22px}
 .studio-product .feature-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px;margin-top:0;border-top:1px solid var(--line)}
@@ -1018,8 +1022,11 @@ html[dir=rtl] .avih6-lightbox-control:is([data-kind=previous],[data-kind=next]) 
 @media(max-width:480px){.avih6-lightbox{border-radius:15px;width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:min(94vh,860px);height:min(94svh,860px)}.avih6-lightbox-header,.avih6-lightbox-footer{padding:8px 10px;gap:8px}.avih6-lightbox-scroll{padding:8px 7px;scrollbar-gutter:auto}}
 
 /* Individual decoded gallery thumbs enter once; static content stays visible if enhancement is unavailable. */
-@media(prefers-reduced-motion:no-preference){.studio-screenshot-rail .shot img[data-gallery-reveal=waiting]{opacity:.34;transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){.studio-screenshot-rail .shot img[data-gallery-reveal=waiting]{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .studio-screenshot-rail .shot[data-gallery-reveal=waiting]{opacity:0;transform:translateY(16px) scale(.98);will-change:opacity,transform}
+  .studio-screenshot-rail .shot[data-gallery-reveal=shown]{opacity:1;transform:none;transition:opacity 440ms cubic-bezier(.22,.8,.28,1) var(--shot-delay,0ms),transform 480ms cubic-bezier(.22,.8,.28,1) var(--shot-delay,0ms)}
+}
+@media(prefers-reduced-motion:reduce){.studio-screenshot-rail .shot[data-gallery-reveal]{opacity:1;transform:none;transition:none}}
 /* The stage clips only the transitional horizontal layers; the real scroller keeps vertical scroll and pinch-zoom. */
 .avih6-lightbox-stage{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);overflow:hidden;isolation:isolate;background:var(--bg)}
 .avih6-lightbox-stage>.avih6-lightbox-scroll{min-width:0;min-height:0}

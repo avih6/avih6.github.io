@@ -53,9 +53,12 @@ html[data-theme=dark] .admatai-product-page .brand-hero .brand-primary{backgroun
 .admatai-product-page .am-more .feature-card{padding:22px;border:1px solid var(--am-line);border-radius:17px;background:var(--am-panel);box-shadow:none}
 .admatai-product-page .am-more .feature-card h3{color:var(--am-gold)}
 .admatai-product-page .am-more .feature-card p{color:var(--am-muted)}
-.admatai-product-page .am-faq-list{display:grid;gap:10px}
-.admatai-product-page .am-faq details{border:1px solid var(--am-line);background:var(--am-panel);border-radius:14px;overflow:hidden}
-.admatai-product-page .am-faq summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:14px 18px;color:var(--am-ink);font-weight:700;cursor:pointer}
+.admatai-product-page .am-faq-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%}
+.admatai-product-page .am-faq details{border:1px solid var(--am-line);background:var(--am-panel);border-radius:14px;overflow:hidden;width:100%;transition:border-color 180ms ease-out,box-shadow 180ms ease-out}
+.admatai-product-page .am-faq summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:14px 18px;color:var(--am-ink);font-weight:700;cursor:pointer;border-radius:13px}
+.admatai-product-page .am-faq summary:focus-visible{outline:2px solid var(--am-gold);outline-offset:-3px;border-radius:13px}
+.admatai-product-page .am-faq details:has(>summary:focus-visible){border-color:var(--am-gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--am-gold) 36%,transparent)}
+.admatai-product-page .am-faq details:has(>summary:focus-visible)>summary{outline:none}
 .admatai-product-page .am-faq summary::-webkit-details-marker{display:none}
 .admatai-product-page .am-faq summary::after{content:"+";font-size:1.3rem;color:var(--am-gold);flex:none}
 .admatai-product-page .am-faq details[open] summary::after{content:"−"}
@@ -81,7 +84,7 @@ html[dir=rtl] .admatai-product-page .brand-hero.studio-has-preview{background:tr
 html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-gradient(145deg,#273626,#141d14);box-shadow:0 25px 70px #0006,inset 0 1px #fff1}
 .admatai-product-page .am-original-icon img{width:72%;height:auto;border-radius:24%;display:block}
 .admatai-product-page .brand-primary{min-height:52px;border-radius:14px;box-shadow:0 8px 22px #85631440}
-.admatai-product-page .brand-main.wrap>.brand-section:not(.app-gallery){max-width:980px;margin-inline:auto}
+.admatai-product-page .brand-main.wrap>.brand-section:not(.app-gallery){width:100%;max-width:980px;margin-inline:auto}
 
 .admatai-product-page .am-countdown-detail .demo-service{max-width:330px;padding:16px;gap:12px}
 .admatai-product-page .am-countdown-detail .demo-pazam-ring{width:min(100%,230px)}
@@ -197,8 +200,8 @@ html[data-theme=dark] .admatai-product-page .am-original-icon{background:linear-
 /* The archived grid shifts subtly with hero scrolling, never loops. */
 @media(prefers-reduced-motion:no-preference){.admatai-product-page .brand-hero::before{background-position:0 var(--am-grid-shift,0px)}}
 
-@media(min-width:900px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"]{gap:24px 16px}.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot{flex:0 1 calc((100% - 64px)/5);width:calc((100% - 64px)/5);max-width:210px;min-width:0}}
-@media(min-width:781px) and (max-width:899px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot{flex-basis:calc((100% - 36px)/3);width:calc((100% - 36px)/3);max-width:210px;min-width:0}}
+@media(min-width:900px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"],.admatai-product-page .brand-section .studio-screenshot-rail[data-count="6"]{gap:24px 14px}.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot{flex:0 1 calc((100% - 64px)/5);width:calc((100% - 64px)/5);max-width:210px;min-width:0}.admatai-product-page .brand-section .studio-screenshot-rail[data-count="6"] .shot{flex:0 1 calc((100% - 70px)/6);width:calc((100% - 70px)/6);max-width:190px;min-width:0}}
+@media(min-width:781px) and (max-width:899px){.admatai-product-page .brand-section .studio-screenshot-rail[data-count="5"] .shot,.admatai-product-page .brand-section .studio-screenshot-rail[data-count="6"] .shot{flex-basis:calc((100% - 36px)/3);width:calc((100% - 36px)/3);max-width:210px;min-width:0}}
 
 /* The inline gauge shares the wide card, including in dark mode. */
 html[data-theme=dark] .admatai-product-page .am-highlight-time .demo-service{background:transparent;box-shadow:none}
