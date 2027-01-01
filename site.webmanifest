@@ -1,0 +1,22 @@
+{
+  "name": "avih6",
+  "short_name": "avih6",
+  "description": "Practical Android apps and tools for everyday life",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#145bc1",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/brand-20261230/site-favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand-20261230/site-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

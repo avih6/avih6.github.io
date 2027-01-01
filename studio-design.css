@@ -15,7 +15,16 @@ html[data-theme=dark] .studio-page {
 .studio-page .wrap {width:min(1180px,calc(100% - 64px))}
 .studio-page .brand-bar {background:var(--paper); border-bottom:1px solid var(--line)}
 .studio-page .brand-bar .wrap {padding-block:10px}
-.studio-page .brand-mark {font-size:1.35rem; font-weight:850; letter-spacing:-.055em}
+.studio-page .brand-mark {font-size:1.35rem; font-weight:850; letter-spacing:-.055em; gap:8px}
+.studio-page .brand-mark img.brand-mark-icon {width:26px; height:26px; border-radius:7px; flex:none; object-fit:cover}
+.studio-page .brand-home-lockup {display:inline-flex; align-items:center; gap:14px; max-width:100%}
+.studio-page .brand-home-icon {width:52px; height:52px; border-radius:13px; flex:none; object-fit:cover; box-shadow:0 4px 14px #123b8028}
+html[data-theme=dark] .studio-page .brand-home-icon {box-shadow:0 4px 16px #0006}
+@media(max-width:680px){
+  .studio-page .brand-mark img.brand-mark-icon {width:22px; height:22px; border-radius:6px}
+  .studio-page .brand-home-lockup {gap:11px}
+  .studio-page .brand-home-icon {width:40px; height:40px; border-radius:10px}
+}
 .studio-page .brand-nav {gap:24px}
 .studio-page .brand-nav a {min-height:48px;font-size:.88rem;font-weight:650}
 .studio-page .language {min-height:48px; border-radius:10px; background:var(--paper);font-size:.9rem}
