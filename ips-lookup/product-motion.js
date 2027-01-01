@@ -1,17 +1,36 @@
-/* Decorative one-shot map illustration, never a network lookup. */
+/* Decorative network-trace hero cascade + blue map radar ping (no live network requests). */
 (()=>{'use strict';
- const art=document.querySelector('.ip-microsite .ip-location-art'),motion=matchMedia('(prefers-reduced-motion: reduce)');
- if(!art||!('IntersectionObserver' in window)||motion.matches)return;
- let seen=false;
- const watcher=new IntersectionObserver(entries=>{for(const e of entries){
-   if(!seen&&e.isIntersecting&&e.intersectionRatio>=.45&&!document.hidden&&!motion.matches){
-     seen=true;art.classList.add('ip-location-seen');
-     art.querySelector('.ip-map-marker')?.addEventListener('animationend',()=>watcher.disconnect(),{once:true});
-   }else if(seen&&(!e.isIntersecting||e.intersectionRatio<.45)){
-     art.classList.remove('ip-location-seen');watcher.disconnect();
-   }
- }},{threshold:[0,.45]});
- watcher.observe(art);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!seen){watcher.unobserve(art);watcher.observe(art)}});
- motion.addEventListener('change',()=>{if(motion.matches){art.classList.remove('ip-location-seen');watcher.disconnect()}});
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!('IntersectionObserver' in window)||motion.matches)return;
+
+ const hero=document.querySelector('.ip-microsite .ip-hero-display');
+ if(hero){
+   hero.querySelectorAll('.ip-hero-fields > div').forEach((el,i)=>el.style.setProperty('--ip-slot',String(i)));
+   let heroStarted=false;
+   const heroObs=new IntersectionObserver(entries=>{
+     for(const e of entries){
+       const inView=e.isIntersecting&&e.intersectionRatio>=.25;
+       if(inView&&!heroStarted&&!document.hidden){heroStarted=true;hero.classList.add('ip-trace-active');hero.classList.remove('ip-trace-paused')}
+       else if(heroStarted){hero.classList.toggle('ip-trace-paused',!inView||document.hidden)}
+     }
+   },{threshold:[0,.25]});
+   heroObs.observe(hero);
+   document.addEventListener('visibilitychange',()=>{if(heroStarted)hero.classList.toggle('ip-trace-paused',document.hidden)});
+   motion.addEventListener('change',()=>{if(motion.matches){hero.classList.remove('ip-trace-active','ip-trace-paused');heroObs.disconnect()}});
+ }
+
+ const art=document.querySelector('.ip-microsite .ip-location-art');
+ if(art){
+   let seen=false;
+   const watcher=new IntersectionObserver(entries=>{
+     for(const e of entries){
+       const inView=e.isIntersecting&&e.intersectionRatio>=.3;
+       if(!seen&&inView&&!document.hidden){seen=true;art.classList.add('ip-location-seen');art.classList.remove('ip-location-paused')}
+       else if(seen){art.classList.toggle('ip-location-paused',!inView||document.hidden)}
+     }
+   },{threshold:[0,.3]});
+   watcher.observe(art);
+   document.addEventListener('visibilitychange',()=>{if(seen)art.classList.toggle('ip-location-paused',document.hidden)});
+   motion.addEventListener('change',()=>{if(motion.matches){art.classList.remove('ip-location-seen','ip-location-paused');watcher.disconnect()}});
+ }
 })();
