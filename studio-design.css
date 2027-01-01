@@ -1004,7 +1004,7 @@ html[dir=rtl] .studio-page.studio-product .nd-faq details[data-faq-closing]>summ
 @media(prefers-reduced-motion:reduce){.studio-page.studio-product main details::details-content{transition:none!important;transform:none!important;opacity:1!important}}
 
 
-/* Shared avih6 wordmark: a single visible official-blue gradient sweep, never an animated logo image. */
+/* Shared avih6 wordmark: crisp initial official-blue sweep followed by slow continuous drift while visible. */
 @supports ((background-clip:text) or (-webkit-background-clip:text)) {
   .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"]) {
     color:transparent; -webkit-text-fill-color:transparent;
@@ -1019,6 +1019,12 @@ html[dir=rtl] .studio-page.studio-product .nd-faq details[data-faq-closing]>summ
     .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"])[data-brand-sweep]{
       animation:avih6-brand-sweep 900ms cubic-bezier(.24,.62,.28,1) both;
     }
+    .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"])[data-brand-ambient]{
+      animation:avih6-brand-drift 10s ease-in-out infinite alternate;
+    }
+    .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"])[data-brand-ambient="paused"]{
+      animation-play-state:paused;
+    }
     .studio-page .brand-mark > span[dir="ltr"]{transition:background-position 280ms ease-out}
     .studio-page .brand-mark:focus-visible > span[dir="ltr"]{background-position:48% 50%}
     @media(hover:hover) and (pointer:fine){
@@ -1028,6 +1034,10 @@ html[dir=rtl] .studio-page.studio-product .nd-faq details[data-faq-closing]>summ
   @keyframes avih6-brand-sweep{
     0%{background-position:100% 50%}
     100%{background-position:0 50%}
+  }
+  @keyframes avih6-brand-drift{
+    0%{background-position:0 50%}
+    100%{background-position:100% 50%}
   }
 }
 @media(forced-colors:active){

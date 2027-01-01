@@ -69,21 +69,45 @@
   systemTheme.addEventListener('change',()=>{if(!explicit){stopIconAnimation();stopThemeWipe();theme=systemTheme.matches?'dark':'light';apply()}});
   window.addEventListener('storage',e=>{if(e.key==='theme'||e.key===null){stopIconAnimation();stopThemeWipe();let value;try{value=localStorage.getItem('theme')}catch{}explicit=modes.includes(value);theme=explicit?value:(systemTheme.matches?'dark':'light');apply()}});
   document.getElementById('page-language')?.addEventListener('change',e=>{const v=e.target.value;if(['en','he','ru'].includes(v)){const dest=e.target.dataset.base+v+'/';location.assign(dest)}});
-  // Animate only the actual visible avih6 text once; no image, layout or continuous loop.
+  // Animate visible avih6 text with a crisp initial sweep, then a slow continuous official-blue drift while visible.
   if('IntersectionObserver' in window){
     const brandMotion=matchMedia('(prefers-reduced-motion: reduce)');
-    const marks=[...document.querySelectorAll('.studio-page .brand-home-hero h1 bdi,.studio-page .brand-mark > span[dir="ltr"]')],seen=new WeakSet(),active=new Set();
-    const settle=mark=>{mark.removeAttribute('data-brand-sweep');active.delete(mark);observer.unobserve(mark)};
+    const marks=[...document.querySelectorAll('.studio-page .brand-home-hero h1 bdi,.studio-page .brand-mark > span[dir="ltr"]')],seen=new WeakSet(),visibleMarks=new Set();
+    const stopAll=()=>{for(const m of marks){m.removeAttribute('data-brand-sweep');m.removeAttribute('data-brand-ambient')}};
+    const syncAmbient=()=>{
+      const hidden=document.visibilityState!=='visible'||brandMotion.matches;
+      for(const m of marks){
+        if(!m.hasAttribute('data-brand-ambient'))continue;
+        m.setAttribute('data-brand-ambient',(!hidden&&visibleMarks.has(m))?'running':'paused');
+      }
+    };
+    const startAmbient=mark=>{
+      mark.removeAttribute('data-brand-sweep');
+      if(brandMotion.matches)return;
+      mark.setAttribute('data-brand-ambient',(document.visibilityState==='visible'&&visibleMarks.has(mark))?'running':'paused');
+    };
     const observer=new IntersectionObserver(entries=>{for(const entry of entries){
       const mark=entry.target;
-      if(!entry.isIntersecting||entry.intersectionRatio<.35){if(active.has(mark))settle(mark);continue}
-      if(seen.has(mark)||brandMotion.matches||document.visibilityState!=='visible')continue;
-      seen.add(mark);active.add(mark);mark.setAttribute('data-brand-sweep','');
-      mark.addEventListener('animationend',event=>{if(event.animationName==='avih6-brand-sweep')settle(mark)},{once:true});
-    }},{threshold:.35});
+      const inView=entry.isIntersecting&&entry.intersectionRatio>=.2;
+      if(inView)visibleMarks.add(mark); else visibleMarks.delete(mark);
+      if(brandMotion.matches)continue;
+      if(!inView){
+        if(mark.hasAttribute('data-brand-sweep'))startAmbient(mark);
+        else if(mark.hasAttribute('data-brand-ambient'))mark.setAttribute('data-brand-ambient','paused');
+        continue;
+      }
+      if(!seen.has(mark)){
+        if(document.visibilityState!=='visible')continue;
+        seen.add(mark);
+        mark.setAttribute('data-brand-sweep','');
+        mark.addEventListener('animationend',event=>{if(event.animationName==='avih6-brand-sweep')startAmbient(mark)},{once:true});
+      }else if(mark.hasAttribute('data-brand-ambient')){
+        mark.setAttribute('data-brand-ambient',document.visibilityState==='visible'?'running':'paused');
+      }
+    }},{threshold:[0,.2]});
     if(!brandMotion.matches)marks.forEach(mark=>observer.observe(mark));
-    brandMotion.addEventListener('change',()=>{if(brandMotion.matches){[...active].forEach(settle);observer.disconnect()}});
-    document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')[...active].forEach(settle)});
+    brandMotion.addEventListener('change',()=>{if(brandMotion.matches){stopAll();observer.disconnect()}});
+    document.addEventListener('visibilitychange',syncAmbient);
   }
   // Each real gallery image reveals once when its own clipped viewport intersection begins.
   if('IntersectionObserver' in window && Element.prototype.animate){
