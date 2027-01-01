@@ -349,6 +349,8 @@
   if('IntersectionObserver' in window && !entranceMotion.matches){
     const watchSelector=[
       '.studio-page .icon-mosaic img','.studio-page .app-card',
+      '.studio-product .feature-card','.studio-product .am-highlight',
+      '.studio-product :is(.avih6-faq,.calc-faq,.nd-faq) details',
       'body.studio-demo-page .brand-hero .studio-function-demo:not(.demo-shopping)',
       'body.studio-demo-page .brand-hero .static-editorial-art',
       'body.studio-demo-page .brand-hero .demo-photo .demo-swatch',
@@ -360,17 +362,20 @@
     ].join(',');
     const targets=[...document.querySelectorAll(watchSelector)],started=new WeakSet();
     const entranceObserver=new IntersectionObserver(entries=>{
+      let batchSlot=0;
       for(const entry of entries){
         const el=entry.target;
-        if(entry.isIntersecting && entry.intersectionRatio>=.25 && !document.hidden && !entranceMotion.matches){
+        if(entry.isIntersecting && entry.intersectionRatio>=.18 && !document.hidden && !entranceMotion.matches){
           if(started.has(el))continue;
-          started.add(el);el.setAttribute('data-motion-entered','');
+          started.add(el);
+          if(!el.matches('.icon-mosaic img'))el.style.setProperty('--stagger-slot',String(Math.min(batchSlot++,7)));
+          el.setAttribute('data-motion-entered','');
           el.addEventListener('animationend',()=>entranceObserver.unobserve(el),{once:true});
         }else if(started.has(el)){
           el.removeAttribute('data-motion-entered');entranceObserver.unobserve(el);
         }
       }
-    },{threshold:[0,.25]});
+    },{threshold:[0,.18]});
     targets.forEach(el=>entranceObserver.observe(el));
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden)return;
@@ -651,8 +656,8 @@
       filterAnimations.forEach(animation => animation.cancel());
       filterAnimations = [];
       if (!reduceMotion.matches && typeof Element.prototype.animate === 'function') {
-        filterAnimations = cards.filter(card => !card.hidden).map(card =>
-          card.animate([{opacity:.82},{opacity:1}], {duration:180,easing:'ease-out'}));
+        filterAnimations = cards.filter(card => !card.hidden).map((card, i) =>
+          card.animate([{opacity:0,transform:'translateY(8px) scale(.97)'},{opacity:1,transform:'none'}], {duration:240,delay:Math.min(i,7)*26,easing:'cubic-bezier(.22,.78,.28,1)',fill:'backwards'}));
       }
       const counter = document.getElementById('catalog-count');
       if (counter) counter.textContent = filters.dataset.countTemplate.replace('{n}', new Intl.NumberFormat(document.documentElement.lang).format(visible));

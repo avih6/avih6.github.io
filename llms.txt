@@ -1,20 +1,87 @@
 # avih6
 
-> Practical Android utility apps published under the avih6 brand on Google Play.
+> Practical Android apps and everyday utility tools published on Google Play under the avih6 brand.
 
-## Featured Apps
-
-- [PhotoSeek - Color & Face](https://avih6.github.io/photoseek/en): 100% offline visual photo gallery search for Android by colors, RGB, 16 country flags, visual region samples, faces, and on-device OCR text, with zero internet permission and no ads.
-- [Which City](https://avih6.github.io/which-city/en): Quick Israel city and street lookup utility.
-- [My List](https://avih6.github.io/my-list/en): Shared shopping and checklist app with real-time sync.
-- [Ad Matai!](https://avih6.github.io/admatai/he): Service-time tracker, rank milestones, and tools.
-- [Company & NGO Check](https://avih6.github.io/company-check/he): Look up Israeli companies and registered NGOs.
-- [Vehicle Check](https://avih6.github.io/vehicle-check/he): Check Israeli vehicle license plate details.
-- [Disabled Permit Check](https://avih6.github.io/disabled-permit/he): Verify Israeli disabled parking permits.
-- [New Driver](https://avih6.github.io/new-driver/he): Track accompanied-driving periods for new drivers.
-
-## Legal & Support
-
-- [Privacy Policy](https://avih6.github.io/privacy-policy)
-- [Terms of Service](https://avih6.github.io/terms-of-service)
+- Official Website: https://avih6.github.io
+- Hebrew Homepage: https://avih6.github.io/he/
+- English Homepage: https://avih6.github.io/en/
+- Russian Homepage: https://avih6.github.io/ru/
+- Google Play Developer Page: https://play.google.com/store/apps/dev?id=6715199644784112102
+- Official Website Icon (512x512 PNG): https://avih6.github.io/brand-20261230/site-icon-512.png
+- Official Developer Profile Icon (512x512 PNG): https://avih6.github.io/brand-20261230/developer-icon-512.png
 - Contact: av6development@gmail.com
+- Sitemap: https://avih6.github.io/sitemap.xml
+
+## Published Android Apps on Google Play
+
+- **Percentage Calculator (מחשבון אחוזים)**: Eight everyday percentage calculators (discounts, tips, VAT, percentage change, reverse percentages, margins, compound interest) with instant results, local calculation history, and 32 languages.
+  - Website: https://avih6.github.io/percentage-calculator/ (Hebrew: https://avih6.github.io/percentage-calculator/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.percentagecalculator
+
+- **New Driver - נהג חדש**: Israeli new-driver companion with manual 50-hour driving log (urban, interurban, night), countdown to end of escort periods, and automatic rule adaptation by driver age and license date (including drivers over 21 without passenger caps who still display the new-driver sign).
+  - Website: https://avih6.github.io/new-driver/ (Hebrew: https://avih6.github.io/new-driver/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.newdriver
+
+- **Hofesh! - מתי החופש?**: Israeli school-holiday countdown showing days, hours, minutes, and seconds to the next vacation, net school-day count, full holiday calendar, and home-screen countdown widget with progress bar.
+  - Website: https://avih6.github.io/hofesh/ (Hebrew: https://avih6.github.io/hofesh/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.hofesh
+
+- **Ad Matai! - עד מתי! (ספירת פז"ם)**: IDF service countdown and Pazam tracker with circular progress meter, home-screen widgets, exit/leave tracking, friend comparisons, service calculators, army encyclopedia, and memes.
+  - Website: https://avih6.github.io/admatai/he/ (English: https://avih6.github.io/admatai/en/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.admatai
+
+- **Disabled Permit Check (בדיקת תו נכה לרכב)**: Instant lookup of Israeli disabled parking permits by license plate number against official public Ministry of Transport data.
+  - Website: https://avih6.github.io/disabled-permit/ (Hebrew: https://avih6.github.io/disabled-permit/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.disabledpermitcheck
+
+- **Vehicle Check (בדיקת רכב)**: License-plate lookup and camera scanning for Israeli vehicle specifications, recalls, ownership history, disabled-permit status, and inspection details.
+  - Website: https://avih6.github.io/vehicle-check/ (Hebrew: https://avih6.github.io/vehicle-check/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.vehiclecheck
+
+- **Electricity Calculator (מחשבון חשמל)**: Israeli electricity bill estimator using official IEC/Electricity Authority tariffs, household/general/custom rates, billing period selection, Eilat VAT exemption, and local calculation history.
+  - Website: https://avih6.github.io/electricity-calculator/ (Hebrew: https://avih6.github.io/electricity-calculator/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.electricitycalculator
+
+- **IP Lookup**: Public IPv4/IPv6 and local Wi-Fi network inspector showing ISP, organization, domain, timezone, currency, country flag, and static clickable map location.
+  - Website: https://avih6.github.io/ips-lookup/ (Hebrew: https://avih6.github.io/ips-lookup/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.ipslookup
+
+- **Flashlight (פנס)**: Fast Android flashlight with brightness control, strobe/SOS/screen modes, auto-off timer, and home-screen widget.
+  - Website: https://avih6.github.io/flashlight/ (Hebrew: https://avih6.github.io/flashlight/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.flashlight
+
+- **QR Code: Scanner & Generator**: Fast QR and barcode scanner with batch mode, custom QR code generator, local history, and home-screen widget in 28 languages.
+  - Website: https://avih6.github.io/qr-generator/ (Hebrew: https://avih6.github.io/qr-generator/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.qrgenerator
+
+- **WaveTune Radio**: Live internet radio player featuring Israeli and international stations with favorites and background playback.
+  - Website: https://avih6.github.io/wavetune-radio/ (Hebrew: https://avih6.github.io/wavetune-radio/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.wavetune
+
+- **PhotoSeek - Color & Face (חיפוש בגלריה)**: On-device gallery search by dominant color or faces, processing photos locally on the phone.
+  - Website: https://avih6.github.io/photoseek/en/ (Hebrew: https://avih6.github.io/photoseek/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.photoseek
+
+- **My List - Shopping List (רשימת קניות)**: Clean shopping and task list manager with quick item check-off and optional Google account cloud sync.
+  - Website: https://avih6.github.io/my-list/ (Hebrew: https://avih6.github.io/my-list/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.mylist
+
+- **Real or Scam? (אמיתי או עוקץ?)**: Message and link safety analyzer that highlights suspicious phishing, impersonation, and scam signals.
+  - Website: https://avih6.github.io/real-or-scam/en/ (Hebrew: https://avih6.github.io/real-or-scam/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.realorscam
+
+- **Company & NGO Check Israel (בדיקת חברה ועמותה)**: Public lookup of Israeli registered companies and NGOs by company number (ח.פ) or name.
+  - Website: https://avih6.github.io/company-check/en/ (Hebrew: https://avih6.github.io/company-check/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.companycheck
+
+- **Lie Detector - Prank Simulator (גלאי שקרים)**: Entertainment prank fingerprint scanner simulator for fun with friends.
+  - Website: https://avih6.github.io/lies-detector/ (Hebrew: https://avih6.github.io/lies-detector/he/)
+  - Google Play: https://play.google.com/store/apps/details?id=com.avih6.liesdetector
+
+## Upcoming Apps (Coming Soon)
+
+- **Which City? (איזו עיר?)**: Daily and endless geography puzzle game for identifying 105 Israeli cities and localities from offline OpenStreetMap street networks.
+  - Website: https://avih6.github.io/which-city/en/ (Hebrew: https://avih6.github.io/which-city/he/)
+
+- **GalleryReview**: On-device photo review and cleanup tool organized by category.
+  - Website: https://avih6.github.io/gallery-review/en/ (Hebrew: https://avih6.github.io/gallery-review/he/)

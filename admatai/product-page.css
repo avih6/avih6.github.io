@@ -1,10 +1,11 @@
-/* AdMatai product pages only: keep existing theme control in the header flow. */
+/* AdMatai product pages: keep header nav tidy; only header-embedded theme buttons stay static. */
 .admatai-product-page .brand-bar .wrap{align-items:center;flex-wrap:wrap;gap:8px}
 .admatai-product-page .brand-nav{margin-inline-start:auto;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
 .admatai-product-page .brand-nav a{min-width:0;min-height:48px;overflow-wrap:anywhere}
 .admatai-product-page .brand-nav .language{min-height:48px;max-width:100%}
-.admatai-product-page .theme-fab{position:static;inset:auto;flex:0 0 50px;inline-size:50px;block-size:50px;box-shadow:none;z-index:auto}
-.admatai-product-page .theme-fab:hover{transform:none}
+.admatai-product-page .brand-nav .theme-fab{position:static;inset:auto;flex:0 0 50px;inline-size:50px;block-size:50px;box-shadow:none;z-index:auto}
+.admatai-product-page .brand-nav .theme-fab:hover{transform:none}
+.admatai-product-page .brand-footer{background:var(--am-panel);border-top-color:var(--am-line)}
 .admatai-product-page .theme-fab:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:420px){.admatai-product-page .brand-bar .wrap{row-gap:6px;padding-block:8px}.admatai-product-page .brand-nav{gap:7px}.admatai-product-page .brand-nav a{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){.admatai-product-page .theme-fab{transition:none}}

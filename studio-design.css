@@ -6,7 +6,18 @@
   --blue:#145bc1; --blue-hover:#104aa3; --on-blue:#fff; --soft:#eef4fc; --focus:#1a73e8;
   --shadow:0 14px 40px #162d4f1c; --radius:14px;
   color:var(--ink); background:var(--paper); line-height:1.5;
+  display:flex; flex-direction:column; min-height:100vh;
 }
+.studio-page > main {flex:1 0 auto}
+/* Sleek theme-aware scrollbar across all studio pages */
+html {scrollbar-width:thin; scrollbar-color:#b8c7dc transparent}
+html[data-theme=dark] {scrollbar-color:#344156 transparent}
+::-webkit-scrollbar {width:9px; height:9px}
+::-webkit-scrollbar-track {background:transparent}
+::-webkit-scrollbar-thumb {background:#b8c7dc; border-radius:999px; border:2px solid transparent; background-clip:content-box}
+::-webkit-scrollbar-thumb:hover {background:#145bc1; background-clip:content-box}
+html[data-theme=dark] ::-webkit-scrollbar-thumb {background:#344156; background-clip:content-box}
+html[data-theme=dark] ::-webkit-scrollbar-thumb:hover {background:#8ab4f8; background-clip:content-box}
 html[data-theme=dark] .studio-page {
   --paper:#121212; --surface:#1a1a1a; --bg:#121212; --ink:#e8eaed; --subtle:#adb4bf; --line:#333;
   --blue:#8ab4f8; --blue-hover:#afcbff; --on-blue:#142238; --soft:#202c3e; --focus:#a6c7ff;
@@ -20,7 +31,7 @@ html[data-theme=dark] .studio-page {
 .studio-page .brand-footer .footer-brand-icon {width:20px; height:20px; border-radius:5px; flex:none; object-fit:cover}
 .studio-page .brand-nav {gap:24px}
 .studio-page .brand-nav a {min-height:48px;font-size:.88rem;font-weight:650}
-.studio-page .language {min-height:48px; border-radius:10px; background:var(--paper);font-size:.9rem}
+.studio-page .language {min-height:48px; border-radius:10px; background:var(--paper); font-size:.9rem; padding-block:11px; padding-inline:12px; line-height:1.35}
 .studio-page .brand-hero {
   background:var(--paper); color:var(--ink); overflow:visible; padding-block:56px 60px;
   border-bottom:1px solid var(--line);
@@ -57,7 +68,7 @@ html[data-theme=dark] .studio-page .brand-home-hero h1 bdi {background-image:lin
 
   transition:background-color .16s,border-color .16s,box-shadow .16s;
 }
-@keyframes studio-card-in {from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes studio-card-in {from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
  .studio-page .app-card:focus-within,.studio-page .app-card[data-preview-active=true] {
   border-color:var(--blue); box-shadow:var(--shadow); background:var(--surface);
 }
@@ -156,7 +167,7 @@ html[dir=rtl] .studio-product .brand-hero h1 {letter-spacing:0}
 .studio-product .brand-section .gallery[data-count="1"] {justify-content:center}
 .studio-product .notice {border:1px solid var(--line);background:var(--soft);border-radius:12px;line-height:1.55;padding:18px 20px;color:var(--ink)}
 .studio-product .brand-section .actions {margin-top:18px}
-.studio-page .brand-footer {border-top:1px solid var(--line);background:var(--paper);padding-block:26px 40px}
+.studio-page .brand-footer {border-top:1px solid var(--line);background:var(--paper);padding-block:26px 96px}
 .studio-page .brand-footer .footer-links a {font-size:.85rem;min-height:48px}
 .studio-page .theme-fab {width:50px;height:50px;border-radius:12px;right:30px;bottom:30px;background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
 .studio-page .theme-fab svg {width:22px;height:22px}
@@ -241,19 +252,30 @@ html[data-theme=dark][dir=rtl] .studio-page .brand-home-hero {background:linear-
 .studio-page .icon-mosaic img:nth-child(10) {grid-column:2/span 2}
 .studio-page .brand-main {padding-block:32px 64px}
 .studio-page .section-head {margin-bottom:14px}
-.studio-page .app-grid {gap:0 24px;align-items:stretch}
+.studio-page .app-grid {gap:16px;align-items:stretch}
 .studio-page .app-card {
-  position:relative;background:transparent;border:1px solid transparent;border-block-end-color:var(--line);
-  border-radius:0;padding:16px 10px 18px;gap:6px;box-shadow:none;min-height:0;
+  position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:18px 18px 16px;gap:8px;box-shadow:0 1px 2px #10203a08;min-height:0;
+}
+html[data-theme=dark] .studio-page .app-card {
+  background:#171c25;border-color:#262f3e;box-shadow:none;
 }
  .studio-page .app-card:focus-within,.studio-page .app-card[data-preview-active=true] {
-  border:1px solid color-mix(in srgb,var(--blue) 45%,var(--line));border-radius:12px;
-  background:color-mix(in srgb,var(--blue) 4%,var(--paper));box-shadow:none;
+  border:1px solid color-mix(in srgb,var(--blue) 50%,var(--line));border-radius:14px;
+  background:color-mix(in srgb,var(--blue) 5%,var(--surface));box-shadow:var(--shadow);
 }
-@media(hover:hover) and (pointer:fine){.studio-page .app-card:hover {
-  border:1px solid color-mix(in srgb,var(--blue) 45%,var(--line));border-radius:12px;
-  background:color-mix(in srgb,var(--blue) 4%,var(--paper));box-shadow:none;
-}}
+html[data-theme=dark] .studio-page .app-card:focus-within,html[data-theme=dark] .studio-page .app-card[data-preview-active=true] {
+  background:#1d2533;border-color:color-mix(in srgb,var(--blue) 55%,#262f3e);
+}
+@media(hover:hover) and (pointer:fine){
+  .studio-page .app-card:hover {
+    border:1px solid color-mix(in srgb,var(--blue) 50%,var(--line));border-radius:14px;
+    background:color-mix(in srgb,var(--blue) 5%,var(--surface));box-shadow:var(--shadow);
+  }
+  html[data-theme=dark] .studio-page .app-card:hover {
+    background:#1d2533;border-color:color-mix(in srgb,var(--blue) 55%,#262f3e);
+  }
+}
 .studio-page .app-card .card-top {grid-template-columns:56px minmax(0,1fr);gap:13px;min-height:60px}
 .studio-page .app-card .card-icon {width:56px;height:56px}
 .studio-page .app-card .card-title {font-size:1.09rem;font-weight:760}
@@ -310,8 +332,8 @@ html[dir=rtl] .studio-product .brand-hero {background:linear-gradient(248deg,var
   .studio-page .icon-mosaic {grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;width:100%;max-width:100%}
   .studio-page .icon-mosaic img {max-width:32px;border-radius:8px}
   .studio-page .brand-main {padding-block:25px 48px}
-  .studio-page .app-grid {gap:0}
-  .studio-page .app-card {padding:14px 0 16px;gap:5px}
+  .studio-page .app-grid {gap:12px}
+  .studio-page .app-card {padding:15px 14px 14px;gap:7px}
   .studio-page .app-card .card-top {grid-template-columns:48px minmax(0,1fr);min-height:50px;gap:11px}
   .studio-page .app-card .card-icon {width:48px;height:48px}
   .studio-page .app-card .card-title {font-size:1.05rem}
@@ -336,14 +358,18 @@ html[dir=rtl] .studio-product .brand-hero {background:linear-gradient(248deg,var
 @media(max-width:680px){
   .studio-page .brand-bar .wrap {flex-wrap:wrap;row-gap:6px}
   .studio-page .brand-nav {max-width:100%;min-width:0;flex-wrap:wrap}
-  .studio-page .language {width:auto;max-width:100%;min-width:0;height:auto;min-height:48px}
+  .studio-page .language {width:auto;max-width:100%;min-width:0;height:auto;min-height:48px;padding-block:11px;padding-inline:10px;line-height:1.35}
   .studio-product .brand-hero h1 {font-size:clamp(1.75rem,8.5vw,3rem)}
 }
 
 /* Native locale choice must fit its actual label at 200% on every viewport. */
 .studio-page .brand-bar .wrap {flex-wrap:wrap;row-gap:6px}
 .studio-page .brand-nav {min-width:0;max-width:100%;flex-wrap:wrap}
-.studio-page .language {width:auto;max-width:100%;min-width:0;height:auto;min-height:48px}
+.studio-page .language {width:auto;max-width:100%;min-width:0;height:auto;min-height:48px;padding-block:11px;padding-inline:12px;line-height:1.35}
+@media(prefers-reduced-motion:no-preference){
+  .studio-page :is(.brand-btn,.category-filter){transition:background-color .16s,border-color .16s,color .16s,transform 140ms ease-out}
+  .studio-page :is(.brand-btn:not(.brand-unavailable),.category-filter):active{transform:scale(.97)}
+}
 
 /* Preserve the approved gradient wordmark without clipping its final glyph.
    A padded inline-block gives background-clip:text the actual glyph overhang. */
@@ -640,7 +666,7 @@ html[data-theme=dark] .studio-demo-page .demo-radio {--demo-accent:#8ed5d6;--dem
 @media(hover:hover) and (pointer:fine){.studio-demo-page .product-legal-footer .footer-links a:hover {color:var(--blue)}}
 .studio-demo-page .product-legal-footer .footer-links a:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
 @media(max-width:680px) {.studio-demo-page .product-legal-footer .wrap{padding-bottom:72px}.studio-demo-page .product-legal-footer .footer-links{flex-wrap:wrap;gap:0 14px}}
-.studio-demo-page .product-legal-footer {padding-block:14px 22px}
+.studio-demo-page .product-legal-footer {padding-block:18px 88px}
 .studio-demo-page .product-legal-footer .wrap {padding-block:0}
 @media(max-width:680px) {
   /* Keep the physical bottom-right theme control out of the link hitboxes
@@ -896,7 +922,22 @@ html:is([lang=he],[lang=ru]) .studio-page :is(.studio-product-copy h1,.section-h
 html[lang=ru] .studio-page { font-family:"Noto Sans",Arial,system-ui,sans-serif; }
 html[dir=rtl] .studio-page :is(h1,h2,h3,h4) { letter-spacing:normal; }
 
-@media(prefers-reduced-motion:no-preference){.studio-page .app-card[data-motion-entered]{animation:studio-card-in .32s ease-out both}}
+@media(prefers-reduced-motion:no-preference){
+  .studio-page .app-card[data-motion-entered]{animation:studio-card-in .38s cubic-bezier(.22,.78,.28,1) both;animation-delay:calc(var(--stagger-slot,0)*36ms)}
+  .studio-page .icon-mosaic a{transition:transform 200ms cubic-bezier(.22,.78,.28,1)}
+  @media(hover:hover) and (pointer:fine){
+    .studio-page .icon-mosaic a:hover{transform:translateY(-3px) scale(1.09)}
+    .studio-page .app-card{transition:background-color .18s ease-out,border-color .18s ease-out,box-shadow .22s ease-out,transform 200ms cubic-bezier(.22,.78,.28,1)}
+    .studio-page .app-card:hover{transform:translateY(-2px)}
+  }
+  .studio-page .catalog-popover{animation:studio-popover-in 180ms cubic-bezier(.22,.78,.28,1) both;transform-origin:center top}
+  @keyframes studio-popover-in{from{opacity:0;transform:scale(.95) translateY(4px)}to{opacity:1;transform:none}}
+  .studio-product :is(.feature-card,.am-highlight,.avih6-faq details,.calc-faq details,.nd-faq details)[data-motion-entered]{
+    animation:studio-card-in .38s cubic-bezier(.22,.78,.28,1) both;animation-delay:calc(var(--stagger-slot,0)*42ms);
+  }
+  .avih6-lightbox[open]{animation:studio-dialog-in 210ms cubic-bezier(.22,.78,.28,1) both}
+  @keyframes studio-dialog-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+}
 /* Shared readable FAQ proportions. Icon style remains product-specific.
    Native details/summary remains the only interactive control. */
 .studio-page.studio-product :is(.calc-faq,.nd-faq,.avih6-faq){width:100%;max-width:980px;margin-inline:auto}
