@@ -9,9 +9,11 @@ html[dir=rtl] .hofesh-product .brand-hero.studio-has-preview{background:radial-g
 .hofesh-product .brand-hero .brand-primary{background:#0284c7;color:#fff;border-color:#0284c7}
 html[data-theme=dark] .hofesh-product .brand-hero .brand-primary{background:#38bdf8;color:#082032;border-color:#38bdf8}
 .hofesh-product .hofesh-visual{margin:0;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:12px;align-items:stretch;border:1px solid var(--hf-line);border-radius:28px;padding:14px;background:var(--hf-card);box-shadow:0 18px 44px #0284c722;overflow:hidden}
-.hofesh-product .hf-countdown{background:linear-gradient(135deg,#0284c7 0%,#0369a1 62%,#075985 100%);color:white;border-radius:19px;padding:clamp(16px,2.3vw,28px);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;position:relative;isolation:isolate;overflow:hidden;grid-column:1}
-.hofesh-product .hf-countdown::before{content:"";position:absolute;z-index:-1;inline-size:94px;block-size:94px;inset-inline-end:-12px;inset-block-start:-14px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#fde047e6 0deg 11deg,transparent 11deg 30deg);mask-image:radial-gradient(circle,transparent 50%,#000 54%,#000 84%,transparent 100%)}
-.hofesh-product .hf-countdown::after{content:"";position:absolute;z-index:-1;inline-size:46px;block-size:46px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fef9c3 0%,#facc15 58%,#f59e0b 100%);box-shadow:0 0 22px #facc15aa,0 0 42px #f59e0b55;inset-inline-end:12px;inset-block-start:10px}
+.hofesh-product .hf-countdown{background:linear-gradient(135deg,#0284c7 0%,#0369a1 62%,#075985 100%);color:white;border-radius:19px;padding:clamp(16px,2.3vw,26px);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;position:relative;isolation:isolate;overflow:hidden;grid-column:1}
+.hofesh-product .hf-countdown>div:first-child{padding-inline-end:66px}
+.hofesh-product .hf-countdown::before{content:"";position:absolute;z-index:-1;inline-size:132px;block-size:132px;inset-inline-end:-24px;inset-block-start:-24px;border-radius:50%;background:radial-gradient(circle,#fde04740 0%,#f59e0b18 45%,transparent 72%);pointer-events:none}
+.hofesh-product .hf-sun-svg{position:absolute;inset-inline-end:14px;inset-block-start:14px;width:54px;height:54px;pointer-events:none;filter:drop-shadow(0 0 12px #facc1566)}
+.hofesh-product .hf-sun-rays{transform-box:fill-box;transform-origin:center}
 .hofesh-product .hf-kicker{font-size:.79rem;font-weight:750;line-height:1.35}
 .hofesh-product .hf-holiday-title{display:block;font-size:clamp(1.12rem,2vw,1.5rem);line-height:1.2;font-weight:800;margin:10px 0 3px}
 .hofesh-product .hf-day-number{font-size:clamp(3.2rem,6vw,5.1rem);line-height:.95;font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-block:6px;color:#fef08a}
@@ -52,8 +54,8 @@ html[dir=rtl] .hofesh-product .hf-progress span{transform-origin:right center;ba
 @keyframes hf-day-pop{from{transform:translateY(10px) scale(.92);opacity:.35}to{transform:none;opacity:1}}
 .hofesh-product .hf-progress span{animation:none}
 @media(prefers-reduced-motion:no-preference){
-  .hofesh-product .hofesh-visual.is-hf-visible .hf-countdown::before{animation:hf-sun-spin 26s linear infinite}
-  .hofesh-product .hofesh-visual.is-hf-paused .hf-countdown::before{animation-play-state:paused}
+  .hofesh-product .hofesh-visual.is-hf-visible .hf-sun-rays{animation:hf-sun-spin 22s linear infinite}
+  .hofesh-product .hofesh-visual.is-hf-paused .hf-sun-rays{animation-play-state:paused}
   .hofesh-product .hofesh-visual.is-hf-visible .hf-day-number{animation:hf-day-pop 460ms cubic-bezier(.22,.8,.28,1) both}
   .hofesh-product .hofesh-visual.is-hf-visible .hf-progress span{animation:hf-progress-enter 880ms cubic-bezier(.2,.8,.3,1) 120ms both}
   .hofesh-product .hofesh-visual.is-hf-visible .hf-calendar-grid i{animation:hf-cell-wave 360ms cubic-bezier(.2,.8,.28,1) both;animation-delay:calc(var(--hf-cell,0)*24ms)}
