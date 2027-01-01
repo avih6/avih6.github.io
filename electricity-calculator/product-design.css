@@ -1,10 +1,10 @@
-/* Electricity Calculator: product-specific meter and energy path. */
-.studio-page.studio-product.ec-page{--ec-blue:#1565c0;--ec-bright:#2196f3;--ec-text:#1e293b;--ec-muted:#475569;--ec-line:#c8ddf0;--ec-tint:#edf7ff;--ec-card:#fff}
-html[data-theme="dark"] .studio-page.studio-product.ec-page{--ec-blue:#90caf9;--ec-bright:#64b5f6;--ec-text:#f8fafc;--ec-muted:#b8c6d8;--ec-line:#344968;--ec-tint:#152a45;--ec-card:#152236}
-.studio-page.studio-product.ec-page .brand-hero{border-bottom:1px solid var(--ec-line);background:radial-gradient(ellipse at 78% 45%,#d4ebff 0%,transparent 60%),linear-gradient(135deg,#fff,#eef8ff)}
-html[dir="rtl"] .studio-page.studio-product.ec-page .brand-hero{background:radial-gradient(ellipse at 22% 45%,#d4ebff 0%,transparent 60%),linear-gradient(225deg,#fff,#eef8ff)}
-html[data-theme="dark"] .studio-page.studio-product.ec-page .brand-hero{background:radial-gradient(ellipse at 78% 45%,#14365d 0%,transparent 60%),linear-gradient(135deg,#0e1b31,#0b1728)}
-html[dir="rtl"][data-theme="dark"] .studio-page.studio-product.ec-page .brand-hero{background:radial-gradient(ellipse at 22% 45%,#14365d 0%,transparent 60%),linear-gradient(225deg,#0e1b31,#0b1728)}
+/* Electricity Calculator: high-voltage amber-gold & utility-navy identity. */
+.studio-page.studio-product.ec-page{--ec-blue:#b45309;--ec-bright:#f59e0b;--ec-text:#1c1917;--ec-muted:#57534e;--ec-line:#e7d7b8;--ec-tint:#fffbeb;--ec-card:#fff;--blue:#b45309;--blue-hover:#92400e}
+html[data-theme="dark"] .studio-page.studio-product.ec-page{--ec-blue:#fbbf24;--ec-bright:#f59e0b;--ec-text:#f8fafc;--ec-muted:#cbd5e1;--ec-line:#334155;--ec-tint:#172133;--ec-card:#152236;--blue:#f59e0b;--blue-hover:#fbbf24;--on-blue:#1f1302}
+.studio-page.studio-product.ec-page .brand-hero{border-bottom:1px solid var(--ec-line);background:radial-gradient(ellipse at 78% 42%,#fde68a88 0%,transparent 58%),linear-gradient(135deg,#fffdf7,#fef3c755 60%,#eef6ff)}
+html[dir="rtl"] .studio-page.studio-product.ec-page .brand-hero{background:radial-gradient(ellipse at 22% 42%,#fde68a88 0%,transparent 58%),linear-gradient(225deg,#fffdf7,#fef3c755 60%,#eef6ff)}
+html[data-theme="dark"] .studio-page.studio-product.ec-page .brand-hero{background:radial-gradient(ellipse at 78% 42%,#78350f66 0%,transparent 58%),linear-gradient(135deg,#0c1629,#111d34)}
+html[dir="rtl"][data-theme="dark"] .studio-page.studio-product.ec-page .brand-hero{background:radial-gradient(ellipse at 22% 42%,#78350f66 0%,transparent 58%),linear-gradient(225deg,#0c1629,#111d34)}
 .studio-page.studio-product.ec-page .studio-has-preview>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(28px,5vw,74px);padding-block:clamp(44px,5.5vw,90px)}
 .ec-page .studio-product-copy{min-width:0}
 .ec-page .studio-product-copy h1{font-size:clamp(2rem,4.2vw,3.9rem);line-height:1.17;letter-spacing:normal;overflow-wrap:anywhere}
@@ -30,9 +30,13 @@ html[dir="rtl"][data-theme="dark"] .studio-page.studio-product.ec-page .brand-he
 .studio-page.studio-product.ec-page .brand-hero .ec-meter p.ec-note{color:#bfcee0;font-size:.85rem;line-height:1.5;margin:16px 0 0}
 .ec-page .ec-visual.ec-enter .ec-flow span{animation:ec-current-in 680ms cubic-bezier(.2,.75,.3,1) both}
 .ec-page .ec-visual.ec-enter .ec-flow span:nth-of-type(2){animation-delay:110ms}
+.ec-page .ec-visual.ec-enter .ec-flow i{animation:ec-spark-pulse 2.2s ease-in-out infinite}
+.ec-page .ec-visual.ec-enter .ec-bolt{animation:ec-bolt-glow 3s ease-in-out infinite}
 .ec-page .ec-visual.ec-enter .ec-total{animation:ec-total-in 510ms cubic-bezier(.22,.8,.3,1) 240ms both}
 @keyframes ec-current-in{from{transform:scaleX(0);opacity:.25}to{transform:scaleX(1);opacity:1}}
 @keyframes ec-total-in{from{transform:translateY(6px);opacity:.78}to{transform:translateY(0);opacity:1}}
+@keyframes ec-spark-pulse{0%,100%{transform:scale(1);box-shadow:0 0 8px #ffc10788}50%{transform:scale(1.28);box-shadow:0 0 18px #ffc107ee}}
+@keyframes ec-bolt-glow{0%,100%{filter:drop-shadow(0 0 4px #ffcf4a44)}50%{filter:drop-shadow(0 0 14px #ffcf4aaa)}}
 .ec-page .ec-story{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);column-gap:clamp(30px,6vw,90px);row-gap:34px;align-items:start;margin-block:44px}
 .ec-page .ec-story-intro h2{font-size:clamp(1.9rem,3.7vw,3.2rem);line-height:1.2;letter-spacing:normal;margin:0 0 16px;color:var(--ec-text)}
 .ec-page .ec-story-intro p{color:var(--ec-muted);line-height:1.7;font-size:1.05rem;max-width:36ch}
@@ -53,4 +57,4 @@ html[dir="rtl"][data-theme="dark"] .studio-page.studio-product.ec-page .brand-he
 .ec-page .ec-faq details p{max-width:70ch;padding-inline:18px;margin:0 0 19px;color:var(--ec-muted);line-height:1.65}
 @media(max-width:820px){.studio-page.studio-product.ec-page .studio-has-preview>.wrap{grid-template-columns:1fr;gap:20px;padding-block:32px}.ec-page .ec-story{grid-template-columns:1fr;gap:20px}.ec-page .ec-meter{width:min(100%,460px)}.ec-page .ec-visual{padding:6px 0}.ec-page .ec-story-intro p{max-width:58ch}}
 @media(max-width:360px){.ec-page .ec-meter-readings{gap:8px}.ec-page .ec-meter-readings>div{padding:10px}.ec-page .ec-meter-header{margin-bottom:14px}.ec-page .ec-total{min-height:102px;padding:14px}.ec-page .ec-bolt{width:46px;height:46px}.ec-page .ec-history{grid-template-columns:1fr;gap:12px}.ec-page .ec-history svg{width:62px;height:62px}.ec-page .ec-steps li{grid-template-columns:43px minmax(0,1fr);gap:10px}}
-@media(prefers-reduced-motion:reduce){.ec-page .ec-visual.ec-enter .ec-flow span,.ec-page .ec-visual.ec-enter .ec-total{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.ec-page .ec-visual.ec-enter .ec-flow span,.ec-page .ec-visual.ec-enter .ec-flow i,.ec-page .ec-visual.ec-enter .ec-bolt,.ec-page .ec-visual.ec-enter .ec-total{animation:none!important}}

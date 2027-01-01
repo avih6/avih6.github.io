@@ -1,0 +1,155 @@
+/* Distinct self-hosted typography per avih6 app website.
+   Shared avih6 shell (.brand-bar, .brand-footer), homepage, and PP/TOS remain canonical Heebo. */
+
+body.studio-product main {
+  font-family: var(--app-font-body, Heebo, Arial, "Noto Sans", system-ui, sans-serif);
+}
+
+body.studio-product main :is(h1, h2, h3, h4) {
+  font-family: var(--app-font-display, var(--app-font-body, Heebo, Arial, "Noto Sans", system-ui, sans-serif));
+}
+
+body.studio-product main :is(code, kbd, pre, .mono, .ip-code, .ip-address, .ip-pill, .lie-step-mark bdi, .ec-meter-readings bdi, .ec-total strong, .ec-step-number, .demo-calc-result > bdi, .cc-number-art bdi, .ros-message-domain, .qr-payload, .vc-plate, .permit-plate) {
+  font-family: var(--app-font-mono, "JetBrains Mono", "IBM Plex Sans Hebrew", "Rubik", ui-monospace, monospace);
+}
+
+/* Single-weight display faces (Secular One, Varela Round): avoid faux browser bolding. */
+body.studio-product.app-display-regular main :is(h1, h2) {
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+/* 1. AdMatai: Military/Countdown Editorial (Secular One + Heebo + JetBrains Mono) */
+body.admatai-product-page {
+  --app-font-display: "Secular One", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: Heebo, "Rubik", Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+body.admatai-product-page main :is(h1, h2) { font-weight: 400; letter-spacing: normal; }
+
+/* 2. New Driver: Road-Sign Display + Clean UI (Secular One + Assistant + JetBrains Mono) */
+body.driver-features-page {
+  --app-font-display: "Secular One", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Assistant", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+body.driver-features-page main :is(h1, h2) { font-weight: 400; letter-spacing: normal; }
+
+/* 3. Vehicle Check: Bold Plate Display + Technical Spec (Secular One + IBM Plex Sans Hebrew + JetBrains Mono) */
+body.vehicle-product {
+  --app-font-display: "Secular One", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+body.vehicle-product main :is(h1, h2) { font-weight: 400; letter-spacing: normal; }
+
+/* 4. Lie Detector: Neon Biometric Arcade (Secular One + Rubik + JetBrains Mono) */
+body.lie-product {
+  --app-font-display: "Secular One", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+body.lie-product main :is(h1, h2) { font-weight: 400; letter-spacing: normal; }
+
+/* 5. Hofesh!: Playful Rounded Break Countdown (Varela Round + Rubik) */
+body.hofesh-product {
+  --app-font-display: "Varela Round", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Rubik", Heebo, Arial, sans-serif;
+}
+body.hofesh-product main :is(h1, h2) { font-weight: 400; letter-spacing: normal; }
+
+/* 6. My List: Friendly Checklist Rounded + Crisp Body (Varela Round + Assistant) */
+body.mylist-product {
+  --app-font-display: "Varela Round", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Assistant", "Rubik", Heebo, Arial, sans-serif;
+}
+body.mylist-product main :is(h1, h2) { font-weight: 400; letter-spacing: normal; }
+
+/* 7. Gallery Review: Warm Rounded Swipe UI (Varela Round + Assistant) */
+body.gr-product-page {
+  --app-font-display: "Varela Round", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Assistant", "Rubik", Heebo, Arial, sans-serif;
+}
+body.gr-product-page main :is(h1, h2) { font-weight: 400; letter-spacing: normal; }
+
+/* 8. Which City?: Playful Map Trivia (Varela Round + Rubik) */
+body.wc-product-page {
+  --app-font-display: "Varela Round", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Rubik", Heebo, Arial, sans-serif;
+}
+body.wc-product-page main :is(h1, h2) { font-weight: 400; letter-spacing: normal; }
+
+/* 9. Percentage Calculator: Geometric Utility (Rubik + JetBrains Mono) */
+body.calculator-preview-page {
+  --app-font-display: "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 10. WaveTune Radio: Modern Audio Broadcast (Rubik + Assistant + JetBrains Mono) */
+body.wavetune-product {
+  --app-font-display: "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Assistant", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 11. Flashlight: Bold Geometric Utility (Rubik + Assistant + JetBrains Mono) */
+body.studio-flashlight {
+  --app-font-display: "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Assistant", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 12. IP Lookup: Network Telemetry Terminal (IBM Plex Sans Hebrew + JetBrains Mono) */
+body.ip-microsite {
+  --app-font-display: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 13. QR Generator: Precision Vector Tool (IBM Plex Sans Hebrew + JetBrains Mono) */
+body.qr-product-page {
+  --app-font-display: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 14. Electricity Calculator: Industrial Meter & Tariff (IBM Plex Sans Hebrew + JetBrains Mono) */
+body.ec-page {
+  --app-font-display: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 15. Company Check: Official Corporate Registry (IBM Plex Sans Hebrew + JetBrains Mono) */
+body.company-product {
+  --app-font-display: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 16. Real or Scam: Security Analyst & Signal Audit (IBM Plex Sans Hebrew + JetBrains Mono) */
+body.studio-ros {
+  --app-font-display: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "IBM Plex Sans Hebrew", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 17. PhotoSeek: Editorial Visual Search (Assistant + JetBrains Mono) */
+body.photoseek-product {
+  --app-font-display: "Assistant", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Assistant", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 18. Disabled Permit Check: High-Legibility Public Utility (Assistant + JetBrains Mono) */
+body.studio-permit {
+  --app-font-display: "Assistant", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-body: "Assistant", "Rubik", Heebo, Arial, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Ensure Russian pages using Secular One display keep crisp bold weight on Rubik fallback */
+html[lang="ru"] body:is(.admatai-product-page, .driver-features-page, .vehicle-product, .lie-product) main :is(h1, h2) {
+  font-weight: 800;
+}

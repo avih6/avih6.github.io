@@ -53,8 +53,9 @@ html[data-theme=dark] .wavetune-product .brand-hero .brand-primary{background:#5
 .wavetune-product .wt-faq-morph::after{transform:rotate(90deg)}
 .wavetune-product .wt-faq details[open] .wt-faq-morph::after{transform:rotate(0)}
 @media(prefers-reduced-motion:no-preference){
-.wavetune-product .wt-visual.wt-in-view .wt-spectrum i{animation:wt-wave-settle 820ms cubic-bezier(.22,.78,.28,1) both;animation-delay:calc(var(--wave-index)*23ms)}
+.wavetune-product .wt-visual.wt-in-view .wt-spectrum i{animation:wt-wave-settle 820ms cubic-bezier(.22,.78,.28,1) both,wt-wave-live 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--wave-index)*23ms),calc(820ms + var(--wave-index)*95ms)}
 .wavetune-product .wt-visual.wt-in-view .wt-dial-arc{stroke-dasharray:1;animation:wt-line-draw 880ms ease-out both}
+.wavetune-product .wt-visual.wt-in-view .wt-dial{animation:wt-dial-glow 3.4s ease-in-out infinite alternate}
 .wavetune-product .wt-feature.wt-in-view .wt-globe .wt-orbit{stroke-dasharray:1;animation:wt-line-draw 810ms ease-out both}
 .wavetune-product .wt-feature:nth-child(2).wt-in-view .wt-feature-icon svg{animation:wt-favorite-fill 550ms cubic-bezier(.2,.8,.3,1) both}
 .wavetune-product .wt-feature:nth-child(3).wt-in-view .wt-record-wave{stroke-dasharray:1;animation:wt-line-draw 650ms ease-out both}
@@ -66,6 +67,8 @@ html[data-theme=dark] .wavetune-product .brand-hero .brand-primary{background:#5
 .wavetune-product .wt-faq-morph::after{transition:transform 200ms cubic-bezier(.22,.78,.28,1)}
 }
 @keyframes wt-wave-settle{0%{transform:scaleY(.12)}55%{transform:scaleY(1.07)}100%{transform:scaleY(1)}}
+@keyframes wt-wave-live{0%{transform:scaleY(.72)}50%{transform:scaleY(1.08)}100%{transform:scaleY(.84)}}
+@keyframes wt-dial-glow{from{box-shadow:inset 0 0 28px #0005,0 0 20px #52d7ef14}to{box-shadow:inset 0 0 28px #0005,0 0 38px #52d7ef40}}
 @keyframes wt-line-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes wt-favorite-fill{from{transform:scale(.82);fill:transparent}65%{transform:scale(1.08)}to{transform:scale(1);fill:currentColor}}
 @keyframes wt-minute{from{transform:rotate(-60deg)}to{transform:rotate(0)}}

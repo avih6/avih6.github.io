@@ -1,5 +1,16 @@
 
-/* Disabled Permit Check: product-specific registry illustration, no real lookup. */
+/* Disabled Permit Check: official cobalt/sky registry hero + plate viewfinder motion. */
+.studio-permit{--blue:#0369a1;--blue-hover:#075985}
+html[data-theme=dark] .studio-permit{--blue:#38bdf8;--blue-hover:#7dd3fc;--on-blue:#082032}
+.studio-permit .brand-hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 78% 36%,#bae6fd88 0%,transparent 58%),linear-gradient(145deg,#f8fcff,#e0f2fe 70%,#eff8ff);border-bottom:1px solid #bae6fd}
+html[dir=rtl] .studio-permit .brand-hero{background:radial-gradient(ellipse at 22% 36%,#bae6fd88 0%,transparent 58%),linear-gradient(215deg,#f8fcff,#e0f2fe 70%,#eff8ff)}
+html[data-theme=dark] .studio-permit .brand-hero{background:radial-gradient(ellipse at 78% 36%,#0c4a6e77 0%,transparent 58%),linear-gradient(145deg,#0b1726,#0e2238);border-bottom-color:#1e3a5f}
+html[dir=rtl][data-theme=dark] .studio-permit .brand-hero{background:radial-gradient(ellipse at 22% 36%,#0c4a6e77 0%,transparent 58%),linear-gradient(215deg,#0b1726,#0e2238)}
+.studio-permit .brand-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#0284c710 1px,transparent 1px),linear-gradient(90deg,#0284c710 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 82%)}
+@media(prefers-reduced-motion:no-preference){
+ .studio-permit .permit-corner{animation:permit-corner-breathe 3.2s ease-in-out infinite}
+ @keyframes permit-corner-breathe{0%,100%{opacity:.68}50%{opacity:1}}
+}
 .studio-permit .permit-stage{width:100%;min-width:0;margin:0;padding:clamp(18px,3vw,30px);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(150deg,#eaf5ff 0%,#f6fbff 68%,#dcecff 100%);border:1px solid #b8d9f1;border-radius:26px;box-shadow:0 18px 42px #004e8a14;color:#123850}
 html[data-theme=dark] .studio-permit .permit-stage{background:radial-gradient(ellipse at 50% -10%,#163f61,#131d2a 62%,#0b131e);border-color:#284861;color:#dbeeff;box-shadow:0 16px 40px #0005}
 .studio-permit .permit-stage h2{font-size:clamp(1.12rem,2.4vw,1.35rem);font-weight:780;text-align:center;margin:0;line-height:1.35}
