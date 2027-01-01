@@ -16,9 +16,13 @@ html[dir="rtl"][data-theme="dark"] .studio-page.studio-product.ec-page .brand-he
 .ec-page .ec-meter-header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#9dc8f0;font-size:.92rem;font-weight:700;line-height:1.45;margin-bottom:22px}
 .ec-page .ec-meter-header svg{flex:none;color:#ffc107}
 .ec-page .ec-meter-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ec-page .ec-meter-readings>div{min-width:0;border:1px solid #3e5876;padding:clamp(10px,1.9vw,17px);border-radius:13px;background:#0b192c}
-.ec-page .ec-meter-readings span,.ec-total span{display:block;color:#bdd4ec;font-size:.82rem;line-height:1.4;margin-bottom:8px}
-.ec-page .ec-meter-readings bdi{display:block;color:#fff;font-size:clamp(1.2rem,3vw,2.25rem);font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2}
+.ec-page .ec-meter-readings>div{min-width:0;border:1px solid #3e5876;padding:clamp(10px,1.9vw,17px);border-radius:13px;background:#0b192c;transition:border-color 180ms ease-out,box-shadow 180ms ease-out}
+.ec-page .ec-meter-readings>div:focus-within{border-color:#fbbf24;box-shadow:0 0 0 3px #f59e0b33}
+.ec-page .ec-meter-readings span,.ec-page .ec-meter-readings .ec-meter-lbl,.ec-total span{display:block;color:#bdd4ec;font-size:.82rem;line-height:1.4;margin-bottom:8px}
+.ec-page .ec-meter-readings bdi,.ec-page .ec-meter-input{display:block;width:100%;min-width:0;padding:0;border:0;border-bottom:1px dashed #4b698a;background:transparent;color:#fff;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:clamp(1.2rem,3vw,2.15rem);font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2;outline:none}
+.ec-page .ec-meter-input:focus{border-bottom-color:#fbbf24;border-bottom-style:solid}
+.ec-page .ec-bolt.ec-bolt-flash{animation:ec-bolt-strike 420ms cubic-bezier(.22,1.2,.36,1)}
+@keyframes ec-bolt-strike{0%{transform:scale(1)}40%{transform:scale(1.16);filter:drop-shadow(0 0 18px #fde047)}100%{transform:scale(1)}}
 .ec-page .ec-flow{display:flex;align-items:center;justify-content:center;gap:0;width:70%;margin:16px auto;direction:ltr}
 .ec-page .ec-flow i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#ffc107;box-shadow:0 0 11px #ffc107a0}
 .ec-page .ec-flow span{flex:1;height:2px;background:#53bbff;transform-origin:left}

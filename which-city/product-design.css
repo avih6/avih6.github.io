@@ -41,4 +41,10 @@ html[dir="rtl"][data-theme="dark"] .studio-page.studio-product.wc-product-page .
 .wc-product-page .wc-data a{color:var(--wc-blue);font-weight:650;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:820px){.studio-page.studio-product.wc-product-page .studio-has-preview>.wrap{grid-template-columns:1fr;row-gap:20px;padding-block:4px}.wc-product-page .wc-story{margin-block:35px}.wc-product-page .wc-intro{grid-template-columns:1fr;gap:12px}.wc-product-page .wc-modes{grid-template-columns:1fr;gap:8px;margin-bottom:26px}.wc-product-page .wc-clue{grid-template-columns:90px minmax(0,1fr);gap:17px}.wc-product-page .wc-compass{width:82px}}
 @media(max-width:360px){.wc-product-page .wc-map-meta{align-items:start;flex-direction:column;gap:8px}.wc-product-page .wc-clue{grid-template-columns:1fr}.wc-product-page .wc-compass{width:65px}}
+.wc-product-page .avih6-faq{width:100%;max-width:980px;margin-inline:auto;padding-block:12px 28px}
+.wc-product-page .avih6-faq h2{margin-bottom:16px}
+.wc-product-page .avih6-faq details{border-top:1px solid var(--wc-line)}
+.wc-product-page .avih6-faq details>summary{min-height:58px;padding:15px 46px 15px 18px;padding-inline:18px 46px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none;position:relative}
+.wc-product-page .avih6-faq details>summary::-webkit-details-marker{display:none}
+.wc-product-page .avih6-faq details p{max-width:72ch;padding-inline:18px;margin:0 0 18px;line-height:1.68;color:var(--subtle)}
 @media(prefers-reduced-motion:reduce){.wc-product-page .wc-visual.wc-enter .wc-route{animation:none!important}}

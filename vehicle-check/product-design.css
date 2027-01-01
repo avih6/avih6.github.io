@@ -42,7 +42,11 @@ html[dir=rtl] .studio-product.vehicle-product .brand-hero{background:radial-grad
 @media(max-width:760px){.vehicle-product .vc-tool-grid,.vehicle-product .vc-spec-table{grid-template-columns:1fr}.vehicle-product .vc-tool-grid article+article{border-inline-start:0;border-block-start:1px solid var(--vc-line)}.vehicle-product .vc-illustration{border-radius:18px;padding:16px}.vehicle-product .vc-scan-stage{padding:10px 12px}}
 @media(prefers-reduced-motion:no-preference){
  .vehicle-product .vc-illustration.is-motion-active .vc-scan-line{animation:vc-scan-once 760ms cubic-bezier(.22,.69,.39,1) both}
- @keyframes vc-scan-once{0%{top:18%;opacity:0}12%{opacity:1}82%{opacity:1}100%{top:82%;opacity:0}}
+ .vehicle-product .vc-illustration.is-motion-active .vc-scan-line{animation:vc-scan-loop 3.6s cubic-bezier(.4,.08,.3,1) infinite}
+ .vehicle-product .vc-illustration.is-motion-paused .vc-scan-line{animation-play-state:paused}
+ .vehicle-product .vc-illustration.is-motion-active .vc-records-teaser li{animation:vc-row-in 380ms cubic-bezier(.22,.82,.28,1) calc(120ms + var(--vc-i,0)*95ms) both}
+ @keyframes vc-scan-loop{0%{top:16%;opacity:0}12%{opacity:.95}46%{top:84%;opacity:.95}56%{top:84%;opacity:0}100%{top:16%;opacity:0}}
+ @keyframes vc-row-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){.vehicle-product .vc-scan-line{display:none!important;animation:none!important}}
 
