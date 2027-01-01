@@ -23,6 +23,9 @@
  };
 
  art.tabIndex=0;
+ art.setAttribute('role','button');
+ const lang=document.documentElement.lang||'en';
+ art.setAttribute('aria-label',lang==='he'?'הפעלת סריקת אצבע מדומה להדגמה - תוצאת אמת או שקר':lang==='ru'?'Запустить имитацию сканирования отпечатка - правда или ложь':'Run simulated fingerprint scan demo - truth or lie');
  art.addEventListener('click',runDemoScan);
  art.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();runDemoScan()}});
 

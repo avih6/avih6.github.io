@@ -328,10 +328,10 @@
     
         @media (prefers-reduced-motion: reduce) { .copied-toast { transition: none; transform: none; } }
     </style>
-</head>
-<body>
+<style>.skip-link{position:absolute;left:-9999px;top:8px;z-index:9999;background:#111827;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none}.skip-link:focus{left:12px;outline:3px solid #38bdf8;outline-offset:2px}</style></head>
+<body><a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <main class="container" aria-labelledby="title">
+    <main id="main-content" tabindex="-1" class="container" aria-labelledby="title">
         <img src="/my-list-icon.png" alt="My List App Icon" class="app-icon" onerror="this.style.display='none'" width="512" height="512">
         <h1 id="title">Join Shopping List</h1>
         <p class="subtitle" id="subtitle">You have been invited to collaborate on a shared shopping list in My List.</p>

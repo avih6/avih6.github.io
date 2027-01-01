@@ -14,13 +14,15 @@ body.studio-product main :is(code, kbd, pre, .mono, .ip-code, .ip-address, .ip-p
   font-family: var(--app-font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
 }
 
-/* 1. AdMatai: Military/Countdown Editorial (Secular One + Heebo + JetBrains Mono) */
+/* 1. AdMatai: Military Stencil/Poster Command Display (Karantina Bold + Heebo + JetBrains Mono) */
 body.admatai-product-page {
-  --app-font-display: "Secular One", "Segoe UI", Arial, sans-serif;
+  --app-font-display: "Karantina", "Segoe UI", Arial, sans-serif;
   --app-font-body: Heebo, "Segoe UI", Arial, sans-serif;
   --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
-body.admatai-product-page main :is(h1, h2) { font-weight: 400; letter-spacing: normal; }
+body.admatai-product-page main h1 { font-weight: 700; font-size: clamp(3.4rem, 7.4vw, 5.7rem); line-height: .96; letter-spacing: .015em; }
+body.admatai-product-page main h2 { font-weight: 700; font-size: clamp(2rem, 3.3vw, 2.85rem); line-height: 1.05; letter-spacing: .015em; }
+body.admatai-product-page main :is(h3, h4) { font-family: var(--app-font-body); }
 
 /* 2. New Driver: Road-Sign Display + Clean UI (Secular One + Assistant + JetBrains Mono) */
 body.driver-features-page {
@@ -144,11 +146,13 @@ body.studio-permit {
   --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Russian pages use Cyrillic-complete Rubik cleanly where display/body is Secular One or Assistant */
+/* Russian pages use Cyrillic-complete Rubik cleanly where display/body is Karantina, Secular One, or Assistant */
 html[lang="ru"] body:is(.admatai-product-page, .driver-features-page, .vehicle-product, .lie-product) {
   --app-font-display: "Rubik", "Segoe UI", Arial, sans-serif;
 }
-html[lang="ru"] body:is(.admatai-product-page, .driver-features-page, .vehicle-product, .lie-product) main :is(h1, h2) {
+html[lang="ru"] body.admatai-product-page main h1 { font-size: clamp(2.5rem, 6.2vw, 4.4rem); line-height: 1.06; letter-spacing: normal; font-weight: 800; }
+html[lang="ru"] body.admatai-product-page main h2 { font-size: clamp(1.55rem, 2.3vw, 2.2rem); line-height: 1.2; letter-spacing: normal; font-weight: 800; }
+html[lang="ru"] body:is(.driver-features-page, .vehicle-product, .lie-product) main :is(h1, h2) {
   font-weight: 800;
 }
 html[lang="ru"] body:is(.admatai-product-page, .driver-features-page, .mylist-product, .gr-product-page, .wavetune-product, .studio-flashlight, .photoseek-product, .studio-permit) {
