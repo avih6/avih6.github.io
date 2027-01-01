@@ -146,20 +146,20 @@ html[data-theme=dark] .admatai-product-page .am-highlight-time .demo-service{bac
 @keyframes am-badge-pop{0%{opacity:.4;transform:scale(.86) translateY(3px)}100%{opacity:1;transform:none}}
 @media(max-width:720px){.admatai-product-page .am-highlight-time{grid-template-columns:1fr;gap:20px}.admatai-product-page .am-highlight-time .demo-pazam-ring{width:min(100%,212px)}}
 
-/* Miniature countdown widgets: side-by-side balanced row with zero dead space. */
-.admatai-product-page .am-highlight-widget{grid-template-columns:1fr;align-content:space-between;gap:18px}
-.admatai-product-page .am-widget-art{max-width:none;display:grid;grid-template-columns:88px minmax(0,1fr);align-items:stretch;justify-items:stretch;gap:12px;width:100%;justify-self:stretch}
-.admatai-product-page .am-widget-art .am-widget-small,.admatai-product-page .am-widget-art .am-widget-medium{background:color-mix(in srgb,var(--am-green) 10%,var(--am-panel));color:var(--am-ink);border:1px solid var(--am-line);padding:12px;border-radius:14px}
-.admatai-product-page .am-widget-art .am-widget-small{width:100%;min-height:88px;height:100%;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.admatai-product-page .am-widget-art .am-widget-medium{width:100%;min-height:88px;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding:12px 16px}
-.admatai-product-page .am-widget-digit-window{display:block;overflow:hidden;line-height:1.05}
-.admatai-product-page .am-widget-digit{display:block;color:var(--am-green);font-size:1.75rem;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.045em;text-align:center}
-.admatai-product-page .am-widget-medium .am-widget-digit{text-align:start;font-size:1.55rem}
-.admatai-product-page .am-widget-label{display:block;color:var(--am-muted);font-size:.72rem;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
-.admatai-product-page .am-widget-art .am-widget-ringbox{position:relative;display:grid;place-items:center;padding:0;width:52px;height:52px;border:0;background:none;border-radius:50%}
-.admatai-product-page .am-widget-ringbox .am-widget-circle{position:absolute;inset:0;width:52px;height:52px;border-width:4px}
-.admatai-product-page .am-widget-ringbox bdi{position:relative;font-size:.74rem;font-weight:800;color:var(--am-green)}
-.admatai-product-page .am-widget-art .am-widget-copy{padding:0;border:0;background:none;border-radius:0;display:grid;gap:2px;min-width:0}
+/* Miniature countdown widgets: authentic Android 1x1 + 2x1 home-screen widgets, zero dead space. */
+.admatai-product-page .am-highlight-widget{grid-template-columns:1fr;align-content:space-between;gap:20px}
+.admatai-product-page .am-widget-art{max-width:none;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch;justify-items:stretch;gap:12px;width:100%;justify-self:stretch}
+.admatai-product-page .am-widget-art .am-widget-small,.admatai-product-page .am-widget-art .am-widget-medium{background:color-mix(in srgb,var(--am-green) 11%,var(--am-panel));color:var(--am-ink);border:1px solid var(--am-line);border-radius:18px;box-shadow:0 8px 20px #0000001e,inset 0 1px 0 color-mix(in srgb,#fff 9%,transparent)}
+.admatai-product-page .am-widget-art .am-widget-small{width:100%;min-height:96px;height:100%;aspect-ratio:auto;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.admatai-product-page .am-widget-art .am-widget-medium{width:100%;min-height:96px;height:100%;padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:18px}
+.admatai-product-page .am-widget-digit-window{display:block;overflow:hidden;line-height:1}
+.admatai-product-page .am-widget-digit{display:block;color:var(--am-green);font-size:1.85rem;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.04em;text-align:center}
+.admatai-product-page .am-widget-medium .am-widget-digit{text-align:start;font-size:1.8rem}
+.admatai-product-page .am-widget-label{display:block;color:var(--am-muted);font-size:.78rem;font-weight:650;line-height:1.25;white-space:nowrap}
+.admatai-product-page .am-widget-art .am-widget-ringbox{position:relative;display:grid;place-items:center;padding:0;width:56px;height:56px;flex:none;border:0;background:none;border-radius:50%;box-shadow:none}
+.admatai-product-page .am-widget-ringbox .am-widget-circle{position:absolute;inset:0;width:56px;height:56px;border-width:5px}
+.admatai-product-page .am-widget-ringbox bdi{position:relative;font-size:.78rem;font-weight:800;color:var(--am-green)}
+.admatai-product-page .am-widget-art .am-widget-copy{padding:0;border:0;background:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;flex:0 1 auto}
 @media(prefers-reduced-motion:no-preference){
 .admatai-product-page .am-widget-art.am-in-view .am-widget-digit{animation:am-widget-roll 490ms cubic-bezier(.2,.8,.3,1) both}
 .admatai-product-page .am-widget-art.am-in-view .am-widget-medium .am-widget-digit{animation-delay:90ms}
@@ -167,10 +167,10 @@ html[data-theme=dark] .admatai-product-page .am-highlight-time .demo-service{bac
 }
 @keyframes am-widget-roll{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes am-widget-real-sweep{from{--am-widget-angle:0deg}to{--am-widget-angle:223.2deg}}
-@media(max-width:540px){.admatai-product-page .am-highlight-widget{grid-template-columns:1fr;gap:14px}.admatai-product-page .am-widget-art{grid-template-columns:78px minmax(0,1fr);gap:10px;max-width:none;justify-self:stretch}.admatai-product-page .am-widget-art .am-widget-small,.admatai-product-page .am-widget-art .am-widget-medium{min-height:78px;padding:10px 12px}.admatai-product-page .am-widget-art .am-widget-ringbox,.admatai-product-page .am-widget-ringbox .am-widget-circle{width:44px;height:44px}}
+@media(max-width:540px){.admatai-product-page .am-highlight-widget{grid-template-columns:1fr;gap:14px}.admatai-product-page .am-widget-art{grid-template-columns:86px minmax(0,1fr);gap:10px;max-width:none;justify-self:stretch}.admatai-product-page .am-widget-art .am-widget-small,.admatai-product-page .am-widget-art .am-widget-medium{min-height:84px;padding:10px 14px;gap:12px}.admatai-product-page .am-widget-art .am-widget-ringbox,.admatai-product-page .am-widget-ringbox .am-widget-circle{width:46px;height:46px}.admatai-product-page .am-widget-digit,.admatai-product-page .am-widget-medium .am-widget-digit{font-size:1.5rem}}
 @media(max-width:350px){.admatai-product-page .am-widget-art{grid-template-columns:1fr}}
 
-@supports (background:conic-gradient(#000 0deg,transparent 0)){.admatai-product-page .am-widget-ringbox .am-widget-circle{--am-widget-angle:223.2deg;border:0;background:conic-gradient(var(--am-green) var(--am-widget-angle),color-mix(in srgb,var(--am-green) 20%,transparent) 0);mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}}
+@supports (background:conic-gradient(#000 0deg,transparent 0)){.admatai-product-page .am-widget-ringbox .am-widget-circle{--am-widget-angle:223.2deg;border:0;background:conic-gradient(var(--am-green) var(--am-widget-angle),color-mix(in srgb,var(--am-green) 20%,transparent) 0);mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}}
 
 .admatai-product-page .am-countdown-title{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .admatai-product-page .am-countdown-title h3{margin:0;flex:1}
