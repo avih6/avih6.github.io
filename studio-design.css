@@ -1095,3 +1095,42 @@ html[dir=rtl] .studio-page.studio-product .nd-faq details[data-faq-closing]>summ
     background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;animation:none!important;transition:none!important;
   }
 }
+
+/* Unified Google Play button hover sheen, subtle lift, and tactile press across all app and catalog pages. */
+.studio-page a.brand-primary[href*="play.google.com"] {
+  position:relative;overflow:hidden;isolation:isolate;
+  transition:transform 220ms cubic-bezier(.22,.8,.28,1),box-shadow 240ms cubic-bezier(.22,.8,.28,1),filter 200ms ease-out,background-color 180ms ease-out,border-color 180ms ease-out;
+}
+.studio-page a.brand-primary[href*="play.google.com"]::after {
+  content:"";position:absolute;inset:-45% auto -45% -68%;width:54%;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.1) 30%,rgba(255,255,255,.46) 50%,rgba(255,255,255,.1) 70%,transparent 100%);
+  transform:translateX(0) skewX(-22deg);pointer-events:none;opacity:0;
+}
+@media(hover:hover) and (pointer:fine){
+  .studio-page a.brand-primary[href*="play.google.com"]:hover {
+    transform:translateY(-2px) scale(1.018);
+    box-shadow:0 12px 26px color-mix(in srgb,var(--accent,var(--blue)) 34%,#00000028);
+    filter:brightness(1.04);
+  }
+  .studio-page .app-card a.brand-primary[href*="play.google.com"]:hover {
+    transform:translateY(-1.5px);
+    box-shadow:0 8px 18px color-mix(in srgb,var(--blue) 30%,#00000020);
+  }
+  .studio-page a.brand-primary[href*="play.google.com"]:hover::after {
+    opacity:1;animation:avih6-cta-sheen 560ms cubic-bezier(.22,.8,.28,1) forwards;
+  }
+  .studio-page a.brand-primary[href*="play.google.com"]:active {
+    transform:translateY(0) scale(.975);transition-duration:90ms;
+  }
+}
+@keyframes avih6-cta-sheen {
+  0%{transform:translateX(0) skewX(-22deg)}
+  100%{transform:translateX(440%) skewX(-22deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .studio-page a.brand-primary[href*="play.google.com"]:hover {transform:none}
+  .studio-page a.brand-primary[href*="play.google.com"]::after {display:none}
+}
+@media(forced-colors:active){
+  .studio-page a.brand-primary[href*="play.google.com"]::after {display:none}
+}
