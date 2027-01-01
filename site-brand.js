@@ -68,7 +68,14 @@
   themeMotion.addEventListener('change',()=>{if(themeMotion.matches){stopIconAnimation();if(themeTransition){stopThemeWipe();apply();}}});
   systemTheme.addEventListener('change',()=>{if(!explicit){stopIconAnimation();stopThemeWipe();theme=systemTheme.matches?'dark':'light';apply()}});
   window.addEventListener('storage',e=>{if(e.key==='theme'||e.key===null){stopIconAnimation();stopThemeWipe();let value;try{value=localStorage.getItem('theme')}catch{}explicit=modes.includes(value);theme=explicit?value:(systemTheme.matches?'dark':'light');apply()}});
-  document.getElementById('page-language')?.addEventListener('change',e=>{const v=e.target.value;if(['en','he','ru'].includes(v)){const dest=e.target.dataset.base+v+'/';location.assign(dest)}});
+  const langSelect=document.getElementById('page-language');
+  if(langSelect){
+    langSelect.setAttribute('autocomplete','off');
+    const syncLang=()=>{if(['en','he','ru'].includes(doc.lang))langSelect.value=doc.lang};
+    syncLang();
+    window.addEventListener('pageshow',syncLang);
+    langSelect.addEventListener('change',e=>{const v=e.target.value;if(['en','he','ru'].includes(v)){const dest=e.target.dataset.base+v+'/';location.assign(dest)}});
+  }
   // Animate visible avih6 text with a crisp initial sweep, then a slow continuous official-blue drift while visible.
   if('IntersectionObserver' in window){
     const brandMotion=matchMedia('(prefers-reduced-motion: reduce)');
