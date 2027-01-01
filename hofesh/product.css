@@ -10,9 +10,9 @@ html[dir=rtl] .hofesh-product .brand-hero.studio-has-preview{background:radial-g
 html[data-theme=dark] .hofesh-product .brand-hero .brand-primary{background:#38bdf8;color:#082032;border-color:#38bdf8}
 .hofesh-product .hofesh-visual{margin:0;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:12px;align-items:stretch;border:1px solid var(--hf-line);border-radius:28px;padding:14px;background:var(--hf-card);box-shadow:0 18px 44px #0284c722;overflow:hidden}
 .hofesh-product .hf-countdown{background:linear-gradient(135deg,#0284c7 0%,#0369a1 62%,#075985 100%);color:white;border-radius:19px;padding:clamp(16px,2.3vw,26px);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;position:relative;isolation:isolate;overflow:hidden;grid-column:1}
-.hofesh-product .hf-countdown>div:first-child{padding-inline-end:66px}
-.hofesh-product .hf-countdown::before{content:"";position:absolute;z-index:-1;inline-size:132px;block-size:132px;inset-inline-end:-24px;inset-block-start:-24px;border-radius:50%;background:radial-gradient(circle,#fde04740 0%,#f59e0b18 45%,transparent 72%);pointer-events:none}
-.hofesh-product .hf-sun-svg{position:absolute;inset-inline-end:14px;inset-block-start:14px;width:54px;height:54px;pointer-events:none;filter:drop-shadow(0 0 12px #facc1566)}
+.hofesh-product .hf-countdown>div:first-child{padding-inline-end:92px}
+.hofesh-product .hf-countdown::before{content:"";position:absolute;z-index:-1;inline-size:172px;block-size:172px;inset-inline-end:-34px;inset-block-start:-34px;border-radius:50%;background:radial-gradient(circle,#fde04748 0%,#f59e0b1c 48%,transparent 74%);pointer-events:none}
+.hofesh-product .hf-sun-svg{position:absolute;inset-inline-end:12px;inset-block-start:12px;width:82px;height:82px;pointer-events:none;filter:drop-shadow(0 0 16px #facc1577)}
 .hofesh-product .hf-sun-rays{transform-box:fill-box;transform-origin:center}
 .hofesh-product .hf-kicker{font-size:.79rem;font-weight:750;line-height:1.35}
 .hofesh-product .hf-holiday-title{display:block;font-size:clamp(1.12rem,2vw,1.5rem);line-height:1.2;font-weight:800;margin:10px 0 3px}
