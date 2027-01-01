@@ -40,8 +40,8 @@ html[data-theme=dark] .studio-page .brand-home-hero h1 bdi {background-image:lin
   grid-template-columns:repeat(9,42px); gap:12px; justify-content:end;
 }
 .studio-page .icon-mosaic img {width:42px;height:42px;border-radius:11px}
-@media(prefers-reduced-motion:no-preference){.studio-page .icon-mosaic img[data-motion-entered]{animation:studio-icon-in .42s cubic-bezier(.2,.7,.2,1) both}}
-@keyframes studio-icon-in {from{opacity:.55;transform:translateY(7px) scale(.92)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.studio-page .icon-mosaic img[data-motion-entered]{animation:studio-icon-in .44s cubic-bezier(.22,.78,.28,1) both;animation-delay:calc(var(--icon-index,0)*34ms)}}
+@keyframes studio-icon-in {0%{opacity:.22;transform:translateY(9px) scale(.84);filter:saturate(.7)}72%{opacity:1;transform:translateY(-1.5px) scale(1.03);filter:saturate(1.05)}100%{opacity:1;transform:none;filter:none}}
 .studio-page .brand-main {padding-block:42px 72px}
 .studio-page .section-head {margin-bottom:26px;align-items:center}
 .studio-page .section-head h2,.studio-page .brand-section h2 {font-size:clamp(1.55rem,2.2vw,2.15rem);font-weight:780;letter-spacing:-.035em}
@@ -1004,16 +1004,16 @@ html[dir=rtl] .studio-page.studio-product .nd-faq details[data-faq-closing]>summ
 @media(prefers-reduced-motion:reduce){.studio-page.studio-product main details::details-content{transition:none!important;transform:none!important;opacity:1!important}}
 
 
-/* Shared avih6 wordmark: a single visible gradient sweep, never an animated logo image. */
+/* Shared avih6 wordmark: a single visible official-blue gradient sweep, never an animated logo image. */
 @supports ((background-clip:text) or (-webkit-background-clip:text)) {
   .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"]) {
     color:transparent; -webkit-text-fill-color:transparent;
-    background-image:linear-gradient(112deg,#123b80 0%,#1959ba 20%,#573fad 43%,#275fc0 64%,#123b80 83%,#1959ba 100%);
-    background-size:215% 100%;background-position:0 50%;
+    background-image:linear-gradient(120deg,#123b80 0%,#145bc1 22%,#1a73e8 42%,#3b8ef3 56%,#1a73e8 72%,#123b80 100%);
+    background-size:220% 100%;background-position:0 50%;
     -webkit-background-clip:text;background-clip:text;
   }
   html[data-theme=dark] .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"]) {
-    background-image:linear-gradient(112deg,#b5d2ff 0%,#8cb9ff 20%,#c2b2ff 43%,#9db7ff 64%,#b5d2ff 83%,#8cb9ff 100%);
+    background-image:linear-gradient(120deg,#afceff 0%,#8ab4f8 22%,#79a8ff 42%,#d8e8ff 56%,#79a8ff 72%,#afceff 100%);
   }
   @media(prefers-reduced-motion:no-preference){
     .studio-page :is(.brand-home-hero h1 bdi,.brand-mark > span[dir="ltr"])[data-brand-sweep]{
