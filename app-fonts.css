@@ -14,14 +14,14 @@ body.studio-product main :is(code, kbd, pre, .mono, .ip-code, .ip-address, .ip-p
   font-family: var(--app-font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
 }
 
-/* 1. AdMatai: Clean Sharp Tactical Israeli Display (Miriam Libre Bold H1/H2 + Heebo + JetBrains Mono) */
+/* 1. AdMatai: Clean Bold Heebo Display (matching the Android app UI) + JetBrains Mono */
 body.admatai-product-page {
-  --app-font-display: "Miriam Libre", "Segoe UI", Arial, sans-serif;
+  --app-font-display: Heebo, "Segoe UI", Arial, sans-serif;
   --app-font-body: Heebo, "Segoe UI", Arial, sans-serif;
   --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
-body.admatai-product-page main h1 { font-family: var(--app-font-display); font-weight: 700; font-size: clamp(2.65rem, 6.2vw, 4.55rem); line-height: 1.06; letter-spacing: -.015em; }
-body.admatai-product-page main h2 { font-family: var(--app-font-display); font-weight: 700; font-size: clamp(1.65rem, 2.4vw, 2.3rem); line-height: 1.18; letter-spacing: -.01em; }
+body.admatai-product-page main h1 { font-family: var(--app-font-display); font-weight: 800; font-size: clamp(2.65rem, 6.2vw, 4.55rem); line-height: 1.05; letter-spacing: -.03em; }
+body.admatai-product-page main h2 { font-family: var(--app-font-display); font-weight: 800; font-size: clamp(1.6rem, 2.3vw, 2.25rem); line-height: 1.18; letter-spacing: -.02em; }
 body.admatai-product-page main :is(h3, h4) { font-family: var(--app-font-body); }
 
 /* 2. New Driver: Road-Sign Display + Clean UI (Secular One + Assistant + JetBrains Mono) */
