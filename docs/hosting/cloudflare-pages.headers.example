@@ -1,0 +1,11 @@
+# Future Cloudflare Pages configuration only. GitHub Pages does not interpret this.
+# Copy this file to the build output root as _headers only during an approved migration.
+# Existing per-document CSP meta tags remain authoritative; this header adds anti-framing.
+/*
+  ! Access-Control-Allow-Origin
+  ! Access-Control-Allow-Credentials
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
